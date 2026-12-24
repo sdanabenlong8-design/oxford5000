@@ -2,7 +2,7 @@
 (function(){
   var isSW = (typeof window === 'undefined') && (typeof self !== 'undefined') && (typeof importScripts === 'function');
   if(isSW){
-    var CACHE = 'ox5000-selfhost-v3';
+    var CACHE = 'ox5000-selfhost-v4';
     var CORE = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
     var abs = function(u){ try{ return new URL(u, self.registration.scope).href; }catch(e){ return u; } };
 
