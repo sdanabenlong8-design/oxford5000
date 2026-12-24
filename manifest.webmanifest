@@ -30,5 +30,28 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "每日一练",
+      "short_name": "每日一练",
+      "description": "直接开始今日任务",
+      "url": "./?action=daily",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "错题复习",
+      "short_name": "错题复习",
+      "description": "按间隔复习到期错题",
+      "url": "./?action=review",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "弱项报告",
+      "short_name": "弱项报告",
+      "description": "查看各等级、词性与最该先背的 50 条",
+      "url": "./?action=report",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
   ]
 }

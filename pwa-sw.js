@@ -2,7 +2,7 @@
 (function(){
   var isSW = (typeof window === 'undefined') && (typeof self !== 'undefined') && (typeof importScripts === 'function');
   if(isSW){
-    var CACHE = 'ox5000-selfhost-v1';
+    var CACHE = 'ox5000-selfhost-v2';
     var CORE = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
     var abs = function(u){ try{ return new URL(u, self.registration.scope).href; }catch(e){ return u; } };
 
@@ -80,13 +80,12 @@
 
   if(!('serviceWorker' in navigator)) return;
   var hadController = !!navigator.serviceWorker.controller;
-  var reloaded = false;
   var showUpdateBar = function(){
     if(document.getElementById('ox-update-bar')) return;
     var bar = document.createElement('div');
     bar.id = 'ox-update-bar';
     bar.setAttribute('role', 'status');
-    bar.style.cssText = 'position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:99999;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 16px;border-radius:999px;background:#1d1d1f;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;font-size:14px;line-height:1.2;box-shadow:0 8px 28px rgba(0,0,0,.22);max-width:calc(100vw - 32px);box-sizing:border-box;';
+    bar.style.cssText = 'position:fixed;left:50%;top:calc(env(safe-area-inset-top, 0px) + 10px);transform:translateX(-50%);z-index:99999;display:flex;align-items:center;gap:10px;padding:9px 10px 9px 15px;border-radius:999px;background:#1d1d1f;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;font-size:13.5px;line-height:1.2;box-shadow:0 8px 28px rgba(0,0,0,.22);max-width:calc(100vw - 24px);box-sizing:border-box;';
     var span = document.createElement('span');
     span.textContent = '已发布新版本';
     span.style.whiteSpace = 'nowrap';
@@ -95,24 +94,41 @@
     btn.textContent = '立即刷新';
     btn.style.cssText = 'border:0;border-radius:999px;background:#fff;color:#1d1d1f;padding:6px 12px;font-family:inherit;font-size:13px;font-weight:600;line-height:1.2;cursor:pointer;white-space:nowrap;';
     btn.addEventListener('click', function(){ location.reload(); });
-    bar.appendChild(span); bar.appendChild(btn);
+    var later = document.createElement('button');
+    later.type = 'button';
+    later.textContent = '稍后';
+    later.style.cssText = 'border:0;border-radius:999px;background:transparent;color:rgba(255,255,255,.78);padding:6px 8px;font-family:inherit;font-size:13px;line-height:1.2;cursor:pointer;white-space:nowrap;';
+    later.addEventListener('click', function(){ bar.remove(); });
+    bar.appendChild(span); bar.appendChild(btn); bar.appendChild(later);
     (document.body || document.documentElement).appendChild(bar);
   };
+  /* v23：更新只在顶部提示，不再自动刷新打断答题 */
   var onControllerChange = function(){
-    if(!hadController || reloaded) return;
-    reloaded = true;
-    var busy = false;
-    try{
-      busy = !!document.body && document.body.classList.contains('quiz-mode');
-      ['quiz','result','active','listen','cloze'].forEach(function(id){
-        var el = document.getElementById(id);
-        if(el && !el.hidden) busy = true;
-      });
-    }catch(e){}
-    if(!busy){ location.reload(); return; }
+    if(!hadController) return;
     showUpdateBar();
   };
   try{ navigator.serviceWorker.addEventListener('controllerchange', onControllerChange); }catch(e){}
+
+  window.oxCheckForUpdate = function(){
+    return new Promise(function(resolve){
+      if(!('serviceWorker' in navigator)){ resolve({ok:false, msg:'当前浏览器不支持离线缓存'}); return; }
+      navigator.serviceWorker.getRegistration().then(function(reg){
+        if(!reg){ resolve({ok:false, msg:'离线缓存尚未就绪，请刷新页面后再试'}); return; }
+        var done = false, found = false;
+        var finish = function(msg){ if(done) return; done = true; resolve({ok:true, updated:found, msg:msg}); };
+        var onCC = function(){ found = true; finish('发现新版本，已更新缓存；点击顶部「立即刷新」即可生效。'); };
+        try{ navigator.serviceWorker.addEventListener('controllerchange', onCC, {once:true}); }catch(e){}
+        reg.update().then(function(){
+          setTimeout(function(){
+            if(reg.installing || reg.waiting){ found = true; finish('发现新版本，正在安装更新…'); }
+            else if(!found){ finish('当前已是最新版本'); }
+          }, 1200);
+        }).catch(function(){ finish('检查更新失败，请检查网络后重试'); });
+        setTimeout(function(){ if(!done) finish(found ? '发现新版本，正在更新…' : '当前已是最新版本'); }, 3500);
+      }).catch(function(){ resolve({ok:false, msg:'检查更新失败，请稍后再试'}); });
+    });
+  };
+
   var register = function(){
     navigator.serviceWorker.register('./pwa-sw.js', {scope:'./', updateViaCache:'none'}).then(function(reg){
       var send = function(){
@@ -122,6 +138,7 @@
       if(reg.active) send();
       navigator.serviceWorker.ready.then(send).catch(function(){});
       try{ reg.update(); }catch(e){}
+      try{ if(typeof window.refreshPwaUI === 'function') window.refreshPwaUI(); }catch(e){}
     }).catch(function(){});
   };
   if(document.readyState === 'complete') register();
