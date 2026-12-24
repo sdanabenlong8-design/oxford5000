@@ -2,7 +2,7 @@
 (function(){
   var isSW = (typeof window === 'undefined') && (typeof self !== 'undefined') && (typeof importScripts === 'function');
   if(isSW){
-    var CACHE = 'ox5000-selfhost-v2';
+    var CACHE = 'ox5000-selfhost-v3';
     var CORE = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
     var abs = function(u){ try{ return new URL(u, self.registration.scope).href; }catch(e){ return u; } };
 
@@ -38,6 +38,20 @@
       if(req.method !== 'GET') return;
       var url = new URL(req.url);
       if(url.origin !== self.location.origin) return;
+
+      /* manifest 走网络优先，确保桌面图标快捷入口等元数据能及时刷新；断网时回退缓存 */
+      if(url.pathname.indexOf('/manifest.webmanifest') !== -1){
+        e.respondWith(fetch(req, {cache:'no-store'}).then(function(r){
+          if(r && r.ok){
+            var copy = r.clone();
+            caches.open(CACHE).then(function(c){ c.put(abs('./manifest.webmanifest'), copy); });
+          }
+          return r;
+        }).catch(function(){
+          return caches.match(abs('./manifest.webmanifest')).then(function(hit){ return hit || Response.error(); });
+        }));
+        return;
+      }
 
       if(req.mode === 'navigate'){
         var reqUrl = req.url;
