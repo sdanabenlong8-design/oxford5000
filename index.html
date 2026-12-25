@@ -6,8 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="牛津 5000 词汇与短语掌握率自测卷：5,259 词 + 750 个 Oxford 官方短语、50 / 100 题可选、CEFR 分级掌握率与置信区间、自适应每日一练、今日任务清单、反应时间参与复习排期、学习报告正确率与等级趋势、场景专项、写作高分整句中译英与句子升级、新词闪卡、错题本来源管理、短语填空、收藏夹专项测试、词库筛选排序、合并式离线同步，支持安装到主屏幕离线使用。">
 <meta name="theme-color" content="#0071e3" id="meta-theme">
-<meta name="app-version" content="v28">
-<link rel="manifest" href="./manifest.webmanifest?v=28">
+<meta name="app-version" content="v29">
+<link rel="manifest" href="./manifest.webmanifest?v=29">
 <link rel="icon" type="image/png" sizes="180x180" href="./icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="牛津5000自测">
-<title>牛津 5000 词汇掌握度自测 v28</title>
+<title>牛津 5000 词汇掌握度自测 v29</title>
 <style>
   /* ===== v9：Apple 风格简洁主题（浅灰底 / 白卡片 / 蓝色胶囊按钮 / 变量化深色模式） ===== */
   :root{
@@ -505,6 +505,47 @@
     #btn-daily-review{min-height:38px;font-size:13px;padding:8px 12px;}
     .goal-pills .blv-btn{min-height:34px;font-size:12.5px;padding:6px 2px;}
   }
+  /* v29：每日侧重 / 学习目标 / 闪卡范围 / 拼写听写 / 撤销 / 报告时长与题型 */
+  .focus-pills{grid-template-columns:repeat(3,1fr);}
+  .goal-box{margin-top:12px;padding:12px 14px;border:1px solid var(--line-soft);border-radius:14px;background:var(--field);}
+  .goal-box[hidden]{display:none;}
+  .goal-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .goal-top b{font-size:13.5px;color:var(--ink);}
+  .goal-line{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:12px;color:var(--sub);line-height:1.5;}
+  .goal-bar{height:6px;border-radius:999px;background:var(--line-soft);overflow:hidden;margin-top:7px;}
+  .goal-bar i{display:block;height:100%;border-radius:inherit;background:var(--accent);}
+  .goal-suggest{margin-top:9px;}
+  .goal-suggest button{flex:none;}
+  .goal-meta{font-size:12px;color:var(--sub);line-height:1.55;margin:6px 0 0;}
+  .goal-settings{margin-top:12px;padding-top:12px;border-top:1px solid var(--line-soft);}
+  .goal-settings-head{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;}
+  .goal-settings-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;}
+  .goal-field{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--sub);min-width:0;}
+  .goal-field select,.goal-field input{width:100%;min-width:0;font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:38px;box-sizing:border-box;}
+  .undo-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:9px 12px;border-radius:12px;background:var(--field);font-size:12.5px;color:var(--sub);}
+  .undo-bar[hidden]{display:none;}
+  .learn-prefs{display:grid;grid-template-columns:1.35fr 1fr;gap:8px;margin:0 0 10px;}
+  .learn-pref{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--sub);min-width:0;}
+  .learn-pref select{width:100%;min-width:0;border-radius:10px;min-height:36px;padding:6px 10px;background:var(--field);border-color:transparent;}
+  #a-replay-row[hidden]{display:none;}
+  .dict-range-row{display:flex;flex-direction:column;gap:6px;}
+  .dict-range{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:3px;border-radius:999px;background:var(--line-soft);}
+  .dict-range .blv-btn{border:none;background:transparent;box-shadow:none;border-radius:999px;padding:6px 2px;font-size:12px;min-height:32px;color:var(--sub);justify-content:center;}
+  .dict-range .blv-btn.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12);}
+  .dict-actions button{flex:1 1 0;min-width:0;}
+  .rep-time-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 8px;}
+  .rep-time-stats .rt-cell{border:1px solid var(--line-soft);border-radius:12px;padding:8px 4px;text-align:center;}
+  .rep-time-stats b{display:block;font-size:15px;color:var(--ink);line-height:1.3;}
+  .rep-time-stats span{display:block;font-size:11px;color:var(--sub);margin-top:2px;}
+  .rep-type-stats{display:flex;flex-direction:column;gap:7px;}
+  .rep-type-stats .rlc-row{grid-template-columns:76px 1fr auto;}
+  .rep-type-stats .rlc-row b{font-size:11.5px;font-weight:500;color:var(--sub);white-space:nowrap;}
+  @media (max-width:560px){
+    .dict-actions{flex-direction:column;}
+    .dict-actions button{width:100%;flex:none;}
+    .rep-time-stats b{font-size:13.5px;}
+    .goal-settings-row{grid-template-columns:1fr;}
+  }
   .tts-pills{display:flex;gap:6px;flex-wrap:wrap;}
   .tts-pills .blv-btn{padding:6px 11px;font-size:12.5px;}
   /* v12 词库筛选 */
@@ -818,6 +859,7 @@
       <button id="btn-open-report" class="ghost sm" type="button" aria-expanded="false" aria-controls="report-card">学习报告</button>
       <button id="btn-open-scene" class="ghost sm" type="button" aria-expanded="false" aria-controls="scene-card">场景专项</button>
       <button id="btn-open-writing" class="ghost sm" type="button" aria-expanded="false" aria-controls="writing-card">写作高分</button>
+      <button id="btn-open-dict" class="ghost sm" type="button" aria-expanded="false" aria-controls="dict-card">拼写听写</button>
     </div>
 
     <div id="backup-remind" class="backup-remind no-print" hidden>
@@ -834,6 +876,7 @@
         <div class="fact"><b id="study-grad">0</b><span>错题已毕业</span></div>
       </div>
       <div id="study-week" class="study-week" aria-label="最近 7 天学习量"></div>
+      <div id="goal-box" class="goal-box" hidden></div>
       <div id="daily-task" class="daily-box">
         <div class="daily-head"><b>今日任务</b><span id="daily-progress-text" class="tiny"></span></div>
         <div class="daily-track"><div id="daily-fill" class="daily-fill"></div></div>
@@ -856,6 +899,14 @@
             <button id="goal-50" class="blv-btn" type="button" data-goal="50">50 题</button>
           </div>
         </div>
+        <div class="daily-goal daily-focus-row">
+          <span class="tiny">每日侧重</span>
+          <div id="daily-focus" class="goal-pills focus-pills" role="group" aria-label="每日一练侧重">
+            <button id="focus-balanced" class="blv-btn" type="button" data-focus="balanced" aria-pressed="true">均衡</button>
+            <button id="focus-review" class="blv-btn" type="button" data-focus="review" aria-pressed="false">多复习</button>
+            <button id="focus-new" class="blv-btn" type="button" data-focus="new" aria-pressed="false">多学新词</button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -873,6 +924,21 @@
       <p id="backup-status" class="tiny" style="margin:8px 0 0;">备份状态：还没有导出过备份。建议每周导出一次，换手机或清理浏览器后可随时恢复。</p>
       <label class="auto-backup-row no-print"><input id="chk-auto-backup" type="checkbox"> 每天首次打开自动导出一份备份</label>
       <p id="backup-copy-status" class="tiny" role="status" aria-live="polite" style="margin:4px 0 0;"></p>
+      <div id="goal-settings" class="goal-settings no-print">
+        <div class="goal-settings-head"><span class="len-label">学习目标</span><span id="goal-settings-hint" class="tiny"></span></div>
+        <div class="goal-settings-row">
+          <label class="goal-field"><span>目标等级</span>
+            <select id="goal-level" class="browse-select" aria-label="目标等级">
+              <option value="">未设置</option>
+              <option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option><option value="B2">B2</option><option value="C1">C1</option>
+              <option value="ALL">全部 A1–C1</option>
+            </select>
+          </label>
+          <label class="goal-field"><span>考试日期</span>
+            <input id="goal-date" class="browse-input" type="date" aria-label="考试日期">
+          </label>
+        </div>
+      </div>
       <div class="pwa-row no-print">
         <span class="len-label">应用</span>
         <button id="btn-install" class="ghost sm" type="button" hidden>安装到桌面</button>
@@ -880,7 +946,7 @@
         <span id="pwa-status" class="pwa-status warn">正在准备离线缓存…</span>
       </div>
       <p id="update-status" class="tiny" role="status" aria-live="polite" style="margin:6px 0 0;"></p>
-      <p id="version-info" class="version-info" role="status" aria-live="polite">当前版本 v28</p>
+      <p id="version-info" class="version-info" role="status" aria-live="polite">当前版本 v29</p>
       <div class="theme-row no-print">
         <span class="len-label">外观</span>
         <button id="btn-theme" class="ghost sm" type="button" aria-label="切换深色/浅色模式" aria-pressed="false">🌙 深色</button>
@@ -909,8 +975,9 @@
 
     <details id="guide" class="more-box">
       <summary>玩法说明与更新日志</summary>
-      <p class="tiny"><b>v28 更新：</b>① 今日任务升级为 4 项清单（到期错题 / 到期闪卡 / 每日一练 / 写作或短语填空），每项独立完成态，全部完成后给出总结；② 复习排期接入反应时间：答对但超过 5 秒或标记「不确定」不升档，连续两次 ≤2.5 秒快速答对可直接跳档；③ 学习报告新增每日正确率折线趋势与近 30 天各等级正确率变化；④ 写作专项新增「整句中译英」与「普通句升级高级句」，写作错题可按当前四分类只练并导出 CSV / Anki；⑤ 错题本可按来源筛选（自测 / 每日一练 / 场景 / 短语 / 闪卡等），支持一键只练当前筛选；⑥ 备份状态显示条目数与上次导出时间，新增一键复制备份文本和每日首次打开自动导出，检查更新明确显示当前页面版本与离线缓存版本。 <b>v27 更新：</b>① 写作专项闭环：中→英填空中途返回自动保存、可继续上次；写作错题跨轮保存，可只练错题；面板显示写作轮次、总正确率与各分类正确率；② 学习报告里的假会词清单可展开看释义、例句、翻译，支持朗读与收藏，可一次展开全部；③ 今日任务达标后显示「今日已完成 · 正确率 · 连续学习天数」，一题未答就返回不再留下 0 题进度；④ 工具面板一次只展开一个，页面更清爽；⑤ PWA 桌面图标角标显示到期错题 + 到期闪卡总数；⑥ 备份防丢：合并 / 覆盖同步前自动保留本机快照，超过 14 天未导出或从未导出时首页轻提示，并支持一键导出。v26 更新：① 每日一练升级为自适应配比：按「到期错题 / 到期闪卡 → 弱项与假会词 → 新词」抽题，今日任务显示具体配比；② 答题记录每道题反应时间，答对但超过 5 秒标为「犹豫」，学习报告新增平均反应时间、假会词清单与 10 题专项；③ 同步导入默认改为「合并」，错题、收藏、历史和打卡按条目合并，不再整包覆盖，仍可切换为「覆盖本机」；④ 学习报告的等级、词性弱项可直接点进 10 题专项，最弱清单可展开看例句、朗读、收藏；⑤ 答题反馈新增「标为不确定，加入复习」和「收藏」按钮，蒙对但没把握的词也能进入复习；⑥ 新增「写作高分」专项：80 个 B1–C1 写作替换、高频搭配、连接表达和话题短语，带例句、译文、发音和中→英填空。v25 更新：① 学习报告升级：新增近 7 / 14 / 30 天学习趋势（每日答题 + 学新词堆叠柱状图）、学习天数 / 正确率阶段对比和历次自测成绩变化；② 发音离线兜底：断网或在线音频失败时自动改用设备系统英语朗读，设置里显示当前发音方式并可点「测试发音」；③ 新增「场景专项」：旅行出行、职场商务、日常口语、学术写作、健康医疗、科技网络、环境社会、情感沟通 8 个主题，每轮 20 题、优先抽没练过的词条。v24 更新：① 今日任务新增「学新词」闪卡：每次 10 个，先回忆再看释义 / 例句 / 发音，按认识 / 模糊 / 不认识安排 1 → 3 → 7 → 15 → 30 天回顾，不认识的自动进错题本；② 答题即时反馈：选完直接显示对错、正确答案与例句，底部固定「下一题 / 提交答卷」按钮，手机上不用再滚动；自动跳题改为「答对自动下一题」，答错或不认识会停下来等你看反馈；③ 错题本和收藏夹支持搜索、按等级 / 类型筛选、只看到期、复选批量管理：错题可批量标为已掌握，收藏可批量移除或一键加入今日任务。v23 更新：① 词库压缩内嵌，首次打开更快；② 学习计划：本周打卡、最长连续天数、今天该复习的词预览；③ 弱项报告新增单词 / 短语拆分、词性弱项和最该先背的 50 条清单；④ 备份增强：记录上次导出时间，导入前自动保留一份可恢复快照；⑤ PWA 快捷入口（每日一练 / 错题复习 / 弱项报告），检测到更新只在顶部提示，不再自动刷新打断答题，增加离线可用状态与安装入口，安装后自动隐藏；⑥ 弱项强化支持 50 词冲刺。v22：修复 PWA 安装清单（改用绝对地址和内嵌图标），在 Chrome 里可以正常安装成独立应用。v21：答题、复习、拼写、听音、短语填空和结果页都加了「← 返回」按钮，手机返回手势也能回到首页；自测与错题复习进度会自动保存，可随时点「继续答题」。v20：① 新增「弱项报告」：按等级看累计正确率、近 7 / 30 天正确率，自动列出最需要巩固的 20 条并可一键强化。② 词库新增「已练过」筛选。③ 发布新版本时页面会提示刷新，减少旧缓存带来的问题。v19：修复整句朗读被在线接口拦截的问题（页面不再携带来源地址，朗读音频可正常加载）。v18：修复短语填空「听整句」没有声音的问题（在线阅读接口的美音参数改用 en，英音仍用 uk）。v17：① 新增「短语填空」：从例句里挖掉短语骨架，给出中文释义和首字母提示，练习把短语写进具体语境；答错的短语自动进入错题本。② 错题本间隔升级为 1 → 3 → 7 → 15 天，连续答对 5 次毕业。③ 词库与结果页的例句译文默认遮住，点「显示译文」再看，避免一眼看到答案。v16：牛津官网 Oxford Phrase List 的 <b>750 个常用短语（A1–C1）</b>全部收录：每条都配中文释义、精选日常 / 写作例句与翻译、同等级干扰项，可像单词一样参与自测、专项强化、每日一练、错题本、收藏夹和朗读；词库新增「单词 / 短语」筛选。v15：① 干扰项改为同词性、同等级，优先近义 / 形近；② A1–A2 的 1,602 个常用词补齐日常例句，全库 5,259 词均有例句与翻译；③ 首页新增「今日任务」——每日目标 10/20/30/50 题、到期错题一键复习、每日一练；④ 设置里新增美音 / 英音与 0.8× / 1.0× / 1.2× 语速，听过的发音会缓存复用。v14：在线发音修复；v13：B1–C1 全量例句。</p>
+      <p class="tiny"><b>v29 更新：</b>① 结果页新增「重做本轮错题」，短语填空也能只重练本轮错题；② 新词闪卡可选范围（混合 / 各级 / 短语）和每次数量（5 / 10 / 20）；③ 新增「拼写听写」，全词库按等级抽 10 题，看中文拼写或听发音写单词，答错进错题本；④ 每日一练可选侧重（均衡 / 多复习 / 多学新词）；⑤ 学习报告新增学习时长和各题型正确率；⑥ 可设目标等级与考试日期，首页显示倒计时、进度与每日新学 / 复习建议，一键调整今日目标；⑦ 合并同步前显示差异预览与上次同步时间；⑧ 错题本标为已掌握后可撤销。 <b>v28 更新：</b>① 今日任务升级为 4 项清单（到期错题 / 到期闪卡 / 每日一练 / 写作或短语填空），每项独立完成态，全部完成后给出总结；② 复习排期接入反应时间：答对但超过 5 秒或标记「不确定」不升档，连续两次 ≤2.5 秒快速答对可直接跳档；③ 学习报告新增每日正确率折线趋势与近 30 天各等级正确率变化；④ 写作专项新增「整句中译英」与「普通句升级高级句」，写作错题可按当前四分类只练并导出 CSV / Anki；⑤ 错题本可按来源筛选（自测 / 每日一练 / 场景 / 短语 / 闪卡等），支持一键只练当前筛选；⑥ 备份状态显示条目数与上次导出时间，新增一键复制备份文本和每日首次打开自动导出，检查更新明确显示当前页面版本与离线缓存版本。 <b>v27 更新：</b>① 写作专项闭环：中→英填空中途返回自动保存、可继续上次；写作错题跨轮保存，可只练错题；面板显示写作轮次、总正确率与各分类正确率；② 学习报告里的假会词清单可展开看释义、例句、翻译，支持朗读与收藏，可一次展开全部；③ 今日任务达标后显示「今日已完成 · 正确率 · 连续学习天数」，一题未答就返回不再留下 0 题进度；④ 工具面板一次只展开一个，页面更清爽；⑤ PWA 桌面图标角标显示到期错题 + 到期闪卡总数；⑥ 备份防丢：合并 / 覆盖同步前自动保留本机快照，超过 14 天未导出或从未导出时首页轻提示，并支持一键导出。v26 更新：① 每日一练升级为自适应配比：按「到期错题 / 到期闪卡 → 弱项与假会词 → 新词」抽题，今日任务显示具体配比；② 答题记录每道题反应时间，答对但超过 5 秒标为「犹豫」，学习报告新增平均反应时间、假会词清单与 10 题专项；③ 同步导入默认改为「合并」，错题、收藏、历史和打卡按条目合并，不再整包覆盖，仍可切换为「覆盖本机」；④ 学习报告的等级、词性弱项可直接点进 10 题专项，最弱清单可展开看例句、朗读、收藏；⑤ 答题反馈新增「标为不确定，加入复习」和「收藏」按钮，蒙对但没把握的词也能进入复习；⑥ 新增「写作高分」专项：80 个 B1–C1 写作替换、高频搭配、连接表达和话题短语，带例句、译文、发音和中→英填空。v25 更新：① 学习报告升级：新增近 7 / 14 / 30 天学习趋势（每日答题 + 学新词堆叠柱状图）、学习天数 / 正确率阶段对比和历次自测成绩变化；② 发音离线兜底：断网或在线音频失败时自动改用设备系统英语朗读，设置里显示当前发音方式并可点「测试发音」；③ 新增「场景专项」：旅行出行、职场商务、日常口语、学术写作、健康医疗、科技网络、环境社会、情感沟通 8 个主题，每轮 20 题、优先抽没练过的词条。v24 更新：① 今日任务新增「学新词」闪卡：每次 10 个，先回忆再看释义 / 例句 / 发音，按认识 / 模糊 / 不认识安排 1 → 3 → 7 → 15 → 30 天回顾，不认识的自动进错题本；② 答题即时反馈：选完直接显示对错、正确答案与例句，底部固定「下一题 / 提交答卷」按钮，手机上不用再滚动；自动跳题改为「答对自动下一题」，答错或不认识会停下来等你看反馈；③ 错题本和收藏夹支持搜索、按等级 / 类型筛选、只看到期、复选批量管理：错题可批量标为已掌握，收藏可批量移除或一键加入今日任务。v23 更新：① 词库压缩内嵌，首次打开更快；② 学习计划：本周打卡、最长连续天数、今天该复习的词预览；③ 弱项报告新增单词 / 短语拆分、词性弱项和最该先背的 50 条清单；④ 备份增强：记录上次导出时间，导入前自动保留一份可恢复快照；⑤ PWA 快捷入口（每日一练 / 错题复习 / 弱项报告），检测到更新只在顶部提示，不再自动刷新打断答题，增加离线可用状态与安装入口，安装后自动隐藏；⑥ 弱项强化支持 50 词冲刺。v22：修复 PWA 安装清单（改用绝对地址和内嵌图标），在 Chrome 里可以正常安装成独立应用。v21：答题、复习、拼写、听音、短语填空和结果页都加了「← 返回」按钮，手机返回手势也能回到首页；自测与错题复习进度会自动保存，可随时点「继续答题」。v20：① 新增「弱项报告」：按等级看累计正确率、近 7 / 30 天正确率，自动列出最需要巩固的 20 条并可一键强化。② 词库新增「已练过」筛选。③ 发布新版本时页面会提示刷新，减少旧缓存带来的问题。v19：修复整句朗读被在线接口拦截的问题（页面不再携带来源地址，朗读音频可正常加载）。v18：修复短语填空「听整句」没有声音的问题（在线阅读接口的美音参数改用 en，英音仍用 uk）。v17：① 新增「短语填空」：从例句里挖掉短语骨架，给出中文释义和首字母提示，练习把短语写进具体语境；答错的短语自动进入错题本。② 错题本间隔升级为 1 → 3 → 7 → 15 天，连续答对 5 次毕业。③ 词库与结果页的例句译文默认遮住，点「显示译文」再看，避免一眼看到答案。v16：牛津官网 Oxford Phrase List 的 <b>750 个常用短语（A1–C1）</b>全部收录：每条都配中文释义、精选日常 / 写作例句与翻译、同等级干扰项，可像单词一样参与自测、专项强化、每日一练、错题本、收藏夹和朗读；词库新增「单词 / 短语」筛选。v15：① 干扰项改为同词性、同等级，优先近义 / 形近；② A1–A2 的 1,602 个常用词补齐日常例句，全库 5,259 词均有例句与翻译；③ 首页新增「今日任务」——每日目标 10/20/30/50 题、到期错题一键复习、每日一练；④ 设置里新增美音 / 英音与 0.8× / 1.0× / 1.2× 语速，听过的发音会缓存复用。v14：在线发音修复；v13：B1–C1 全量例句。</p>
       <ul class="rules">
+        <li><b>v29 错题重练 / 闪卡范围 / 拼写听写 / 目标计划 / 合并预览：</b>自测和短语填空结果页可直接「重做本轮错题」，重练答错会以「本轮重练」来源进入错题本。新词闪卡顶部可选范围（混合、A1–C1、短语）和每次数量（5 / 10 / 20），并记住上次选择。首页工具区新增「拼写听写」：按等级或混合从全词库抽 10 个单词，支持看中文拼写和听发音听写，答错自动加入错题本。每日一练可选「均衡 / 多复习 / 多学新词」三种侧重，配比实时反映在今日配比里。学习报告新增累计 / 本周 / 近 30 天日均学习时长，以及标准自测、每日一练、错题复习、场景专项、短语填空、写作、拼写听写、听音等题型的正确率。设置里可设目标等级和考试日期，首页学习总览显示倒计时、目标词表已学进度、建议每天新学与复习量，并可一键按建议调整每日目标。同步面板合并前会显示对方条目与预计新增数量，完成后记录上次同步时间和方式。错题本批量「标为已掌握」后出现撤销条，可一键恢复。</li>
         <li><b>v28 今日清单 / 反应时间排期 / 正确率趋势 / 写作整句 / 来源管理 / 备份透明：</b>首页「今日任务」把到期错题、到期闪卡、每日一练、写作或短语填空拆成 4 项可独立完成的清单，全部打勾后会显示今日总结。错题本与闪卡排期接入反应时间：答对但超过 5 秒或标了不确定不再升档，连续两次 2.5 秒内答对可直接跳一档。学习报告新增每日正确率折线图和近 30 天各等级正确率变化。写作高分新增整句中译英与普通句升级高级句，可按当前分类只练写作错题并导出 CSV。错题本新增来源筛选和「只练当前筛选」。设置里可查看备份条目数、复制备份文本、开启每天首次打开自动导出，检查更新会同时显示当前页面版本和离线缓存版本。</li>
         <li><b>v27 写作闭环 / 假会词展开 / 备份提醒：</b>「写作高分」里练中→英填空中途点返回会自动保存，下次打开可点「继续上次」；答错的表达会存进写作错题本，可跨轮「只练错题」，面板显示已练轮次、总正确率和各分类正确率。学习报告里的假会词清单点开可看释义、例句与翻译，能朗读、收藏，也可一键展开全部。今日任务达标后显示今日正确率和连续学习天数；一题没答就退出不会留下 0 题进度。工具面板一次只开一个。安装为 PWA 后，桌面图标角标显示到期错题与到期闪卡数量。合并 / 覆盖同步前自动保留本机快照；超过 14 天没导出备份时，首页会轻提醒并可一键导出。</li>
         <li><b>v26 自适应每日 / 假会词 / 合并同步 / 写作专项：</b>首页「每日一练」会按「到期复习 → 弱项巩固 → 新词」自适应配比抽题，目标上方显示今日配比；做过的每题会记录反应时间，答对但超过 5 秒或答题后主动标记「不确定」的词会进入学习报告的假会词清单，可一键练 10 题。同步到手机时默认合并数据，导入前可在同步面板切换「合并（推荐）/ 覆盖本机」。学习报告里的等级条、词性弱项可点击直接练 10 题，最弱清单点开可看例句、听发音、收藏。答题反馈区新增「标为不确定，加入复习」和「收藏」。首页工具区新增「写作高分」，含 80 条写作替换 / 搭配 / 连接词 / 话题表达及中→英填空。</li>
@@ -972,6 +1039,8 @@
     <p id="rep-summary" class="rep-summary"></p>
     <div id="rep-trend" class="trend-chart" role="img" aria-label="每日学习量趋势"></div>
     <div class="rep-legend"><span><i class="lg-ans"></i>答题</span><span><i class="lg-learn"></i>学新词</span></div>
+    <div class="rep-sub">学习时长</div>
+    <div id="rep-time-stats" class="rep-time-stats"></div>
     <div class="rep-sub">每日正确率趋势</div>
     <div id="rep-acc-trend" class="trend-chart acc-chart" role="img" aria-label="每日正确率趋势"></div>
     <div class="rep-sub">历次自测成绩</div>
@@ -987,6 +1056,8 @@
     <div id="rep-levels" class="rep-levels"></div>
     <div class="rep-sub">最近 30 天等级正确率变化</div>
     <div id="rep-level-change" class="rep-level-change"></div>
+    <div class="rep-sub">各题型正确率</div>
+    <div id="rep-type-stats" class="rep-bar-list rep-type-stats"></div>
     <div class="rep-sub">单词 / 短语</div>
     <div id="rep-types" class="rep-split"></div>
     <div class="rep-sub">词性弱项 · 点击可练 10 题</div>
@@ -1010,6 +1081,32 @@
     </div>
     <p class="lead compact-lead">选一个目标场景，每轮 20 题；优先抽没练过的词和短语，答错的自动进入错题本。</p>
     <div id="scene-list" class="scene-grid"></div>
+  </section>
+
+  <!-- ===== 视图：拼写 / 听写专项 ===== -->
+  <section id="dict-card" class="card tool-card" hidden>
+    <div class="panel-head">
+      <span class="eyebrow" style="margin-bottom:0;">拼写听写 · 全词库专项</span>
+      <button id="btn-dict-close" class="ghost sm" type="button">收起</button>
+    </div>
+    <p class="lead compact-lead">从全词库随机抽 10 个单词（不含短语）：看中文拼写，或只听发音写单词。答错的自动进错题本。</p>
+    <div class="dict-range-row">
+      <span class="len-label">抽取范围</span>
+      <div id="dict-range" class="blv-group dict-range" role="group" aria-label="听写抽取范围">
+        <button class="blv-btn" type="button" data-dict-range="ALL" aria-pressed="true">混合</button>
+        <button class="blv-btn" type="button" data-dict-range="A1" aria-pressed="false">A1</button>
+        <button class="blv-btn" type="button" data-dict-range="A2" aria-pressed="false">A2</button>
+        <button class="blv-btn" type="button" data-dict-range="B1" aria-pressed="false">B1</button>
+        <button class="blv-btn" type="button" data-dict-range="B2" aria-pressed="false">B2</button>
+        <button class="blv-btn" type="button" data-dict-range="C1" aria-pressed="false">C1</button>
+      </div>
+    </div>
+    <p id="dict-range-hint" class="tiny" style="margin:6px 0 10px;"></p>
+    <div class="btn-row dict-actions" style="margin-top:0;">
+      <button id="btn-dict-spell" class="primary" type="button">看中文拼写（10 题）</button>
+      <button id="btn-dict-listen" class="ghost" type="button">听发音听写（10 题）</button>
+    </div>
+    <p id="dict-last" class="tiny" style="margin:8px 0 0;"></p>
   </section>
 
   <!-- ===== 视图：写作高分专项 ===== -->
@@ -1046,6 +1143,10 @@
       <div class="fact"><b id="book-due">0</b><span>已到期</span></div>
     </div>
     <p id="book-empty" class="desc" style="text-align:left;margin:0;font-size:14.5px;">错题本还是空的——完成一次自测后，答错或不认识的词会自动收进来。</p>
+    <div id="book-undo" class="undo-bar" hidden>
+      <span id="book-undo-text"></span>
+      <button id="btn-book-undo" class="ghost sm" type="button">撤销</button>
+    </div>
     <div id="book-actions" hidden>
       <div class="btn-row" style="margin-top:0;">
         <button id="btn-review" class="primary" type="button">开始错题复习</button>
@@ -1060,7 +1161,7 @@
           <input id="book-q" class="browse-input mgmt-input" type="search" placeholder="搜索错题…" aria-label="搜索错题">
           <select id="book-level" class="browse-select" aria-label="按等级筛选错题"><option value="ALL">全部等级</option><option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option><option value="B2">B2</option><option value="C1">C1</option></select>
           <select id="book-type" class="browse-select" aria-label="按类型筛选错题"><option value="ALL">全部类型</option><option value="word">单词</option><option value="phr">短语</option></select>
-          <select id="book-source" class="browse-select" aria-label="按来源筛选错题"><option value="ALL">全部来源</option><option value="test">标准自测</option><option value="daily">每日一练</option><option value="scene">场景专项</option><option value="cloze">短语填空</option><option value="learn">新词闪卡</option><option value="review">错题复习</option><option value="weak">弱项强化</option><option value="drill">专项强化</option><option value="browse">词库添加</option><option value="spell">拼写加测</option><option value="listen">听音加测</option><option value="legacy">历史错题</option></select>
+          <select id="book-source" class="browse-select" aria-label="按来源筛选错题"><option value="ALL">全部来源</option><option value="test">标准自测</option><option value="daily">每日一练</option><option value="scene">场景专项</option><option value="cloze">短语填空</option><option value="learn">新词闪卡</option><option value="review">错题复习</option><option value="weak">弱项强化</option><option value="drill">专项强化</option><option value="browse">词库添加</option><option value="spell">拼写加测</option><option value="listen">听音加测</option><option value="dict">拼写听写</option><option value="retry">本轮重练</option><option value="legacy">历史错题</option></select>
           <button id="book-only-due" class="blv-btn" type="button" aria-pressed="false">只看到期</button>
         </div>
         <div class="mgmt-acts">
@@ -1139,6 +1240,7 @@
     </div>
     <div id="sync-qr" class="sync-qr" hidden></div>
     <p id="sync-status" class="tiny sync-status" role="status" aria-live="polite"></p>
+    <p id="sync-last" class="tiny sync-last" role="status">还没有同步记录。合并前会先显示对方的条目数和预计新增数量。</p>
     <details class="more-box">
       <summary>同步说明</summary>
       <p class="tiny">离线二维码 / 链接里包含你的进度数据，只分享给自己的设备；数据特别大时才改用云端临时中转（约 12 小时有效，不是永久云盘）。也可以把电脑发来的链接 / 同步码粘贴到上面输入框，再点"导入 / 从云端拉取"。</p>
@@ -1229,7 +1331,7 @@
     <div id="active-main">
       <div class="view-head no-print">
         <button id="btn-active-quit" class="back-btn" type="button" aria-label="返回首页">← 返回</button>
-        <span class="view-title">主动词汇 · 拼写</span>
+        <span class="view-title" id="a-view-title">主动词汇 · 拼写</span>
       </div>
       <div class="topbar">
         <span id="a-progress">第 1 / 10 题</span>
@@ -1237,10 +1339,13 @@
       </div>
       <div class="progress" role="progressbar" aria-label="拼写测试进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="a-bar"></i></div>
       <div class="qbox">
-        <div class="ask" style="margin-top:4px;">写出对应的英文单词</div>
+        <div class="ask" id="a-ask" style="margin-top:4px;">写出对应的英文单词</div>
         <div class="a-cn" id="a-cn">—</div>
         <div class="pos" id="a-pos"></div>
         <div class="a-hint" id="a-hint"></div>
+        <div class="a-btns" id="a-replay-row" style="margin:8px 0 0;" hidden>
+          <button id="a-replay" class="say-pill" type="button">🔊 重听发音</button>
+        </div>
         <input id="a-input" class="a-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="输入英文单词，按回车提交">
         <div class="a-btns">
           <button id="a-submit" class="primary" type="button">提交</button>
@@ -1328,6 +1433,7 @@
     <div id="cloze-summary" hidden>
       <div id="cloze-summary-body"></div>
       <div class="ar-actions">
+        <button id="btn-cloze-retry-wrong" class="primary" type="button" hidden>重做本轮错题</button>
         <button id="btn-cloze-again" class="ghost" type="button">再练一组</button>
         <button id="btn-cloze-back" class="primary" type="button">返回首页</button>
       </div>
@@ -1342,6 +1448,20 @@
     <div class="view-head no-print">
       <button id="btn-learn-quit" class="back-btn" type="button" aria-label="返回首页">← 返回</button>
       <span class="view-title">新词学习</span>
+    </div>
+    <div class="learn-prefs no-print">
+      <label class="learn-pref"><span>新词范围</span>
+        <select id="learn-range" class="browse-select" aria-label="新词闪卡范围">
+          <option value="mix">混合（全部）</option>
+          <option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option><option value="B2">B2</option><option value="C1">C1</option>
+          <option value="phr">短语</option>
+        </select>
+      </label>
+      <label class="learn-pref"><span>每次数量</span>
+        <select id="learn-size" class="browse-select" aria-label="每次闪卡数量">
+          <option value="5">5 个</option><option value="10">10 个</option><option value="20">20 个</option>
+        </select>
+      </label>
     </div>
     <div id="learn-main">
       <div class="learn-head"><span id="learn-progress">第 1 / 10 张</span><span id="learn-due-info"></span></div>
@@ -1481,6 +1601,7 @@
       <h3>下一步建议</h3>
       <ul class="advice" id="r-advice"></ul>
       <div class="btn-row no-print">
+        <button id="btn-retry-wrong" class="primary" type="button" hidden>重做本轮错题</button>
         <button id="btn-again" class="primary">再测一次（优先抽新题）</button>
         <button id="btn-drill" class="ghost no-print" type="button" hidden>专项强化最弱等级（20 题）</button>
         <button id="btn-copy" class="ghost">复制成绩摘要</button>
@@ -3821,7 +3942,7 @@ const PER_LEVEL = 20;
 const DAY = 86400000;
 const BOX_DAYS = [0, 1, 3, 7, 15]; // 错题本档位：答对后的下次复习间隔（天）
 const FAST_SEC = 2.5; // v28：反应时间 ≤ 2.5 秒算快速答对，连续两次可跳档
-const APP_VERSION = 'v28';
+const APP_VERSION = 'v29';
 window.APP_VERSION = APP_VERSION;
 const KEYS = {
   progress: 'ox5000_v7_progress',
@@ -3850,7 +3971,14 @@ const KEYS = {
   whist:    'ox5000_v9_whist',
   wprogress:'ox5000_v9_wprogress',
   autobackup:'ox5000_v9_autobackup',
-  autoexportday:'ox5000_v9_autoexportday'
+  autoexportday:'ox5000_v9_autoexportday',
+  /* v29 */
+  learnpref:'ox5000_v9_learnpref',
+  dictrange:'ox5000_v9_dictrange',
+  dailyfocus:'ox5000_v9_dailyfocus',
+  plangoal:'ox5000_v9_plangoal',
+  lastsync:'ox5000_v9_lastsync',
+  masteredundo:'ox5000_v9_masteredundo'
 };
 /* 云端备用中转（离线二维码太大时才用；按顺序尝试） */
 const RELAYS = ['https://ntfy.sh', 'https://ntfy.envs.net'];
@@ -4007,7 +4135,7 @@ let weakLabel = '弱项强化', weakKind = 'weak', weakLimit = 20; // v26：自�
 let drillCount = 20;    // v26：等级专项题数（10 / 20）
 let syncImportMode = 'merge'; // v26：导入同步默认合并
 let writingFilter = 'all', writingShown = 10; // v26：写作高分专项
-let wDeck = [], wIdx = 0, wRes = [], wDone = false, wHistorySaved = false, wMode = 'fill';
+let wDeck = [], wIdx = 0, wRes = [], wDone = false, wHistorySaved = false, wMode = 'fill', wStartedAt = 0;
 let repSlowShown = 6; // v27：假会词清单默认展示 6 条，可展开全部
 let finished = false;
 let timerId = null;
@@ -4033,6 +4161,7 @@ let learnDeck = [], learnIdx = 0, learnSummary = null, learnBusy = false;
 let bookKw = '', bookLevel = 'ALL', bookType = 'ALL', bookOnlyDue = false, bookSource = 'ALL';
 let favKw = '', favLevel = 'ALL', favType = 'ALL';
 const bookSel = new Set(), favSel = new Set();
+let bookUndo = null;
 
 /* ---------- 本地存储 ---------- */
 function lsGet(k, def){ try{ const v = localStorage.getItem(k); return v===null ? def : JSON.parse(v); }catch(e){ return def; } }
@@ -4052,7 +4181,8 @@ function bookEntries(){
 /* v28：错题来源标签与来源筛选 */
 const BOOK_SRC_LABELS = {
   test:'标准自测', daily:'每日一练', scene:'场景专项', cloze:'短语填空', learn:'新词闪卡',
-  review:'错题复习', weak:'弱项强化', drill:'专项强化', browse:'词库添加', spell:'拼写加测', listen:'听音加测', legacy:'历史错题'
+  review:'错题复习', weak:'弱项强化', drill:'专项强化', browse:'词库添加', spell:'拼写加测', listen:'听音加测', legacy:'历史错题',
+  retry:'本轮重练', dict:'拼写听写'
 };
 function bookSrcOf(e){ return (e && e.src && BOOK_SRC_LABELS[e.src]) ? e.src : 'legacy'; }
 function bookSrcLabel(e){ return BOOK_SRC_LABELS[bookSrcOf(e)] || '历史错题'; }
@@ -4221,7 +4351,7 @@ function dayKey(ts){
   const d = new Date(ts); const p = n => String(n).padStart(2,'0');
   return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;
 }
-function emptyStudyDay(){ return {sessions:0, answers:0, correct:0, sec:0, active:0, listen:0, learn:0, daily:0, writing:0, cloze:0, v28:0, lv:{}}; }
+function emptyStudyDay(){ return {sessions:0, answers:0, correct:0, sec:0, active:0, listen:0, learn:0, daily:0, writing:0, cloze:0, v28:0, lv:{}, types:{}}; }
 function normalizeStudy(st){
   const out = {days:{}, totals:{sessions:0, answers:0, correct:0, sec:0, graduated:0, active:0, listen:0, learn:0, daily:0, writing:0, cloze:0}};
   if(st && typeof st === 'object'){
@@ -4235,6 +4365,16 @@ function normalizeStudy(st){
         });
       }
       day.lv = lv;
+      const types = {};
+      if(day.types && typeof day.types === 'object'){
+        Object.keys(day.types).forEach(tk=>{
+          const x = day.types[tk];
+          if(!x || typeof x !== 'object') return;
+          const a = Math.max(0, parseInt(x.a, 10) || 0), c = Math.max(0, parseInt(x.c, 10) || 0), sec = Math.max(0, Math.round(Number(x.sec) || 0));
+          if(a || c || sec) types[String(tk).slice(0, 20)] = {a, c, sec};
+        });
+      }
+      day.types = types;
       out.days[k] = day;
     });
     if(st.totals && typeof st.totals === 'object') Object.assign(out.totals, st.totals);
@@ -4256,6 +4396,11 @@ function mergeStudyLog(a, b){
     LEVELS.forEach(l=>{
       const a1 = xlv[l] || {a:0,c:0}, b1 = ylv[l] || {a:0,c:0};
       xlv[l] = {a: Math.max(a1.a || 0, b1.a || 0), c: Math.max(a1.c || 0, b1.c || 0)};
+    });
+    const xt = x.types || (x.types = {}), yt = y.types || {};
+    Object.keys(yt).forEach(tk=>{
+      const a1 = xt[tk] || {a:0,c:0,sec:0}, b1 = yt[tk] || {a:0,c:0,sec:0};
+      xt[tk] = {a: Math.max(a1.a || 0, b1.a || 0), c: Math.max(a1.c || 0, b1.c || 0), sec: Math.max(a1.sec || 0, b1.sec || 0)};
     });
   });
   const ks = Object.keys(out.days).sort();
@@ -4313,6 +4458,17 @@ function logStudy(ev){
       cur.a = (cur.a || 0) + (parseInt(x.a, 10) || 0);
       cur.c = (cur.c || 0) + (parseInt(x.c, 10) || 0);
       dd.lv[l] = cur;
+    });
+  }
+  if(ev.types && typeof ev.types === 'object'){
+    dd.types = dd.types || {};
+    Object.keys(ev.types).forEach(tk=>{
+      const x = ev.types[tk]; if(!x || typeof x !== 'object') return;
+      const cur = dd.types[tk] || {a:0, c:0, sec:0};
+      cur.a = (cur.a || 0) + Math.max(0, parseInt(x.a, 10) || 0);
+      cur.c = (cur.c || 0) + Math.max(0, parseInt(x.c, 10) || 0);
+      cur.sec = (cur.sec || 0) + Math.max(0, Math.round(Number(x.sec) || 0));
+      dd.types[tk] = cur;
     });
   }
   if(ev.graduated){ st.totals.graduated += ev.graduated; }
@@ -4510,11 +4666,103 @@ function renderDailyTask(){
     const b = $('goal-' + g);
     if(b){ b.classList.toggle('on', goal === g); b.setAttribute('aria-pressed', goal === g ? 'true' : 'false'); }
   });
+  const focus = getDailyFocus();
+  document.querySelectorAll('#daily-focus [data-focus]').forEach(b=>{
+    const on = b.getAttribute('data-focus') === focus;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  renderGoalBox();
   updateAppBadge();
 }
 function setDailyGoal(n){
   if([10,20,30,50].indexOf(n) === -1) return;
   dailyGoal = n; lsSet(KEYS.goal, n); renderDailyTask();
+}
+/* ---------- v29：学习目标（目标等级 + 考试日期 + 每日建议） ---------- */
+function todayLocalMidnight(){ const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+function getGoal(){
+  const raw = lsGet(KEYS.plangoal, null);
+  if(!raw || typeof raw !== 'object') return null;
+  const level = String(raw.level || '');
+  if(['A1','A2','B1','B2','C1','ALL'].indexOf(level) === -1) return null;
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(String(raw.date || '')) ? String(raw.date) : '';
+  return {level, date};
+}
+function saveGoal(g){
+  if(!g || ['A1','A2','B1','B2','C1','ALL'].indexOf(g.level) === -1) lsDel(KEYS.plangoal);
+  else lsSet(KEYS.plangoal, {level:g.level, date:/^\d{4}-\d{2}-\d{2}$/.test(String(g.date || '')) ? g.date : ''});
+  refreshGoalSettingsUI(); renderGoalBox();
+}
+function goalDaysLeft(dateStr){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(String(dateStr || ''))) return null;
+  const p = dateStr.split('-').map(Number);
+  const target = new Date(p[0], p[1] - 1, p[2]);
+  return Math.round((target.getTime() - todayLocalMidnight().getTime()) / DAY);
+}
+function renderGoalBox(){
+  const box = $('goal-box'); if(!box) return;
+  const g = getGoal();
+  box.hidden = false;
+  if(!g){
+    box.innerHTML = `<div class="goal-top"><b>学习目标</b><button id="btn-goal-edit" class="ghost sm" type="button">设定目标</button></div>
+      <p class="goal-meta">设定目标等级和考试日期后，这里会显示倒计时、已学进度和每天的新学 / 复习建议。</p>`;
+    window.__goalInfo = null;
+    return;
+  }
+  const pool = g.level === 'ALL' ? QUESTIONS : QUESTIONS.filter(q => q.l === g.level);
+  const seenSet = new Set(getSeen());
+  let seenN = 0; pool.forEach(q => { if(seenSet.has(q.id)) seenN++; });
+  const total = pool.length, remaining = Math.max(0, total - seenN);
+  const pct = total ? Math.round(seenN / total * 100) : 0;
+  const dleft = goalDaysLeft(g.date);
+  let dateTxt = '未设置考试日期';
+  if(dleft !== null){
+    if(dleft > 0) dateTxt = `距 ${g.date} 还有 <b>${dleft}</b> 天`;
+    else if(dleft === 0) dateTxt = `今天就是考试日（${g.date}）`;
+    else dateTxt = `考试日期 ${g.date} 已过 ${-dleft} 天`;
+  }
+  let perDay = 0, reviewN = 0, suggested = dailyGoal;
+  if(dleft !== null && dleft > 0 && remaining > 0){
+    perDay = Math.max(1, Math.min(80, Math.ceil(remaining / dleft)));
+    reviewN = Math.max(10, Math.round(perDay * 1.5));
+    const need = perDay + reviewN;
+    suggested = [10,20,30,50].find(x => x >= need) || 50;
+  }
+  let suggestTxt = '';
+  if(remaining === 0) suggestTxt = '这个目标词表已经全部见过，继续保持复习即可。';
+  else if(dleft === null) suggestTxt = '设置考试日期后，会按剩余天数和词量给出每天的新学 / 复习建议。';
+  else if(dleft <= 0) suggestTxt = '考试日期已到，可修改考试日期或改为长期复习。';
+  else suggestTxt = `建议每天新学 <b>${perDay}</b> 个 · 复习 <b>${reviewN}</b> 题`;
+  const applyBtn = (dleft !== null && dleft > 0 && remaining > 0)
+    ? (dailyGoal === suggested
+      ? `<button class="ghost sm" type="button" disabled>已按建议 ${suggested} 题/天</button>`
+      : `<button id="btn-goal-apply" class="ghost sm" type="button">按建议设为 ${suggested} 题/天</button>`)
+    : '';
+  const lvlLabel = g.level === 'ALL' ? '全部 A1–C1' : g.level;
+  box.innerHTML = `<div class="goal-top"><b>目标 · ${lvlLabel}</b><button id="btn-goal-edit" class="ghost sm" type="button">修改</button></div>
+    <div class="goal-line"><span>${dateTxt}</span><span>已学 <b>${seenN.toLocaleString()}</b> / ${total.toLocaleString()} · ${pct}%</span></div>
+    <div class="goal-bar" role="progressbar" aria-label="目标词表已学进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
+    <div class="goal-line goal-suggest"><span>${suggestTxt}</span>${applyBtn}</div>`;
+  window.__goalInfo = {level:g.level, date:g.date, total, seen:seenN, remaining, pct, daysLeft:dleft, perDayNew:perDay, review:reviewN, suggestedGoal:suggested};
+}
+function refreshGoalSettingsUI(){
+  const g = getGoal();
+  const lvSel = $('goal-level'), dtInp = $('goal-date'), hint = $('goal-settings-hint');
+  if(lvSel) lvSel.value = g ? g.level : '';
+  if(dtInp) dtInp.value = g ? g.date : '';
+  if(hint) hint.textContent = g ? (g.date ? '首页已显示倒计时与每日建议' : '再选考试日期即可计算倒计时') : '设置后会显示在首页学习总览';
+}
+function openGoalSettings(){
+  const box = $('more-box');
+  if(box) box.open = true;
+  try{ if($('goal-level') && $('goal-level').scrollIntoView) $('goal-level').scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){}
+  try{ if($('goal-level')) $('goal-level').focus(); }catch(e){}
+}
+function onGoalSettingsChange(){
+  const level = ($('goal-level') && $('goal-level').value) || '';
+  const date = ($('goal-date') && $('goal-date').value) || '';
+  if(!level){ lsDel(KEYS.plangoal); refreshGoalSettingsUI(); renderGoalBox(); return; }
+  saveGoal({level, date});
 }
 
 /* 首次使用 v7 时，把 v6 / v5 / v4 / v3 的已见词、历史成绩、错题本、收藏、主题、长度、同步码顺手迁过来 */
@@ -4853,13 +5101,25 @@ function dailyPools(now){
   const weak = weakPool.filter(id => !dueMap.has(id));
   return {pins, due, weak};
 }
+function getDailyFocus(){
+  const v = lsGet(KEYS.dailyfocus, 'balanced');
+  return (v === 'review' || v === 'new') ? v : 'balanced';
+}
+function setDailyFocus(v){
+  if(v !== 'balanced' && v !== 'review' && v !== 'new') return;
+  lsSet(KEYS.dailyfocus, v);
+  renderDailyTask();
+}
 function dailyMixTargets(n, pools){
   const pinCount = Math.min(pools.pins.length, n);
   const remain = Math.max(0, n - pinCount);
-  const dueCount = Math.min(pools.due.length, Math.max(0, Math.ceil(n * 0.5)), remain);
-  const weakCount = Math.min(pools.weak.length, Math.max(0, Math.ceil(n * 0.3)), remain - dueCount);
+  const focus = getDailyFocus();
+  const dueRate = focus === 'review' ? 0.6 : (focus === 'new' ? 0.25 : 0.5);
+  const weakRate = focus === 'review' ? 0.3 : (focus === 'new' ? 0.15 : 0.3);
+  const dueCount = Math.min(pools.due.length, Math.max(0, Math.ceil(n * dueRate)), remain);
+  const weakCount = Math.min(pools.weak.length, Math.max(0, Math.ceil(n * weakRate)), remain - dueCount);
   const newTarget = Math.max(0, remain - dueCount - weakCount);
-  return {pin:pinCount, due:dueCount, weak:weakCount, new:newTarget};
+  return {pin:pinCount, due:dueCount, weak:weakCount, new:newTarget, focus};
 }
 function buildDailySelection(n){
   const pools = dailyPools(Date.now());
@@ -4946,8 +5206,8 @@ function startReview(){
 }
 
 function hideToolPanels(){
-  ['book-card','fav-card','sync-card','browse-card','report-card','scene-card','writing-card'].forEach(id=>{ const c = $(id); if(c) c.hidden = true; });
-  ['btn-open-book','btn-open-fav','btn-open-sync','btn-browse','btn-open-report','btn-open-scene','btn-open-writing'].forEach(id=>{ const b = $(id); if(b && b.setAttribute) b.setAttribute('aria-expanded','false'); });
+  ['book-card','fav-card','sync-card','browse-card','report-card','scene-card','writing-card','dict-card'].forEach(id=>{ const c = $(id); if(c) c.hidden = true; });
+  ['btn-open-book','btn-open-fav','btn-open-sync','btn-browse','btn-open-report','btn-open-scene','btn-open-writing','btn-open-dict'].forEach(id=>{ const b = $(id); if(b && b.setAttribute) b.setAttribute('aria-expanded','false'); });
 }
 function startWeakQuiz(ids, limit, opts){
   ids = (ids || []).filter(id => QUESTIONS[id]);
@@ -5044,8 +5304,32 @@ function refreshSceneList(){
 }
 
 /* ---------- v24：新词学习（闪卡） ---------- */
-function drawLearnDeck(n){
-  n = n || 10;
+function getLearnPref(){
+  const raw = lsGet(KEYS.learnpref, null);
+  const ranges = ['mix','A1','A2','B1','B2','C1','phr'];
+  const sizes = [5,10,20];
+  const range = raw && ranges.indexOf(raw.range) !== -1 ? raw.range : 'mix';
+  const size = raw && sizes.indexOf(Number(raw.size)) !== -1 ? Number(raw.size) : 10;
+  return {range, size};
+}
+function saveLearnPref(p){
+  const ranges = ['mix','A1','A2','B1','B2','C1','phr'];
+  const sizes = [5,10,20];
+  const range = ranges.indexOf(p.range) !== -1 ? p.range : 'mix';
+  const size = sizes.indexOf(Number(p.size)) !== -1 ? Number(p.size) : 10;
+  lsSet(KEYS.learnpref, {range, size});
+  return {range, size};
+}
+function refreshLearnPrefsUI(){
+  const p = getLearnPref();
+  if($('learn-range')) $('learn-range').value = p.range;
+  if($('learn-size')) $('learn-size').value = String(p.size);
+}
+function drawLearnDeck(n, range){
+  const pref = getLearnPref();
+  n = n || pref.size || 10;
+  range = range || pref.range || 'mix';
+  const inRange = q => range === 'mix' ? true : (range === 'phr' ? q.p === '短语' : q.l === range);
   const now = Date.now();
   const m = getLearn();
   const book = getBook();
@@ -5054,8 +5338,8 @@ function drawLearnDeck(n){
     .filter(e => QUESTIONS[e.id] && (e.dueAt || 0) <= now)
     .sort((a,b)=>(a.dueAt||0)-(b.dueAt||0))
     .map(e=>e.id);
-  const fresh = shuffle(QUESTIONS.filter(q => !m[q.id] && !book[q.id] && !seen.has(q.id)).map(q=>q.id));
-  const rest  = shuffle(QUESTIONS.filter(q => !m[q.id] && !book[q.id] && seen.has(q.id)).map(q=>q.id));
+  const fresh = shuffle(QUESTIONS.filter(q => inRange(q) && !m[q.id] && !book[q.id] && !seen.has(q.id)).map(q=>q.id));
+  const rest  = shuffle(QUESTIONS.filter(q => inRange(q) && !m[q.id] && !book[q.id] && seen.has(q.id)).map(q=>q.id));
   const picks = [];
   const used = new Set();
   const add = id => { if(picks.length < n && !used.has(id)){ used.add(id); picks.push(id); } };
@@ -5064,8 +5348,22 @@ function drawLearnDeck(n){
   rest.forEach(add);
   return picks;
 }
+function redrawLearnForPref(p){
+  if(!$('learn') || $('learn').hidden || !learnSummary){ if(p) saveLearnPref(p); refreshLearnPrefsUI(); return; }
+  const next = p || getLearnPref();
+  const touched = (learnIdx > 0) || ((learnSummary.yes || 0) + (learnSummary.maybe || 0) + (learnSummary.no || 0) > 0);
+  if(touched && !confirm('切换范围或数量会重新抽取本轮闪卡，已评分的进度将丢失，继续？')){ refreshLearnPrefsUI(); return; }
+  saveLearnPref(next);
+  refreshLearnPrefsUI();
+  learnDeck = drawLearnDeck(next.size, next.range);
+  learnIdx = 0; learnSummary = {yes:0, maybe:0, no:0};
+  renderLearn();
+  window.scrollTo({top:0});
+}
 function startLearn(){
-  learnDeck = drawLearnDeck(10);
+  const pref = getLearnPref();
+  refreshLearnPrefsUI();
+  learnDeck = drawLearnDeck(pref.size, pref.range);
   learnIdx = 0; learnSummary = {yes:0, maybe:0, no:0};
   hideToolPanels();
   ['intro','result','quiz','active','listen','cloze','wquiz'].forEach(id=>{ const el = $(id); if(el) el.hidden = true; });
@@ -5081,8 +5379,9 @@ function renderLearn(){
     $('learn-main').hidden = true;
     $('learn-summary').hidden = false;
     $('learn-summary-big').textContent = '0 个';
-    $('learn-summary-p').textContent = '暂时没有可学的新词，今天的到期闪卡也已复习完。可以去「每日一练」自测，或明天再来。';
+    $('learn-summary-p').textContent = '当前范围内暂时没有可学的新词，今天的到期闪卡也已复习完。可以换个范围、去「每日一练」自测，或明天再来。';
     $('btn-learn-more').hidden = false;
+    $('btn-learn-more').textContent = `再学 ${getLearnPref().size} 个`;
     return;
   }
   if(learnIdx >= learnDeck.length){ finishLearn(); return; }
@@ -5157,6 +5456,7 @@ function finishLearn(){
   $('learn-summary').hidden = false;
   $('learn-summary-big').textContent = `${total} 个`;
   $('learn-summary-p').innerHTML = `这一组新词已过完：认识 <b>${s.yes || 0}</b> 个 · 模糊 <b>${s.maybe || 0}</b> 个 · 不认识 <b>${s.no || 0}</b> 个。认识的词按 1 → 3 → 7 → 15 → 30 天回顾；模糊和不认识的词 1 天后再次出现，不认识的已自动加入错题本。`;
+  $('btn-learn-more').textContent = `再学 ${getLearnPref().size} 个`;
   refreshIntro();
   refreshBookUI();
   cloudAutoPush();
@@ -5181,7 +5481,7 @@ function markView(tag){
 function leaveConfirmKind(){
   const a = $('active'), l = $('listen');
   const am = $('active-main'), lm = $('listen-main');
-  if(a && !a.hidden && am && !am.hidden && (activeIdx > 0 || activeRes.length > 0)) return '拼写';
+  if(a && !a.hidden && am && !am.hidden && (activeIdx > 0 || activeRes.length > 0)) return (activeCtx && activeCtx.type === 'dict') ? '拼写听写' : '拼写';
   if(l && !l.hidden && lm && !lm.hidden && (listenIdx > 0 || listenRes.length > 0)) return '听音';
   const w = $('wquiz'), wm = $('wquiz-main');
   if(w && !w.hidden && wm && !wm.hidden && wRes.length > 0) return '写作填空';
@@ -5534,7 +5834,7 @@ function submit(){
   if(autoTimer) clearTimeout(autoTimer);
   const now = Date.now();
   const endTs = (hiddenAt && hiddenAt > startTs) ? hiddenAt : now;
-  const usedSec = Math.round(elapsedBase + Math.max(0, endTs - startTs)/1000);
+  const usedSec = Math.max(1, Math.round(elapsedBase + Math.max(0, endTs - startTs)/1000));
   hiddenAt = 0;
   const s = computeStats();
 
@@ -5546,7 +5846,7 @@ function submit(){
   let rtN = 0, rtSum = 0, slowCount = 0;
   const todayNow = now;
   const dayLv = {};
-  const srcMode = mode || 'test';
+  const srcMode = (mode === 'weak' && weakKind === 'retry') ? 'retry' : (mode || 'test');
   deck.forEach((d,i)=>{
     const qid = d.qid;
     const a = answers[i];
@@ -5644,11 +5944,13 @@ function submit(){
     const acc = attempted ? s.totalCorrect / attempted : 0;
     pct = Math.round(acc * 100);
     const wl = weakLabel || '弱项强化';
-    const wdesc = weakKind === 'slow'
+    const wdesc = weakKind === 'retry'
+      ? '只重做上一轮答错或不认识的词条（每轮最多 20 个）：答对按间隔升档，再答错或不认识会以「本轮重练」来源留在错题本并重置为现在到期。'
+      : (weakKind === 'slow'
       ? '只练“答对但反应慢 / 主动标记不确定”的假会词：答对升档，答错或不认识会重置为“现在到期”；回到学习报告可继续看平均反应时间。'
       : (weakKind === 'pos'
         ? `只练${wl}里的词条：答对升档，答错或不认识会进入错题本，回到首页可继续按间隔复习。`
-        : '只测错题本里最需要巩固的词条：答对升档，答错或不认识重置为“现在到期”；回到首页可继续按 1 → 3 → 7 → 15 天复习。');
+        : '只测错题本里最需要巩固的词条：答对升档，答错或不认识重置为“现在到期”；回到首页可继续按 1 → 3 → 7 → 15 天复习。'));
     loc = {tag:wl, desc:wdesc};
     entry = {ts:now, mode:'weak', weakKind, rate:pct, est:0, level:wl, correct:s.totalCorrect, attempted, unsure:s.totalUnsure, total:deck.length, sec:usedSec, newCount, graduated, bookAfter};
   }else if(mode === 'drill'){
@@ -5683,7 +5985,12 @@ function submit(){
   hist.unshift(entry);
   if(hist.length > 30) hist.length = 30;
   lsSet(KEYS.history, hist);
-  logStudy({session:1, answers:s.totalAttempted + s.totalUnsure, correct:s.totalCorrect, sec:usedSec, graduated, daily: mode === 'daily' ? 1 : 0, levels: dayLv});
+  let typeKey = 'test';
+  if(mode === 'daily') typeKey = 'daily';
+  else if(mode === 'review') typeKey = 'review';
+  else if(mode === 'scene') typeKey = 'scene';
+  else if(mode !== 'test') typeKey = 'other';
+  logStudy({session:1, answers:s.totalAttempted + s.totalUnsure, correct:s.totalCorrect, sec:usedSec, graduated, daily: mode === 'daily' ? 1 : 0, levels: dayLv, types:{[typeKey]:{a:s.totalAttempted + s.totalUnsure, c:s.totalCorrect, sec:usedSec}}});
 
   window.__lastSubmitTs = now;
   renderResult(s, loc, usedSec, pct);
@@ -5800,22 +6107,60 @@ function startBookSpell(){
   if(!ids.length){ alert('错题本里还没有可拼写的单词（短语不参与拼写测试）。'); return; }
   startActiveFrom(shuffle(ids.slice()).slice(0, Math.min(20, ids.length)), {type:'book'});
 }
+/* v29：全词库拼写 / 听写专项 */
+let dictRange = (function(){
+  const v = lsGet(KEYS.dictrange, 'ALL');
+  return ['ALL','A1','A2','B1','B2','C1'].indexOf(v) !== -1 ? v : 'ALL';
+})();
+function dictPool(range){
+  return QUESTIONS.filter(q => q.p !== '短语' && (range === 'ALL' || q.l === range));
+}
+function refreshDictUI(){
+  document.querySelectorAll('#dict-range [data-dict-range]').forEach(b=>{
+    const on = b.getAttribute('data-dict-range') === dictRange;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  const n = dictPool(dictRange).length;
+  if($('dict-range-hint')) $('dict-range-hint').textContent = dictRange === 'ALL'
+    ? `混合：从 A1–C1 共 ${n.toLocaleString()} 个单词中随机抽 10 题（不含短语）。`
+    : `${dictRange}：从该等级 ${n.toLocaleString()} 个单词中随机抽 10 题（不含短语）。`;
+}
+function setDictRange(v){
+  if(['ALL','A1','A2','B1','B2','C1'].indexOf(v) === -1) return;
+  dictRange = v; lsSet(KEYS.dictrange, v); refreshDictUI();
+}
+function startDict(mode){
+  const listen = mode === 'listen';
+  if(listen && typeof Audio === 'undefined' && !('speechSynthesis' in window)){ alert('当前浏览器不支持语音播放，无法进行听写。'); return; }
+  const pool = dictPool(dictRange);
+  const ids = shuffle(pool.map(q => q.id)).slice(0, Math.min(10, pool.length));
+  if(!ids.length){ alert('这个范围暂时没有可练习的单词。'); return; }
+  startActiveFrom(ids, {type:'dict', mode: listen ? 'listen' : 'spell', level: dictRange});
+}
 
 function renderActive(){
   const q = QUESTIONS[activeDeck[activeIdx]];
+  const isDict = activeCtx && activeCtx.type === 'dict';
+  const isDictListen = isDict && activeCtx.mode === 'listen';
+  if($('a-view-title')) $('a-view-title').textContent = isDict ? (isDictListen ? '拼写听写 · 听发音' : '拼写听写 · 看中文') : '主动词汇 · 拼写';
+  if($('a-answered')) $('a-answered').textContent = isDictListen ? '听音写单词' : '看中文拼英文';
+  if($('a-ask')) $('a-ask').textContent = isDictListen ? '点击喇叭听单词发音，写出你听到的英文单词' : '写出对应的英文单词';
   $('a-progress').textContent = `第 ${activeIdx+1} / ${activeDeck.length} 题`;
   $('a-bar').style.width = ((activeIdx+1)/activeDeck.length*100).toFixed(1)+'%';
   const abar = $('a-bar').parentElement;
   if(abar && abar.setAttribute) abar.setAttribute('aria-valuenow', Math.round((activeIdx+1)/activeDeck.length*100));
-  $('a-cn').textContent = q.a[0];
-  $('a-pos').textContent = q.p;
+  $('a-cn').textContent = isDictListen ? '🔊 听发音，写出这个单词' : q.a[0];
+  $('a-pos').textContent = isDictListen ? '' : q.p;
+  $('a-pos').hidden = isDictListen;
   const hint = q.w.split('').map((ch,i)=> i===0 ? ch.toUpperCase() : '_').join(' ');
   $('a-hint').textContent = hint + `（${q.w.length} 个字母）`;
+  if($('a-replay-row')) $('a-replay-row').hidden = !isDictListen;
   const input = $('a-input');
   input.value = ''; input.disabled = false;
   $('a-feedback').hidden = true; $('a-feedback').innerHTML = '';
   $('a-submit').hidden = false; $('a-skip').hidden = false;
   $('a-next').hidden = true; $('a-say').hidden = true;
+  if(isDictListen) setTimeout(()=>{ try{ speak(q.w); }catch(e){} }, 120);
   try{ input.focus(); }catch(e){}
 }
 
@@ -5865,7 +6210,8 @@ function finishActive(){
   const total = activeRes.length;
   const okN = activeRes.filter(r => r.ok).length;
   const rate = total ? Math.round(okN / total * 100) : 0;
-  logStudy({answers:total, correct:okN, active:total});
+  const isDictActive = activeCtx && activeCtx.type === 'dict';
+  logStudy({answers:total, correct:okN, active:total, types:{[isDictActive ? 'dict' : 'spell']:{a:total, c:okN}}});
   const rows = activeRes.map(r=>{
     const q = QUESTIONS[r.qid];
     return `<div class="ar-item ${r.ok ? 'ok' : 'bad'}">
@@ -5875,23 +6221,28 @@ function finishActive(){
   }).join('');
   const isCustom = activeCtx && activeCtx.type !== 'result';
   if(isCustom){
-    const label = activeCtx.type === 'fav' ? '收藏夹拼写' : '错题拼写';
+    const isDictCtx = activeCtx.type === 'dict';
+    const label = activeCtx.type === 'fav' ? '收藏夹拼写' : (isDictCtx ? (activeCtx.mode === 'listen' ? '听写专项' : '拼写专项') : '错题拼写');
+    const srcKey = isDictCtx ? 'dict' : 'spell';
     // 拼错的词写入错题本（已有则重置为现在到期）
     const book = getBook(); const now = Date.now(); let changed = false;
     activeRes.forEach(r=>{
       if(r.ok) return;
       const qid = r.qid; const e = book[qid];
-      if(e){ e.wrong = (e.wrong || 0) + 1; e.box = 0; e.src = 'spell'; e.fast = 0; e.lastAt = now; e.dueAt = now; }
-      else { book[qid] = {id:qid, box:0, wrong:1, right:0, addedAt:now, lastAt:now, dueAt:now, src:'spell'}; }
+      if(e){ e.wrong = (e.wrong || 0) + 1; e.box = 0; e.src = srcKey; e.fast = 0; e.lastAt = now; e.dueAt = now; }
+      else { book[qid] = {id:qid, box:0, wrong:1, right:0, addedAt:now, lastAt:now, dueAt:now, src:srcKey}; }
       changed = true;
     });
     if(changed){ saveBook(book); refreshBookUI(); refreshFavUI(); cloudAutoPush(); }
     $('active-main').hidden = true;
     $('active').hidden = false;
     $('active-summary').hidden = false;
+    const subTxt = okN === total
+      ? (isDictCtx ? '全部写对了，这一组单词都掌握了。' : (activeCtx.type === 'fav' ? '全部拼写正确，这一轮收藏的词都记住了。' : '全部拼写正确，错题本这一轮都写对了。'))
+      : (isDictCtx ? '写错的词已自动加入错题本并标为现在到期，可以先看例句、听发音再回来重测。' : '拼错的词已自动加入错题本并标为现在到期，稍后可以先看例句再回来重测。');
     $('active-summary-body').innerHTML =
       `<div class="ar-head">${label}正确率 <b>${rate}%</b>（${okN} / ${total}）</div>
-       <p class="desc" style="text-align:left;max-width:none;margin:0 0 12px;font-size:14.5px;">${okN === total ? (activeCtx.type === 'fav' ? '全部拼写正确，这一轮收藏的词都记住了。' : '全部拼写正确，错题本这一轮都写对了。') : '拼错的词已自动加入错题本并标为现在到期，稍后可以先看例句再回来重测。'}</p>
+       <p class="desc" style="text-align:left;max-width:none;margin:0 0 12px;font-size:14.5px;">${subTxt}</p>
        <div class="ar-list">${rows}</div>`;
     $('btn-active-again').textContent = `再测一轮${label}`;
     refreshIntro();
@@ -6028,7 +6379,7 @@ function finishListen(){
   const total = listenRes.length;
   const okN = listenRes.filter(r=>r.ok).length;
   const rate = total ? Math.round(okN / total * 100) : 0;
-  logStudy({answers:total, correct:okN, listen:total});
+  logStudy({answers:total, correct:okN, listen:total, types:{listen:{a:total, c:okN}}});
   const rows = listenRes.map(r=>{
     const q = QUESTIONS[r.qid];
     return `<div class="ar-item ${r.ok ? 'ok' : 'bad'}">
@@ -6126,7 +6477,7 @@ function recordPractice(qid, ok, rt){
   addLevelStat(q, ok);
   const levels = {};
   if(q && q.l) levels[q.l] = {a:1, c: ok ? 1 : 0};
-  logStudy({answers:1, correct:ok ? 1 : 0, levels});
+  logStudy({answers:1, correct:ok ? 1 : 0, levels, sec:Math.round(sec), types:{cloze:{a:1, c:ok ? 1 : 0, sec:Math.round(sec)}}});
 }
 function drawPhraseCloze(n){
   const pool = QUESTIONS.filter(q => q.p === '短语' && q.clz);
@@ -6154,12 +6505,22 @@ function openClozeView(){
   $('cloze-summary-body').innerHTML = '';
   window.scrollTo({top:0});
 }
+function startClozeFrom(ids){
+  const list = (ids || []).filter(id => QUESTIONS[id] && QUESTIONS[id].clz);
+  if(!list.length){ alert('这一组没有可重练的短语。'); return; }
+  clozeDeck = shuffle(list.slice()); clozeIdx = 0; clozeRes = [];
+  openClozeView();
+  renderCloze();
+}
 function startPhraseCloze(){
   const ids = drawPhraseCloze(10);
   if(!ids.length){ alert('暂时没有可练习的短语。'); return; }
-  clozeDeck = ids; clozeIdx = 0; clozeRes = [];
-  openClozeView();
-  renderCloze();
+  startClozeFrom(ids);
+}
+function retryClozeWrong(){
+  const ids = (window.__clozeWrongIds || []).filter(id => QUESTIONS[id]);
+  if(!ids.length){ alert('本轮没有错题。'); return; }
+  startClozeFrom(ids);
 }
 function renderCloze(){
   const q = QUESTIONS[clozeDeck[clozeIdx]], c = q.clz;
@@ -6224,6 +6585,14 @@ function finishCloze(){
       <div><b>${esc(c.t)}</b> <span class="lv-tag">${q.l}</span> <span class="zh">${esc(q.a[0])}</span><br><span class="zh" lang="en">${esc(q.en)}</span>${r.ok ? '' : `<br><span class="zh">你写的：<em>${esc(r.input || '（跳过）')}</em> · 短语原形：${esc(q.w)}</span>`}</div>
     </div>`;
   }).join('');
+  window.__clozeWrongIds = Array.from(new Set(clozeRes.filter(r => !r.ok).map(r => r.qid)));
+  const cRetry = $('btn-cloze-retry-wrong');
+  if(cRetry){
+    cRetry.hidden = !window.__clozeWrongIds.length;
+    cRetry.textContent = `重做本轮错题（${window.__clozeWrongIds.length} 题）`;
+    cRetry.className = window.__clozeWrongIds.length ? 'primary' : 'ghost';
+  }
+  if($('btn-cloze-back')) $('btn-cloze-back').className = window.__clozeWrongIds.length ? 'ghost' : 'primary';
   $('cloze-main').hidden = true;
   $('cloze-sticky').hidden = true; $('cloze').classList.remove('sticky-on');
   $('cloze-summary').hidden = false;
@@ -6355,6 +6724,14 @@ function renderResult(s, loc, usedSec, pct){
       });
     }
   });
+  window.__lastWrongIds = Array.from(new Set(review.map(it => it.q.id)));
+  const retryBtn = $('btn-retry-wrong'), againBtn = $('btn-again');
+  if(retryBtn){
+    retryBtn.hidden = !review.length;
+    retryBtn.textContent = `重做本轮错题（${Math.min(20, window.__lastWrongIds.length)} 题）`;
+    retryBtn.className = review.length ? 'primary' : 'ghost';
+  }
+  if(againBtn) againBtn.className = review.length ? 'ghost' : 'primary';
   $('r-wrong-n').textContent = review.length;
   const wbox = $('r-wrong');
   if(!review.length){
@@ -6629,7 +7006,7 @@ function drawShareCard(){
     ctx.fillText(`答题用时 ${fmtTime(r.usedSec)} · ${fmtDate(Date.now())}`, 450, 1000);
     ctx.fillStyle = 'rgba(255,255,255,.92)';
     ctx.font = '600 26px ' + FF;
-    ctx.fillText('牛津 5000 词汇自测卷 · v28', 450, 1125);
+    ctx.fillText('牛津 5000 词汇自测卷 · v29', 450, 1125);
   }catch(err){
     alert('绘制分享图失败：' + err.message);
     return;
@@ -6877,7 +7254,7 @@ function importBackup(file){
       const nFav = Array.isArray(d.fav) ? d.fav.length : 0;
       const modeNow = getSyncImportMode();
       if(modeNow === 'merge'){
-        const res = applySmartSync(d, true);
+        const res = applySmartSync(d, true, 'import');
         if(res.ok && res.merged){
           const a = res.added || {};
           refreshBackupUI();
@@ -6914,9 +7291,47 @@ function restoreLastBackup(){
 }
 
 /* ---------- 错题本 UI ---------- */
+function getBookUndo(){
+  if(bookUndo && Array.isArray(bookUndo.ids) && bookUndo.ids.length) return bookUndo;
+  const raw = lsGet(KEYS.masteredundo, null);
+  if(raw && typeof raw === 'object' && Array.isArray(raw.ids) && raw.entries && typeof raw.entries === 'object'){
+    const ids = raw.ids.map(Number).filter(id => Number.isInteger(id) && QUESTIONS[id]);
+    if(ids.length){ bookUndo = {ids, entries:raw.entries, at:Number(raw.at) || 0}; return bookUndo; }
+  }
+  bookUndo = null; return null;
+}
+function saveBookUndo(u){ bookUndo = u; if(u) lsSet(KEYS.masteredundo, u); else lsDel(KEYS.masteredundo); }
+function refreshBookUndo(){
+  const bar = $('book-undo'), txt = $('book-undo-text'); if(!bar) return;
+  const u = getBookUndo();
+  if(!u || !u.ids.length){ bar.hidden = true; if(txt) txt.textContent = ''; return; }
+  bar.hidden = false;
+  if(txt){
+    const names = u.ids.slice(0, 3).map(id => QUESTIONS[id] ? QUESTIONS[id].w : '').filter(Boolean);
+    txt.textContent = `已将 ${u.ids.length} 个词条标为已掌握` + (names.length ? `：${names.join('、')}${u.ids.length > names.length ? ' 等' : ''}` : '');
+  }
+}
+function undoMasteredBook(){
+  const u = getBookUndo(); if(!u || !u.ids.length) return;
+  const book = getBook(); let restored = 0;
+  u.ids.forEach(id=>{
+    const ent = u.entries[String(id)] || u.entries[id];
+    if(ent && QUESTIONS[id] && !book[id]){ book[id] = Object.assign({}, ent); restored++; }
+  });
+  saveBook(book);
+  saveBookUndo(null);
+  bookSel.clear();
+  refreshBookUI(); refreshIntro(); cloudAutoPush();
+  if(restored){
+    try{ if($('book-card')) $('book-card').hidden = false; }catch(e){}
+    if($('book-list')) $('book-list').hidden = true;
+    if($('book-mgmt')) $('book-mgmt').hidden = true;
+  }
+}
 function refreshBookUI(){
   refreshToolBadges();
   renderDailyTask();
+  refreshBookUndo();
   const list = bookEntries();
   const now = Date.now();
   const due = list.filter(e=>(e.dueAt||0) <= now).length;
@@ -7231,7 +7646,7 @@ function beginWritingSession(list, kind){
   if(!list || !list.length) return;
   wMode = W_MODES[kind] ? kind : 'fill';
   window.__writingKind = wMode;
-  wDeck = list.slice(); wIdx = 0; wRes = []; wDone = false; wHistorySaved = false;
+  wDeck = list.slice(); wIdx = 0; wRes = []; wDone = false; wHistorySaved = false; wStartedAt = Date.now();
   clearWritingProgress();
   hideOtherViewsForWquiz();
   $('wquiz-main').hidden = false; $('wquiz-summary').hidden = true;
@@ -7267,7 +7682,7 @@ function resumeWritingProgress(){
   if(!p){ clearWritingProgress(); refreshWritingActionUI(); return; }
   wMode = p.mode || 'fill';
   window.__writingKind = wMode;
-  wDeck = p.deck; wRes = p.res.slice(); wIdx = p.nextIdx; wDone = false; wHistorySaved = false;
+  wDeck = p.deck; wRes = p.res.slice(); wIdx = p.nextIdx; wDone = false; wHistorySaved = false; wStartedAt = Date.now();
   hideOtherViewsForWquiz();
   $('wquiz-main').hidden = false; $('wquiz-summary').hidden = true;
   window.scrollTo({top:0});
@@ -7363,7 +7778,8 @@ function finishWritingQuiz(){
       else { const cur = ww[r.it.id]; ww[r.it.id] = {id:r.it.id, wrong: (cur ? cur.wrong : 0) + 1, lastAt: now}; }
     });
     saveWWrong(ww);
-    logStudy({writing:1, answers:total, correct:okN});
+    const wSec = wStartedAt ? Math.max(0, Math.min(7200, Math.round((Date.now() - wStartedAt) / 1000))) : 0;
+    logStudy({writing:1, answers:total, correct:okN, sec:wSec, types:{writing:{a:total, c:okN, sec:wSec}}});
     refreshWritingActionUI();
   }
   window.__lastWriting = {total, ok:okN, wrong:wrong.map(x=>x.id), kind:wMode};
@@ -7443,6 +7859,8 @@ $('btn-next-sticky').addEventListener('click', goNext);
 $('btn-cloze-next-sticky').addEventListener('click', nextCloze);
 /* v24：新词闪卡 */
 $('btn-learn-quit').addEventListener('click', exitToHome);
+if($('learn-range')) $('learn-range').addEventListener('change', e=>{ const cur = getLearnPref(); redrawLearnForPref({range:e.target.value, size:cur.size}); });
+if($('learn-size')) $('learn-size').addEventListener('change', e=>{ const cur = getLearnPref(); redrawLearnForPref({range:cur.range, size:Number(e.target.value)}); });
 $('learn-reveal').addEventListener('click', revealLearn);
 $('learn-yes').addEventListener('click', ()=>rateLearn('yes'));
 $('learn-maybe').addEventListener('click', ()=>rateLearn('maybe'));
@@ -7451,8 +7869,17 @@ $('learn-say').addEventListener('click', ()=>{ if(learnDeck[learnIdx] !== undefi
 $('learn-say-ex').addEventListener('click', ()=>{ const q = QUESTIONS[learnDeck[learnIdx]]; if(q && q.en) speak(q.en); });
 $('btn-learn-more').addEventListener('click', startLearn);
 $('btn-learn-done').addEventListener('click', exitToHome);
+function retryLastWrong(){
+  const ids = (window.__lastWrongIds || []).filter(id => QUESTIONS[id]);
+  if(!ids.length){ alert('本轮没有错题，不需要重做。'); return; }
+  startWeakQuiz(ids, 20, {label:'本轮错题', kind:'retry'});
+}
+if($('btn-retry-wrong')) $('btn-retry-wrong').addEventListener('click', retryLastWrong);
 $('btn-again').addEventListener('click', ()=>{
-  if(mode === 'weak') startWeakQuiz(window.__weakIds || [], weakLimit, {label:weakLabel, kind:weakKind});
+  if(mode === 'weak'){
+    if(weakKind === 'retry') retryLastWrong();
+    else startWeakQuiz(window.__weakIds || [], weakLimit, {label:weakLabel, kind:weakKind});
+  }
   else if(mode === 'fav') startFavQuiz();
   else if(mode === 'daily') startDaily();
   else if(mode === 'scene') startScene(sceneId || 'daily');
@@ -7493,7 +7920,15 @@ $('btn-book-listen').addEventListener('click', startBookListen);
 $('btn-active-again').addEventListener('click', ()=>{
   if(activeCtx && activeCtx.type === 'fav') startFavSpell();
   else if(activeCtx && activeCtx.type === 'book') startBookSpell();
+  else if(activeCtx && activeCtx.type === 'dict') startDict(activeCtx.mode);
 });
+if($('a-replay')) $('a-replay').addEventListener('click', ()=>{ const q = QUESTIONS[activeDeck[activeIdx]]; if(q) speak(q.w); });
+if($('dict-range')) $('dict-range').addEventListener('click', e=>{
+  const b = e.target && e.target.closest ? e.target.closest('[data-dict-range]') : null;
+  if(b) setDictRange(b.getAttribute('data-dict-range'));
+});
+if($('btn-dict-spell')) $('btn-dict-spell').addEventListener('click', ()=>startDict('spell'));
+if($('btn-dict-listen')) $('btn-dict-listen').addEventListener('click', ()=>startDict('listen'));
 $('btn-active-back').addEventListener('click', exitToHome);
 $('btn-listen-again').addEventListener('click', ()=>{
   if(listenCtx && listenCtx.type === 'fav') startFavListen();
@@ -7543,15 +7978,19 @@ if($('book-list')) $('book-list').addEventListener('change', e=>{
 if($('book-mastered')) $('book-mastered').addEventListener('click', ()=>{
   if(!bookSel.size) return;
   const n = bookSel.size;
-  if(!confirm(`将选中的 ${n} 个词条标为已掌握并移出错题本？`)) return;
+  const extra = getBookUndo() && getBookUndo().ids.length ? '\n（将替换上一次未撤销的已掌握记录）' : '';
+  if(!confirm(`将选中的 ${n} 个词条标为已掌握并移出错题本？${extra}标完可在错题本顶部点「撤销」。`)) return;
   const b = getBook();
-  bookSel.forEach(id=>{ delete b[id]; });
+  const snap = {}, ids = [];
+  bookSel.forEach(id=>{ if(b[id]){ snap[id] = Object.assign({}, b[id]); ids.push(id); } delete b[id]; });
+  if(ids.length) saveBookUndo({ids, entries:snap, at:Date.now()});
   saveBook(b);
   bookSel.clear();
   refreshBookUI();
   refreshIntro();
   cloudAutoPush();
 });
+if($('btn-book-undo')) $('btn-book-undo').addEventListener('click', undoMasteredBook);
 
 /* ---------- 测试长度选择 ---------- */
 function refreshLenUI(){
@@ -7740,6 +8179,20 @@ function refreshRepRange(){
     const on = Number(b.getAttribute('data-range')) === reportRange;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
+}
+const STUDY_TYPE_ORDER = ['test','daily','review','scene','cloze','writing','dict','spell','other','listen'];
+const STUDY_TYPE_LABELS = {
+  test:'标准自测', daily:'每日一练', review:'错题复习', scene:'场景专项', cloze:'短语填空',
+  writing:'写作专项', dict:'拼写/听写', spell:'拼写加测', other:'弱项/加练', listen:'听音选义'
+};
+function fmtStudyDur(sec){
+  sec = Math.max(0, Math.round(Number(sec) || 0));
+  if(!sec) return '0 分钟';
+  if(sec < 60) return '不足 1 分';
+  const m = Math.round(sec / 60);
+  if(m < 60) return `${m} 分钟`;
+  const h = Math.floor(m / 60), r = m % 60;
+  return r ? `${h} 小时 ${r} 分` : `${h} 小时`;
 }
 function renderReport(){
   if(!$('report-card')) return;
@@ -7942,6 +8395,52 @@ function renderReport(){
       ? changeRows.map(r=>r.html).join('')
       : '<p class="tiny" style="margin:2px 0 0;">今天起会按天记录各等级正确率；完成练习后，这里显示近 30 天相对前 30 天的变化。</p>';
   }
+  // v29：学习时长
+  if($('rep-time-stats')){
+    const totalSec = Math.max(0, Math.round(Number(st.totals.sec) || 0));
+    let weekSec = 0, d30sec = 0;
+    const base = new Date(); base.setHours(0,0,0,0);
+    for(let j = 0; j < 30; j++){
+      const dt = new Date(base); dt.setDate(dt.getDate() - j);
+      const dd = st.days[dayKey(dt.getTime())] || {};
+      const sec = Math.max(0, Number(dd.sec) || 0);
+      d30sec += sec;
+      if(j < 7) weekSec += sec;
+    }
+    const avg30 = Math.round(d30sec / 30);
+    $('rep-time-stats').innerHTML =
+      `<div class="rt-cell"><b>${fmtStudyDur(totalSec)}</b><span>累计学习</span></div>
+       <div class="rt-cell"><b>${fmtStudyDur(weekSec)}</b><span>本周学习</span></div>
+       <div class="rt-cell"><b>${fmtStudyDur(avg30)}</b><span>近 30 天日均</span></div>`;
+    window.__repTime = {totalSec, weekSec, d30sec, avg30};
+  }
+  // v29：各题型正确率
+  if($('rep-type-stats')){
+    const agg = {};
+    Object.keys(st.days).forEach(k=>{
+      const t = (st.days[k] && st.days[k].types) || {};
+      Object.keys(t).forEach(tk=>{
+        const x = t[tk]; if(!x) return;
+        const cur = agg[tk] || {a:0, c:0, sec:0};
+        cur.a += Math.max(0, Number(x.a) || 0);
+        cur.c += Math.max(0, Number(x.c) || 0);
+        cur.sec += Math.max(0, Number(x.sec) || 0);
+        agg[tk] = cur;
+      });
+    });
+    const keys = STUDY_TYPE_ORDER.filter(k => agg[k] && agg[k].a > 0)
+      .concat(Object.keys(agg).filter(k => STUDY_TYPE_ORDER.indexOf(k) === -1 && agg[k] && agg[k].a > 0));
+    const rows = keys.map(k=>{
+      const x = agg[k]; const pct = x.a ? Math.round(x.c / x.a * 100) : 0;
+      const secTxt = x.sec ? ` · ${fmtStudyDur(x.sec)}` : '';
+      return {key:k, label:STUDY_TYPE_LABELS[k] || k, a:x.a, c:x.c, pct, sec:Math.round(x.sec),
+        html:`<div class="rlc-row" data-rtype="${k}"><b>${STUDY_TYPE_LABELS[k] || k}</b><div class="rlc-bar"><i style="width:${pct}%"></i></div><span class="rlc-meta">${pct}% · ${x.c}/${x.a}${secTxt}</span></div>`};
+    });
+    window.__repTypeStats = rows.map(r=>({key:r.key, label:r.label, a:r.a, c:r.c, pct:r.pct, sec:r.sec}));
+    $('rep-type-stats').innerHTML = rows.length
+      ? rows.map(r=>r.html).join('')
+      : '<p class="tiny" style="margin:2px 0 0;">完成任一轮练习后，这里会按题型显示正确率与用时（标准自测、每日一练、错题复习、场景专项、短语填空、写作、拼写听写等）。</p>';
+  }
   if($('rep-types')){
     const t = lv.types || {};
     const cell = (k, label) => {
@@ -8028,6 +8527,7 @@ function openTool(id, btnId){
     if(id === 'fav-card'){ if($('fav-list')) $('fav-list').hidden = true; if($('fav-mgmt')) $('fav-mgmt').hidden = true; }
     if(id === 'report-card') renderReport();
     if(id === 'scene-card') refreshSceneList();
+    if(id === 'dict-card') refreshDictUI();
     if(id === 'sync-card') refreshSyncModeUI();
     try{ if(card.scrollIntoView) card.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){}
   }else{
@@ -8262,6 +8762,7 @@ function refreshSyncModeUI(){
   if($('sync-mode-hint')) $('sync-mode-hint').textContent = syncImportMode === 'merge'
     ? '合并：保留本机数据，把对方的错题、收藏、历史和打卡补进来，不会互相覆盖。'
     : '覆盖：用导入的数据整包替换本机数据（导入前会自动保留一份本机快照，可恢复）。';
+  refreshLastSyncUI();
 }
 function historySig(h){
   return [h.ts || 0, h.mode || 'test', h.total || 0, h.correct || 0, h.rate || 0, h.level || '', h.drill || '', h.scene || ''].join('|');
@@ -8390,7 +8891,69 @@ function mergeSyncPayload(d){
   if($('writing-card') && !$('writing-card').hidden) renderWritingList();
   return {added};
 }
-function applySmartSync(d, skipConfirm){
+/* v29：同步合并前的差异预览 / 上次同步时间 */
+function syncPreview(d){
+  validSyncPayload(d);
+  const localBook = getBook();
+  const inBook = (d.notebook && typeof d.notebook === 'object' && !Array.isArray(d.notebook)) ? d.notebook : {};
+  let remoteBook = 0, addBook = 0;
+  Object.keys(inBook).forEach(k=>{
+    const e = inBook[k]; if(!e || typeof e !== 'object') return;
+    const id = Number.isInteger(e.id) ? e.id : parseInt(k, 10);
+    if(!Number.isInteger(id) || !QUESTIONS[id]) return;
+    remoteBook++;
+    if(!localBook[id]) addBook++;
+  });
+  const localFav = new Set(getFav());
+  const remoteFavSet = new Set((Array.isArray(d.fav) ? d.fav : []).map(Number).filter(id => Number.isInteger(id) && QUESTIONS[id]));
+  let addFav = 0; remoteFavSet.forEach(id => { if(!localFav.has(id)) addFav++; });
+  const localHist = getHistory(); const sigs = new Set(localHist.map(historySig));
+  let remoteHist = 0, addHist = 0;
+  (Array.isArray(d.history) ? d.history : []).forEach(h=>{
+    if(!h || !Number.isFinite(Number(h.ts))) return;
+    remoteHist++;
+    if(!sigs.has(historySig(h))) addHist++;
+  });
+  const localSeen = new Set(getSeen());
+  const remoteSeenSet = new Set((Array.isArray(d.seen) ? d.seen : []).map(Number).filter(id => Number.isInteger(id) && QUESTIONS[id]));
+  let addSeen = 0; remoteSeenSet.forEach(id => { if(!localSeen.has(id)) addSeen++; });
+  return {
+    local:{book:Object.keys(localBook).length, fav:localFav.size, history:localHist.length, seen:localSeen.size},
+    remote:{book:remoteBook, fav:remoteFavSet.size, history:remoteHist, seen:remoteSeenSet.size},
+    add:{book:addBook, fav:addFav, history:addHist, seen:addSeen}
+  };
+}
+function getLastSync(){
+  const x = lsGet(KEYS.lastsync, null);
+  if(!x || typeof x !== 'object' || !Number.isFinite(Number(x.ts))) return null;
+  return {ts:Number(x.ts), mode:x.mode === 'overwrite' ? 'overwrite' : 'merge', added:(x.added && typeof x.added === 'object') ? x.added : {}};
+}
+function fmtSyncTime(ts){
+  try{
+    const d = new Date(ts); const p = n => String(n).padStart(2,'0');
+    return `${d.getMonth()+1}月${d.getDate()}日 ${p(d.getHours())}:${p(d.getMinutes())}`;
+  }catch(e){ return ''; }
+}
+function setLastSync(mode, added){
+  const info = {ts:Date.now(), mode: mode === 'overwrite' ? 'overwrite' : 'merge', added: added || {}};
+  lsSet(KEYS.lastsync, info);
+  window.__lastSyncInfo = info;
+  refreshLastSyncUI();
+}
+function refreshLastSyncUI(){
+  const el = $('sync-last'); if(!el) return;
+  const info = getLastSync();
+  window.__lastSyncInfo = info;
+  if(!info){
+    el.textContent = '还没有同步记录。合并前会先显示对方的条目数和预计新增数量。';
+    return;
+  }
+  const a = info.added || {};
+  let extra = '';
+  if(info.mode === 'merge') extra = ` · 新增错题 ${a.book || 0}、收藏 ${a.fav || 0}、历史 ${a.history || 0} 条`;
+  el.textContent = `上次同步：${fmtSyncTime(info.ts)}（${info.mode === 'overwrite' ? '覆盖' : '合并'}${extra}）`;
+}
+function applySmartSync(d, skipConfirm, sourceTag){
   validSyncPayload(d);
   // v27：合并 / 覆盖写入前自动留一份本机快照，防止同步后找不到旧数据
   const oldSnap = lsGet(KEYS.lastbackup, null);
@@ -8398,9 +8961,19 @@ function applySmartSync(d, skipConfirm){
   if(getSyncImportMode() === 'overwrite'){
     const ok = applySyncPayload(d, skipConfirm);
     if(!ok){ try{ if(oldSnap) lsSet(KEYS.lastbackup, oldSnap); else lsDel(KEYS.lastbackup); refreshBackupUI(); }catch(e){} }
+    else if(sourceTag !== 'import') setLastSync('overwrite', {});
     return {ok, merged: false};
   }
+  if(!skipConfirm){
+    const pv = syncPreview(d);
+    const msg = `合并预览（保留本机数据，只补齐对方条目）：\n\n本机：错题 ${pv.local.book} · 收藏 ${pv.local.fav} · 历史 ${pv.local.history} 条 · 已见词 ${pv.local.seen}\n对方：错题 ${pv.remote.book} · 收藏 ${pv.remote.fav} · 历史 ${pv.remote.history} 条 · 已见词 ${pv.remote.seen}\n预计新增：错题 +${pv.add.book} · 收藏 +${pv.add.fav} · 历史 +${pv.add.history} 条 · 已见词 +${pv.add.seen}\n\n继续合并？`;
+    if(!confirm(msg)){
+      try{ if(oldSnap) lsSet(KEYS.lastbackup, oldSnap); else lsDel(KEYS.lastbackup); refreshBackupUI(); }catch(e){}
+      return {ok:false, merged:true, cancelled:true, preview:pv};
+    }
+  }
   const r = mergeSyncPayload(d);
+  if(sourceTag !== 'import') setLastSync('merge', r.added);
   return {ok: true, merged: true, added: r.added};
 }
 function applySyncPayload(d, skipConfirm){
@@ -8774,7 +9347,8 @@ async function handleSyncHash(){
 function wipeAll(){
   if(!confirm('确定清空全部数据？将删除历史成绩、错题本、已做过的题和主题设置，不可恢复。')) return;
   if(!confirm('再次确认：真的要全部清空吗？')) return;
-  ['progress','seen','history','autonext','notebook','theme','len','fav','sync','relay','study','goal','accent','rate','levelstat','lastbackup','lastexport','learn','dailypin','qstat','wwrong','whist','wprogress','autobackup','autoexportday'].forEach(k=>{ try{ lsDel(KEYS[k]); }catch(e){} });
+  ['progress','seen','history','autonext','notebook','theme','len','fav','sync','relay','study','goal','accent','rate','levelstat','lastbackup','lastexport','learn','dailypin','qstat','wwrong','whist','wprogress','autobackup','autoexportday','learnpref','dictrange','dailyfocus','plangoal','lastsync','masteredundo'].forEach(k=>{ try{ lsDel(KEYS[k]); }catch(e){} });
+  dictRange = 'ALL'; bookUndo = null;
   testLen = 100; dailyGoal = 20; ttsAccent = 'us'; ttsRate = 1;
   hiddenAt = 0; finished = true; sceneId = null; reportRange = 14;
   ['quiz','result','active','listen','cloze','learn','wquiz'].forEach(id=>{ const el = $(id); if(el) el.hidden = true; });
@@ -8890,12 +9464,14 @@ $('btn-open-fav').addEventListener('click', ()=>openTool('fav-card','btn-open-fa
 $('btn-open-sync').addEventListener('click', ()=>openTool('sync-card','btn-open-sync'));
 $('btn-open-report').addEventListener('click', ()=>openTool('report-card','btn-open-report'));
 $('btn-open-scene').addEventListener('click', ()=>openTool('scene-card','btn-open-scene'));
+$('btn-open-dict').addEventListener('click', ()=>openTool('dict-card','btn-open-dict'));
 $('btn-open-writing').addEventListener('click', ()=>{ const c = $('writing-card'); if(c && !c.hidden) closeWritingCard(); else openWritingCard(); });
 $('btn-book-close').addEventListener('click', ()=>closeTool('book-card','btn-open-book'));
 $('btn-fav-close').addEventListener('click', ()=>closeTool('fav-card','btn-open-fav'));
 $('btn-sync-close').addEventListener('click', ()=>closeTool('sync-card','btn-open-sync'));
 $('btn-report-close').addEventListener('click', ()=>closeTool('report-card','btn-open-report'));
 $('btn-scene-close').addEventListener('click', ()=>closeTool('scene-card','btn-open-scene'));
+$('btn-dict-close').addEventListener('click', ()=>closeTool('dict-card','btn-open-dict'));
 /* v26：学习报告可点击 + 列表展开 + 写作高分 + 同步合并 */
 if($('report-card')) $('report-card').addEventListener('click', e=>{
   const t = e.target;
@@ -9136,6 +9712,7 @@ $('c-input').addEventListener('keydown', e=>{
   }
 });
 $('btn-cloze-again').addEventListener('click', startPhraseCloze);
+if($('btn-cloze-retry-wrong')) $('btn-cloze-retry-wrong').addEventListener('click', retryClozeWrong);
 $('btn-cloze-back').addEventListener('click', exitToHome);
 /* 例句译文：点按钮显示 / 收起 */
 document.addEventListener('click', e=>{
@@ -9150,6 +9727,21 @@ document.addEventListener('click', e=>{
 });
 $('btn-daily-review').addEventListener('click', ()=>{ if(!$('btn-daily-review').disabled) startReview(); });
 [10,20,30,50].forEach(g=>$('goal-' + g).addEventListener('click', ()=>setDailyGoal(g)));
+if($('daily-focus')) $('daily-focus').addEventListener('click', e=>{
+  const b = e.target && e.target.closest ? e.target.closest('[data-focus]') : null;
+  if(b) setDailyFocus(b.getAttribute('data-focus'));
+});
+if($('goal-box')) $('goal-box').addEventListener('click', e=>{
+  const t = e.target && e.target.closest ? e.target.closest('button') : null;
+  if(!t) return;
+  if(t.id === 'btn-goal-edit') openGoalSettings();
+  else if(t.id === 'btn-goal-apply'){
+    const gi = window.__goalInfo;
+    if(gi && gi.suggestedGoal) setDailyGoal(gi.suggestedGoal);
+  }
+});
+if($('goal-level')) $('goal-level').addEventListener('change', onGoalSettingsChange);
+if($('goal-date')) $('goal-date').addEventListener('change', onGoalSettingsChange);
 $('tts-us').addEventListener('click', ()=>setTtsAccent('us'));
 $('tts-uk').addEventListener('click', ()=>setTtsAccent('uk'));
 $('tts-rate-08').addEventListener('click', ()=>setTtsRate(0.8));
@@ -9309,6 +9901,9 @@ ttsRate = [0.8,1,1.2].indexOf(Number(lsGet(KEYS.rate, 1))) !== -1 ? Number(lsGet
 initTheme();
 refreshTtsUI();
 refreshSyncModeUI();
+refreshGoalSettingsUI();
+refreshDictUI();
+refreshLearnPrefsUI();
 syncAutoChk();
 refreshLenUI();
 refreshIntro();
