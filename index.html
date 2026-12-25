@@ -6,8 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="牛津 5000 词汇与短语掌握率自测卷：5,259 词 + 750 个 Oxford 官方短语、50 / 100 题可选、CEFR 分级掌握率与置信区间、自适应每日一练、今日任务清单、反应时间参与复习排期、学习报告正确率与等级趋势、场景专项、写作高分整句中译英与句子升级、新词闪卡、错题本来源管理、短语填空、收藏夹专项测试、词库筛选排序、合并式离线同步，支持安装到主屏幕离线使用。">
 <meta name="theme-color" content="#0071e3" id="meta-theme">
-<meta name="app-version" content="v31">
-<link rel="manifest" href="./manifest.webmanifest?v=31">
+<meta name="app-version" content="v32">
+<link rel="manifest" href="./manifest.webmanifest?v=32">
 <link rel="icon" type="image/png" sizes="180x180" href="./icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="牛津5000自测">
-<title>牛津 5000 词汇掌握度自测 v31</title>
+<title>牛津 5000 词汇掌握度自测 v32</title>
 <style>
   /* ===== v9：Apple 风格简洁主题（浅灰底 / 白卡片 / 蓝色胶囊按钮 / 变量化深色模式） ===== */
   :root{
@@ -937,6 +937,39 @@
     .pwa-row .ghost.sm,.theme-row .ghost.sm{padding:5px 12px;min-height:32px;font-size:12px;}
     #version-info{margin-top:4px;font-size:11px;}
   }
+  /* v32：使用指南面板 */
+  .howto-intro{margin:2px 0 0;font-size:13px;line-height:1.55;color:var(--sub);}
+  .howto-sec{margin-top:14px;}
+  .howto-sec h4{margin:0 0 6px;font-size:12.5px;font-weight:600;color:var(--ink);letter-spacing:.01em;display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+  .howto-sec h4 em{font-style:normal;font-weight:400;font-size:11px;color:var(--mute);}
+  .howto-steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-soft);}
+  .howto-step{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line-soft);}
+  .howto-num{flex:0 0 23px;height:23px;margin-top:1px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1;}
+  .howto-step b{display:block;font-size:13px;font-weight:600;line-height:1.4;}
+  .howto-step span{display:block;margin-top:2px;font-size:12px;line-height:1.5;color:var(--sub);}
+  .howto-week{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+  .howto-week > div{background:var(--field);border-radius:12px;padding:9px 10px;min-width:0;}
+  .howto-week b{display:block;font-size:12px;font-weight:600;line-height:1.35;}
+  .howto-week span{display:block;margin-top:3px;font-size:10.5px;line-height:1.4;color:var(--sub);}
+  .howto-tips{margin:0;padding:0 0 0 16px;color:var(--sub);font-size:12px;line-height:1.55;}
+  .howto-tips li{margin:3px 0;}
+  .howto-tips b{color:var(--ink);font-weight:600;}
+  .howto-actions{display:flex;gap:8px;margin-top:14px;}
+  .howto-actions button{flex:1;min-height:40px;font-size:13px;padding:7px 10px;}
+  @media (max-width:560px){
+    .howto-intro{font-size:12.5px;}
+    .howto-sec{margin-top:11px;}
+    .howto-step{padding:8px 0;gap:9px;}
+    .howto-step b{font-size:12.5px;}
+    .howto-step span{font-size:11.5px;}
+    .howto-week{gap:6px;}
+    .howto-week > div{padding:8px 8px;border-radius:10px;}
+    .howto-week b{font-size:11.5px;}
+    .howto-week span{font-size:10px;}
+    .howto-tips{font-size:11.5px;}
+    .howto-actions{margin-top:11px;gap:6px;}
+    .howto-actions button{min-height:38px;font-size:12.5px;}
+  }
   @media (max-width:340px){.daily-checks{grid-template-columns:1fr;}}
   @media print{
     body{background:#fff;}
@@ -980,6 +1013,7 @@
     </div>
 
     <div class="tool-bar no-print" role="group" aria-label="常用工具">
+      <button id="btn-open-howto" class="ghost sm" type="button" aria-expanded="false" aria-controls="howto-card">怎么用</button>
       <button id="btn-open-book" class="ghost sm" type="button" aria-expanded="false" aria-controls="book-card">错题本<span id="book-badge" class="badge"></span></button>
       <button id="btn-open-fav" class="ghost sm" type="button" aria-expanded="false" aria-controls="fav-card">收藏夹<span id="fav-badge" class="badge"></span></button>
       <button id="btn-open-sync" class="ghost sm" type="button" aria-expanded="false" aria-controls="sync-card">同步到手机</button>
@@ -1075,7 +1109,7 @@
         <span id="pwa-status" class="pwa-status warn">正在准备离线缓存…</span>
       </div>
       <p id="update-status" class="tiny" role="status" aria-live="polite" style="margin:6px 0 0;"></p>
-      <p id="version-info" class="version-info" role="status" aria-live="polite">当前版本 v31</p>
+      <p id="version-info" class="version-info" role="status" aria-live="polite">当前版本 v32</p>
       <div class="theme-row no-print">
         <span class="len-label">外观</span>
         <button id="btn-theme" class="ghost sm" type="button" aria-label="切换深色/浅色模式" aria-pressed="false">🌙 深色</button>
@@ -1105,6 +1139,7 @@
     <details id="guide" class="more-box">
       <summary>玩法说明与更新日志</summary>
       <ul class="rules">
+        <li><b>v32 使用指南内置：</b>工具区新增「怎么用」入口，把推荐用法做成结构化步骤：首次设置、每天 20–30 分钟的固定流程、每周三件事与避坑提示，并提供「开始自测 / 做今日一练」快捷按钮。</li>
         <li><b>v31 更新日志精简与其他页面优化：</b>删除拼在一起的长段更新说明，更新日志只保留按版本分条，更早版本默认折叠可展开；错题本、收藏夹、学习报告、写作高分、拼写听写等工具面板的间距、按钮与统计卡更紧凑，学习报告图表高度压缩，设置面板各行更短。</li>
         <li><b>v30 首页紧凑改版：</b>针对手机端首页过长做整体压缩：首屏只保留标题、核心说明、题量切换与开始按钮；常用工具入口改为单行横向滑动；学习统计、目标倒计时与今日任务改为紧凑排布，今日任务三个按钮同一行，每日目标与每日侧重各占一行；历史成绩改为横向成绩胶囊；页面总高度约减少 43%，核心操作仍可直接在首页完成。</li>
         <li><b>v29 错题重练 / 闪卡范围 / 拼写听写 / 目标计划 / 合并预览：</b>自测和短语填空结果页可直接「重做本轮错题」，重练答错会以「本轮重练」来源进入错题本。新词闪卡顶部可选范围（混合、A1–C1、短语）和每次数量（5 / 10 / 20），并记住上次选择。首页工具区新增「拼写听写」：按等级或混合从全词库抽 10 个单词，支持看中文拼写和听发音听写，答错自动加入错题本。每日一练可选「均衡 / 多复习 / 多学新词」三种侧重，配比实时反映在今日配比里。学习报告新增累计 / 本周 / 近 30 天日均学习时长，以及标准自测、每日一练、错题复习、场景专项、短语填空、写作、拼写听写、听音等题型的正确率。设置里可设目标等级和考试日期，首页学习总览显示倒计时、目标词表已学进度、建议每天新学与复习量，并可一键按建议调整每日目标。同步面板合并前会显示对方条目与预计新增数量，完成后记录上次同步时间和方式。错题本批量「标为已掌握」后出现撤销条，可一键恢复。</li>
@@ -1140,6 +1175,58 @@
     <p class="tiny" style="margin-bottom:0;">题目来源：Oxford University Press 官方词表（The Oxford 3000 / 5000 by CEFR level）与 The Oxford Phrase List（A1–C1，750 个常用短语）· 数据仅保存在本机浏览器。</p>
   </section>
 
+
+  <!-- ===== 视图：使用指南 ===== -->
+  <section id="howto-card" class="card tool-card" hidden>
+    <div class="panel-head">
+      <span class="eyebrow" style="margin-bottom:0;">使用指南 · 每天 20–30 分钟</span>
+      <button id="btn-howto-close" class="ghost sm" type="button">收起</button>
+    </div>
+    <p class="howto-intro">以「每日一练」为主线：先测基线，每天保持节奏，再用错题本和闪卡复习，最后用写作和短语填空把词用起来。</p>
+
+    <div class="howto-sec">
+      <h4>第一次用 <em>约 10 分钟</em></h4>
+      <ol class="howto-steps">
+        <li class="howto-step"><span class="howto-num">1</span><div><b>做一次基线自测</b><span>A1–C1 各抽 20 题，不查词典；不确定就直接选「不认识」。</span></div></li>
+        <li class="howto-step"><span class="howto-num">2</span><div><b>设定目标</b><span>设置里填目标等级和考试日期，首页会显示倒计时、已学进度和每日建议。</span></div></li>
+        <li class="howto-step"><span class="howto-num">3</span><div><b>定下每天目标</b><span>先设 20 题每日一练 + 10 个新词，再按实际时间增减。</span></div></li>
+        <li class="howto-step"><span class="howto-num">4</span><div><b>安装与备份</b><span>浏览器菜单「安装应用」到桌面；记下同步码或定期导出备份。</span></div></li>
+      </ol>
+    </div>
+
+    <div class="howto-sec">
+      <h4>每天怎么用 <em>约 20–30 分钟</em></h4>
+      <ol class="howto-steps">
+        <li class="howto-step"><span class="howto-num">1</span><div><b>每日一练 · 约 10 分钟</b><span>这是主线；做完出现「重做本轮错题」就再做一遍。</span></div></li>
+        <li class="howto-step"><span class="howto-num">2</span><div><b>错题复习 · 约 5 分钟</b><span>只练到期错题；连对并且反应快，才算真正掌握。</span></div></li>
+        <li class="howto-step"><span class="howto-num">3</span><div><b>新词闪卡 · 约 5–8 分钟</b><span>先回忆再看释义；答对但迟疑，就选「模糊 / 不确定」。</span></div></li>
+        <li class="howto-step"><span class="howto-num">4</span><div><b>写作高分或短语填空 · 隔天 10 分钟</b><span>练中译英、句子升级或短语填空，把被动词汇变成会用的词。</span></div></li>
+      </ol>
+    </div>
+
+    <div class="howto-sec">
+      <h4>每周做这三件事 <em>各一次</em></h4>
+      <div class="howto-week">
+        <div><b>看学习报告</b><span>重点看最弱等级和假会词，再专项抽题。</span></div>
+        <div><b>拼写听写 10 题</b><span>检查「认得但写不出」的词。</span></div>
+        <div><b>清理错题本</b><span>真正会了的批量标为已掌握。</span></div>
+      </div>
+    </div>
+
+    <div class="howto-sec">
+      <h4>避坑提示</h4>
+      <ul class="howto-tips">
+        <li><b>别反复刷同一版自测卷</b>：每周一次完整自测就够，避免「我记住了」的错觉。</li>
+        <li><b>优先最弱等级，但别丢短语</b>：750 条牛津短语对阅读和写作回报很高。</li>
+        <li><b>收藏夹只放总记不住又重要的词</b>，并把它们加入今日任务。</li>
+      </ul>
+    </div>
+
+    <div class="howto-actions">
+      <button id="howto-start-test" class="primary" type="button">开始自测</button>
+      <button id="howto-start-daily" class="ghost" type="button">做今日一练</button>
+    </div>
+  </section>
 
   <!-- ===== 视图：弱项报告 ===== -->
   <section id="report-card" class="card tool-card" hidden>
@@ -4067,7 +4154,7 @@ const PER_LEVEL = 20;
 const DAY = 86400000;
 const BOX_DAYS = [0, 1, 3, 7, 15]; // 错题本档位：答对后的下次复习间隔（天）
 const FAST_SEC = 2.5; // v28：反应时间 ≤ 2.5 秒算快速答对，连续两次可跳档
-const APP_VERSION = 'v31';
+const APP_VERSION = 'v32';
 window.APP_VERSION = APP_VERSION;
 const KEYS = {
   progress: 'ox5000_v7_progress',
@@ -5331,8 +5418,8 @@ function startReview(){
 }
 
 function hideToolPanels(){
-  ['book-card','fav-card','sync-card','browse-card','report-card','scene-card','writing-card','dict-card'].forEach(id=>{ const c = $(id); if(c) c.hidden = true; });
-  ['btn-open-book','btn-open-fav','btn-open-sync','btn-browse','btn-open-report','btn-open-scene','btn-open-writing','btn-open-dict'].forEach(id=>{ const b = $(id); if(b && b.setAttribute) b.setAttribute('aria-expanded','false'); });
+  ['howto-card','book-card','fav-card','sync-card','browse-card','report-card','scene-card','writing-card','dict-card'].forEach(id=>{ const c = $(id); if(c) c.hidden = true; });
+  ['btn-open-howto','btn-open-book','btn-open-fav','btn-open-sync','btn-browse','btn-open-report','btn-open-scene','btn-open-writing','btn-open-dict'].forEach(id=>{ const b = $(id); if(b && b.setAttribute) b.setAttribute('aria-expanded','false'); });
 }
 function startWeakQuiz(ids, limit, opts){
   ids = (ids || []).filter(id => QUESTIONS[id]);
@@ -7131,7 +7218,7 @@ function drawShareCard(){
     ctx.fillText(`答题用时 ${fmtTime(r.usedSec)} · ${fmtDate(Date.now())}`, 450, 1000);
     ctx.fillStyle = 'rgba(255,255,255,.92)';
     ctx.font = '600 26px ' + FF;
-    ctx.fillText('牛津 5000 词汇自测卷 · v31', 450, 1125);
+    ctx.fillText('牛津 5000 词汇自测卷 · v32', 450, 1125);
   }catch(err){
     alert('绘制分享图失败：' + err.message);
     return;
@@ -9584,6 +9671,7 @@ window.addEventListener('offline', ()=>{ refreshTtsStatus(); refreshPwaUI(); });
 $('file-import').addEventListener('change', e=>{ const f = e.target.files && e.target.files[0]; if(f) importBackup(f); });
 $('btn-reset-seen').addEventListener('click', resetSeen);
 /* v8：工具面板展开 / 收起 */
+$('btn-open-howto').addEventListener('click', ()=>openTool('howto-card','btn-open-howto'));
 $('btn-open-book').addEventListener('click', ()=>openTool('book-card','btn-open-book'));
 $('btn-open-fav').addEventListener('click', ()=>openTool('fav-card','btn-open-fav'));
 $('btn-open-sync').addEventListener('click', ()=>openTool('sync-card','btn-open-sync'));
@@ -9591,6 +9679,9 @@ $('btn-open-report').addEventListener('click', ()=>openTool('report-card','btn-o
 $('btn-open-scene').addEventListener('click', ()=>openTool('scene-card','btn-open-scene'));
 $('btn-open-dict').addEventListener('click', ()=>openTool('dict-card','btn-open-dict'));
 $('btn-open-writing').addEventListener('click', ()=>{ const c = $('writing-card'); if(c && !c.hidden) closeWritingCard(); else openWritingCard(); });
+$('btn-howto-close').addEventListener('click', ()=>closeTool('howto-card','btn-open-howto'));
+if($('howto-start-test')) $('howto-start-test').addEventListener('click', ()=>{ closeTool('howto-card','btn-open-howto'); $('btn-start').click(); });
+if($('howto-start-daily')) $('howto-start-daily').addEventListener('click', ()=>{ closeTool('howto-card','btn-open-howto'); $('btn-daily-start').click(); });
 $('btn-book-close').addEventListener('click', ()=>closeTool('book-card','btn-open-book'));
 $('btn-fav-close').addEventListener('click', ()=>closeTool('fav-card','btn-open-fav'));
 $('btn-sync-close').addEventListener('click', ()=>closeTool('sync-card','btn-open-sync'));
