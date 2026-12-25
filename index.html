@@ -6,8 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="牛津 5000 词汇与短语掌握率自测卷：5,259 词 + 750 个 Oxford 官方短语、50 / 100 题可选、CEFR 分级掌握率与置信区间、自适应每日一练、今日任务清单、反应时间参与复习排期、学习报告正确率与等级趋势、场景专项、写作高分整句中译英与句子升级、新词闪卡、错题本来源管理、短语填空、收藏夹专项测试、词库筛选排序、合并式离线同步，支持安装到主屏幕离线使用。">
 <meta name="theme-color" content="#0071e3" id="meta-theme">
-<meta name="app-version" content="v29">
-<link rel="manifest" href="./manifest.webmanifest?v=29">
+<meta name="app-version" content="v30">
+<link rel="manifest" href="./manifest.webmanifest?v=30">
 <link rel="icon" type="image/png" sizes="180x180" href="./icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="牛津5000自测">
-<title>牛津 5000 词汇掌握度自测 v29</title>
+<title>牛津 5000 词汇掌握度自测 v30</title>
 <style>
   /* ===== v9：Apple 风格简洁主题（浅灰底 / 白卡片 / 蓝色胶囊按钮 / 变量化深色模式） ===== */
   :root{
@@ -809,6 +809,87 @@
   .auto-backup-row input{width:16px;height:16px;margin:0;accent-color:var(--accent);}
   .w-sentence.plain{color:var(--ink);}
   .w-sentence.plain .w-plain{background:rgba(0,113,227,.1);border-radius:4px;padding:0 3px;color:var(--accent);font-weight:600;}
+  /* v30：首页首屏紧凑化（移动端） */
+  .hero-actions{display:flex;align-items:stretch;gap:10px;}
+  .hero-actions .len-pick{flex:0 0 42%;margin:0;gap:6px;}
+  .hero-actions #btn-start{flex:1;min-width:0;}
+  @media (max-width:560px){
+    .wrap{padding:10px 10px calc(36px + env(safe-area-inset-bottom));}
+    #intro.card{padding:16px 14px;border-radius:16px;}
+    #intro .eyebrow{display:none;}
+    #intro h1{font-size:23px;line-height:1.2;margin:0 0 6px;}
+    .compact-lead{font-size:12.5px;line-height:1.45;margin:0 0 8px;}
+    .facts{display:flex;align-items:center;gap:4px 10px;background:var(--field);border-radius:10px;padding:6px 10px;margin:0 0 10px;flex-wrap:nowrap;overflow:hidden;}
+    .facts .fact{display:flex;align-items:baseline;gap:3px;background:none;padding:0;border-radius:0;text-align:left;min-width:0;white-space:nowrap;}
+    .facts .fact b{display:inline;font-size:11.5px;line-height:1.3;}
+    .facts .fact span{display:inline;font-size:10.5px;line-height:1.3;margin:0;}
+    .hero-actions{gap:6px;}
+    .hero-actions .len-pick{flex:0 0 45%;gap:4px;margin:0;}
+    .len-pick .blv-btn{min-height:46px;padding:6px 2px;font-size:12px;line-height:1.2;}
+    .hero-actions #btn-start{width:auto;min-height:46px;padding:10px 8px;font-size:16px;}
+    .tool-bar{flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:10px -4px 0;padding:0 4px 2px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+    .tool-bar::-webkit-scrollbar{display:none;}
+    .tool-bar .ghost{flex:0 0 auto;min-height:34px;padding:6px 11px;font-size:12px;white-space:nowrap;background:var(--field);border-color:transparent;}
+    #study-overview{margin-top:12px;padding:10px 0 0;border:none;border-top:1px solid var(--line-soft);border-radius:0;background:transparent;}
+    .study-head{align-items:center;margin-bottom:4px;}
+    .study-head h4{font-size:14px;}
+    .study-head .tiny{font-size:10.5px;}
+    .study-facts{display:flex;flex-wrap:wrap;gap:2px 10px;margin-bottom:4px;}
+    .study-facts .fact{display:inline-flex;align-items:baseline;gap:3px;padding:0;border-radius:0;background:transparent;}
+    .study-facts .fact b{display:inline;font-size:12.5px;line-height:1.3;}
+    .study-facts .fact span{display:inline;font-size:10.5px;line-height:1.3;margin:0;}
+    .study-week{gap:4px;}
+    .sw-day{gap:2px;}
+    .sw-bars{height:22px;}
+    .sw-bar{max-width:18px;border-radius:4px;}
+    .sw-day small{font-size:9px;line-height:1.2;}
+    .goal-box{margin-top:6px;padding:8px 10px;border-radius:12px;}
+    .goal-top .ghost.sm{padding:4px 10px;font-size:11.5px;min-height:28px;}
+    .goal-top b{font-size:12.5px;}
+    .goal-meta{font-size:11px;line-height:1.4;margin:2px 0 0;}
+    .goal-line{font-size:11px;line-height:1.4;margin-top:3px;gap:4px 8px;}
+    .goal-bar{height:4px;margin-top:4px;}
+    .goal-suggest{margin-top:5px;gap:5px;}
+    .goal-suggest .ghost.sm{padding:4px 9px;font-size:11px;min-height:28px;}
+    .daily-box{margin-top:8px;padding-top:8px;}
+    .daily-head{margin-bottom:5px;}
+    .daily-head b{font-size:14px;}
+    .daily-head .tiny{font-size:10.5px;}
+    .daily-track{height:4px;}
+    .daily-meta{margin:5px 0 6px;font-size:10.5px;gap:4px;}
+    .daily-plan{display:none;}
+    .daily-checks{gap:6px;margin-top:6px;}
+    .dcheck{padding:6px 8px;gap:2px;border-radius:10px;}
+    .dcheck-head{gap:5px;}
+    .dcheck-ico{width:15px;height:15px;font-size:10px;}
+    .dcheck-title{font-size:11.5px;}
+    .dcheck-meta{font-size:10px;min-height:0;line-height:1.35;}
+    .dcheck-acts{min-height:0;gap:4px;}
+    .dcheck.done .dcheck-acts{display:none;}
+    .dcheck-acts button{padding:2px 8px;font-size:10.5px;min-height:24px;line-height:1.3;}
+    .dcheck-acts .tiny{font-size:10.5px;line-height:24px;margin:0;}
+    .daily-mix{flex-wrap:nowrap;overflow-x:auto;gap:4px;margin:6px 0 8px;scrollbar-width:none;white-space:nowrap;}
+    .daily-mix::-webkit-scrollbar{display:none;}
+    .daily-mix span{flex:0 0 auto;font-size:10px;padding:2px 7px;}
+    .daily-actions{display:flex;flex-direction:row;flex-wrap:nowrap;gap:6px;}
+    .daily-actions button{width:auto;}
+    .daily-actions #btn-daily-start{flex:1.35;min-height:42px;font-size:13px;padding:8px 2px;white-space:nowrap;}
+    .daily-actions #btn-learn-start{flex:1;min-height:42px;font-size:12px;padding:8px 2px;white-space:nowrap;}
+    .daily-actions #btn-daily-review{flex:1.15;min-height:42px;font-size:11.5px;padding:8px 2px;white-space:nowrap;}
+    .daily-done{font-size:11.5px;line-height:1.5;padding:7px 10px;margin-top:6px;border-radius:10px;}
+    .daily-goal{flex-direction:row;align-items:center;gap:8px;margin-top:7px;padding-top:7px;}
+    .daily-goal > .tiny{flex:none;width:46px;font-size:10.5px;line-height:1.2;}
+    .daily-goal .goal-pills{flex:1;min-width:0;}
+    .goal-pills .blv-btn{min-height:30px;font-size:11.5px;padding:4px 2px;}
+    #intro-history{margin-top:10px;padding-top:8px;}
+    #intro-history h4{font-size:12px;margin:0 0 4px;}
+    #intro-history-list{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;}
+    #intro-history-list::-webkit-scrollbar{display:none;}
+    #intro-history .hist-line{flex:0 0 auto;display:inline-flex;gap:4px;align-items:baseline;background:var(--field);border-radius:999px;padding:4px 9px;font-size:10.5px;white-space:nowrap;}
+    #intro > p.tiny{font-size:10.5px;line-height:1.45;margin-top:10px;}
+    #intro .more-box{margin-top:10px;padding-top:8px;}
+    #intro .more-box summary{font-size:13.5px;padding:7px 0;}
+  }
   @media (max-width:340px){.daily-checks{grid-template-columns:1fr;}}
   @media print{
     body{background:#fff;}
@@ -831,15 +912,18 @@
   <section id="intro" class="card">
     <div class="eyebrow">Oxford 3000 + 5000 + Phrase List · 词汇与短语自测</div>
     <h1>你的 5000 词掌握率是多少？</h1>
-    <p class="lead compact-lead">从牛津官方词表与短语表按 CEFR 等级分层抽题：5,259 个词 + 750 个常用短语，测完给出各等级掌握率与估算词汇量。数据只保存在本机。</p>
+    <p class="lead compact-lead">牛津官方 5,259 词 + 750 短语 · 按 CEFR 分级抽题</p>
     <div class="facts">
       <div class="fact"><b id="fact-n">100</b><span>道四选一</span></div>
-      <div class="fact"><b>A1–C1</b><span id="fact-per">每级随机 20 题</span></div>
-      <div class="fact"><b id="fact-time">自动保存</b><span>关掉也能续答</span></div>
+      <div class="fact"><b>A1–C1</b><span id="fact-per">每级 20 题</span></div>
+      <div class="fact"><b id="fact-time">自动保存</b><span>可续答</span></div>
     </div>
-    <div class="len-pick no-print" role="group" aria-label="测试长度">
-      <button id="len-50" class="blv-btn" type="button" aria-pressed="false">快速 50 题</button>
-      <button id="len-100" class="blv-btn on" type="button" aria-pressed="true">标准 100 题</button>
+    <div class="hero-actions no-print">
+      <div class="len-pick" role="group" aria-label="测试长度">
+        <button id="len-50" class="blv-btn" type="button" aria-pressed="false">快速 50 题</button>
+        <button id="len-100" class="blv-btn on" type="button" aria-pressed="true">标准 100 题</button>
+      </div>
+      <button id="btn-start" class="primary">开始自测</button>
     </div>
 
     <div id="resume-box" class="resume" hidden>
@@ -847,8 +931,6 @@
       <button id="btn-resume" class="primary" style="padding:9px 20px;font-size:14.5px;border-radius:11px;">继续答题</button>
       <button id="btn-abandon" class="ghost sm">放弃并重新开始</button>
     </div>
-
-    <button id="btn-start" class="primary">开始自测</button>
 
     <div class="tool-bar no-print" role="group" aria-label="常用工具">
       <button id="btn-open-book" class="ghost sm" type="button" aria-expanded="false" aria-controls="book-card">错题本<span id="book-badge" class="badge"></span></button>
@@ -946,7 +1028,7 @@
         <span id="pwa-status" class="pwa-status warn">正在准备离线缓存…</span>
       </div>
       <p id="update-status" class="tiny" role="status" aria-live="polite" style="margin:6px 0 0;"></p>
-      <p id="version-info" class="version-info" role="status" aria-live="polite">当前版本 v29</p>
+      <p id="version-info" class="version-info" role="status" aria-live="polite">当前版本 v30</p>
       <div class="theme-row no-print">
         <span class="len-label">外观</span>
         <button id="btn-theme" class="ghost sm" type="button" aria-label="切换深色/浅色模式" aria-pressed="false">🌙 深色</button>
@@ -975,8 +1057,9 @@
 
     <details id="guide" class="more-box">
       <summary>玩法说明与更新日志</summary>
-      <p class="tiny"><b>v29 更新：</b>① 结果页新增「重做本轮错题」，短语填空也能只重练本轮错题；② 新词闪卡可选范围（混合 / 各级 / 短语）和每次数量（5 / 10 / 20）；③ 新增「拼写听写」，全词库按等级抽 10 题，看中文拼写或听发音写单词，答错进错题本；④ 每日一练可选侧重（均衡 / 多复习 / 多学新词）；⑤ 学习报告新增学习时长和各题型正确率；⑥ 可设目标等级与考试日期，首页显示倒计时、进度与每日新学 / 复习建议，一键调整今日目标；⑦ 合并同步前显示差异预览与上次同步时间；⑧ 错题本标为已掌握后可撤销。 <b>v28 更新：</b>① 今日任务升级为 4 项清单（到期错题 / 到期闪卡 / 每日一练 / 写作或短语填空），每项独立完成态，全部完成后给出总结；② 复习排期接入反应时间：答对但超过 5 秒或标记「不确定」不升档，连续两次 ≤2.5 秒快速答对可直接跳档；③ 学习报告新增每日正确率折线趋势与近 30 天各等级正确率变化；④ 写作专项新增「整句中译英」与「普通句升级高级句」，写作错题可按当前四分类只练并导出 CSV / Anki；⑤ 错题本可按来源筛选（自测 / 每日一练 / 场景 / 短语 / 闪卡等），支持一键只练当前筛选；⑥ 备份状态显示条目数与上次导出时间，新增一键复制备份文本和每日首次打开自动导出，检查更新明确显示当前页面版本与离线缓存版本。 <b>v27 更新：</b>① 写作专项闭环：中→英填空中途返回自动保存、可继续上次；写作错题跨轮保存，可只练错题；面板显示写作轮次、总正确率与各分类正确率；② 学习报告里的假会词清单可展开看释义、例句、翻译，支持朗读与收藏，可一次展开全部；③ 今日任务达标后显示「今日已完成 · 正确率 · 连续学习天数」，一题未答就返回不再留下 0 题进度；④ 工具面板一次只展开一个，页面更清爽；⑤ PWA 桌面图标角标显示到期错题 + 到期闪卡总数；⑥ 备份防丢：合并 / 覆盖同步前自动保留本机快照，超过 14 天未导出或从未导出时首页轻提示，并支持一键导出。v26 更新：① 每日一练升级为自适应配比：按「到期错题 / 到期闪卡 → 弱项与假会词 → 新词」抽题，今日任务显示具体配比；② 答题记录每道题反应时间，答对但超过 5 秒标为「犹豫」，学习报告新增平均反应时间、假会词清单与 10 题专项；③ 同步导入默认改为「合并」，错题、收藏、历史和打卡按条目合并，不再整包覆盖，仍可切换为「覆盖本机」；④ 学习报告的等级、词性弱项可直接点进 10 题专项，最弱清单可展开看例句、朗读、收藏；⑤ 答题反馈新增「标为不确定，加入复习」和「收藏」按钮，蒙对但没把握的词也能进入复习；⑥ 新增「写作高分」专项：80 个 B1–C1 写作替换、高频搭配、连接表达和话题短语，带例句、译文、发音和中→英填空。v25 更新：① 学习报告升级：新增近 7 / 14 / 30 天学习趋势（每日答题 + 学新词堆叠柱状图）、学习天数 / 正确率阶段对比和历次自测成绩变化；② 发音离线兜底：断网或在线音频失败时自动改用设备系统英语朗读，设置里显示当前发音方式并可点「测试发音」；③ 新增「场景专项」：旅行出行、职场商务、日常口语、学术写作、健康医疗、科技网络、环境社会、情感沟通 8 个主题，每轮 20 题、优先抽没练过的词条。v24 更新：① 今日任务新增「学新词」闪卡：每次 10 个，先回忆再看释义 / 例句 / 发音，按认识 / 模糊 / 不认识安排 1 → 3 → 7 → 15 → 30 天回顾，不认识的自动进错题本；② 答题即时反馈：选完直接显示对错、正确答案与例句，底部固定「下一题 / 提交答卷」按钮，手机上不用再滚动；自动跳题改为「答对自动下一题」，答错或不认识会停下来等你看反馈；③ 错题本和收藏夹支持搜索、按等级 / 类型筛选、只看到期、复选批量管理：错题可批量标为已掌握，收藏可批量移除或一键加入今日任务。v23 更新：① 词库压缩内嵌，首次打开更快；② 学习计划：本周打卡、最长连续天数、今天该复习的词预览；③ 弱项报告新增单词 / 短语拆分、词性弱项和最该先背的 50 条清单；④ 备份增强：记录上次导出时间，导入前自动保留一份可恢复快照；⑤ PWA 快捷入口（每日一练 / 错题复习 / 弱项报告），检测到更新只在顶部提示，不再自动刷新打断答题，增加离线可用状态与安装入口，安装后自动隐藏；⑥ 弱项强化支持 50 词冲刺。v22：修复 PWA 安装清单（改用绝对地址和内嵌图标），在 Chrome 里可以正常安装成独立应用。v21：答题、复习、拼写、听音、短语填空和结果页都加了「← 返回」按钮，手机返回手势也能回到首页；自测与错题复习进度会自动保存，可随时点「继续答题」。v20：① 新增「弱项报告」：按等级看累计正确率、近 7 / 30 天正确率，自动列出最需要巩固的 20 条并可一键强化。② 词库新增「已练过」筛选。③ 发布新版本时页面会提示刷新，减少旧缓存带来的问题。v19：修复整句朗读被在线接口拦截的问题（页面不再携带来源地址，朗读音频可正常加载）。v18：修复短语填空「听整句」没有声音的问题（在线阅读接口的美音参数改用 en，英音仍用 uk）。v17：① 新增「短语填空」：从例句里挖掉短语骨架，给出中文释义和首字母提示，练习把短语写进具体语境；答错的短语自动进入错题本。② 错题本间隔升级为 1 → 3 → 7 → 15 天，连续答对 5 次毕业。③ 词库与结果页的例句译文默认遮住，点「显示译文」再看，避免一眼看到答案。v16：牛津官网 Oxford Phrase List 的 <b>750 个常用短语（A1–C1）</b>全部收录：每条都配中文释义、精选日常 / 写作例句与翻译、同等级干扰项，可像单词一样参与自测、专项强化、每日一练、错题本、收藏夹和朗读；词库新增「单词 / 短语」筛选。v15：① 干扰项改为同词性、同等级，优先近义 / 形近；② A1–A2 的 1,602 个常用词补齐日常例句，全库 5,259 词均有例句与翻译；③ 首页新增「今日任务」——每日目标 10/20/30/50 题、到期错题一键复习、每日一练；④ 设置里新增美音 / 英音与 0.8× / 1.0× / 1.2× 语速，听过的发音会缓存复用。v14：在线发音修复；v13：B1–C1 全量例句。</p>
+      <p class="tiny"><b>v30 更新：</b>首页移动端紧凑改版：精简标题与说明文字，题量与「开始自测」并排，工具入口改为单行横滑，学习总览、目标卡与今日任务整体压缩，页面长度减少约四成；设置与更新日志仍保持折叠。 <b>v29 更新：</b>① 结果页新增「重做本轮错题」，短语填空也能只重练本轮错题；② 新词闪卡可选范围（混合 / 各级 / 短语）和每次数量（5 / 10 / 20）；③ 新增「拼写听写」，全词库按等级抽 10 题，看中文拼写或听发音写单词，答错进错题本；④ 每日一练可选侧重（均衡 / 多复习 / 多学新词）；⑤ 学习报告新增学习时长和各题型正确率；⑥ 可设目标等级与考试日期，首页显示倒计时、进度与每日新学 / 复习建议，一键调整今日目标；⑦ 合并同步前显示差异预览与上次同步时间；⑧ 错题本标为已掌握后可撤销。 <b>v28 更新：</b>① 今日任务升级为 4 项清单（到期错题 / 到期闪卡 / 每日一练 / 写作或短语填空），每项独立完成态，全部完成后给出总结；② 复习排期接入反应时间：答对但超过 5 秒或标记「不确定」不升档，连续两次 ≤2.5 秒快速答对可直接跳档；③ 学习报告新增每日正确率折线趋势与近 30 天各等级正确率变化；④ 写作专项新增「整句中译英」与「普通句升级高级句」，写作错题可按当前四分类只练并导出 CSV / Anki；⑤ 错题本可按来源筛选（自测 / 每日一练 / 场景 / 短语 / 闪卡等），支持一键只练当前筛选；⑥ 备份状态显示条目数与上次导出时间，新增一键复制备份文本和每日首次打开自动导出，检查更新明确显示当前页面版本与离线缓存版本。 <b>v27 更新：</b>① 写作专项闭环：中→英填空中途返回自动保存、可继续上次；写作错题跨轮保存，可只练错题；面板显示写作轮次、总正确率与各分类正确率；② 学习报告里的假会词清单可展开看释义、例句、翻译，支持朗读与收藏，可一次展开全部；③ 今日任务达标后显示「今日已完成 · 正确率 · 连续学习天数」，一题未答就返回不再留下 0 题进度；④ 工具面板一次只展开一个，页面更清爽；⑤ PWA 桌面图标角标显示到期错题 + 到期闪卡总数；⑥ 备份防丢：合并 / 覆盖同步前自动保留本机快照，超过 14 天未导出或从未导出时首页轻提示，并支持一键导出。v26 更新：① 每日一练升级为自适应配比：按「到期错题 / 到期闪卡 → 弱项与假会词 → 新词」抽题，今日任务显示具体配比；② 答题记录每道题反应时间，答对但超过 5 秒标为「犹豫」，学习报告新增平均反应时间、假会词清单与 10 题专项；③ 同步导入默认改为「合并」，错题、收藏、历史和打卡按条目合并，不再整包覆盖，仍可切换为「覆盖本机」；④ 学习报告的等级、词性弱项可直接点进 10 题专项，最弱清单可展开看例句、朗读、收藏；⑤ 答题反馈新增「标为不确定，加入复习」和「收藏」按钮，蒙对但没把握的词也能进入复习；⑥ 新增「写作高分」专项：80 个 B1–C1 写作替换、高频搭配、连接表达和话题短语，带例句、译文、发音和中→英填空。v25 更新：① 学习报告升级：新增近 7 / 14 / 30 天学习趋势（每日答题 + 学新词堆叠柱状图）、学习天数 / 正确率阶段对比和历次自测成绩变化；② 发音离线兜底：断网或在线音频失败时自动改用设备系统英语朗读，设置里显示当前发音方式并可点「测试发音」；③ 新增「场景专项」：旅行出行、职场商务、日常口语、学术写作、健康医疗、科技网络、环境社会、情感沟通 8 个主题，每轮 20 题、优先抽没练过的词条。v24 更新：① 今日任务新增「学新词」闪卡：每次 10 个，先回忆再看释义 / 例句 / 发音，按认识 / 模糊 / 不认识安排 1 → 3 → 7 → 15 → 30 天回顾，不认识的自动进错题本；② 答题即时反馈：选完直接显示对错、正确答案与例句，底部固定「下一题 / 提交答卷」按钮，手机上不用再滚动；自动跳题改为「答对自动下一题」，答错或不认识会停下来等你看反馈；③ 错题本和收藏夹支持搜索、按等级 / 类型筛选、只看到期、复选批量管理：错题可批量标为已掌握，收藏可批量移除或一键加入今日任务。v23 更新：① 词库压缩内嵌，首次打开更快；② 学习计划：本周打卡、最长连续天数、今天该复习的词预览；③ 弱项报告新增单词 / 短语拆分、词性弱项和最该先背的 50 条清单；④ 备份增强：记录上次导出时间，导入前自动保留一份可恢复快照；⑤ PWA 快捷入口（每日一练 / 错题复习 / 弱项报告），检测到更新只在顶部提示，不再自动刷新打断答题，增加离线可用状态与安装入口，安装后自动隐藏；⑥ 弱项强化支持 50 词冲刺。v22：修复 PWA 安装清单（改用绝对地址和内嵌图标），在 Chrome 里可以正常安装成独立应用。v21：答题、复习、拼写、听音、短语填空和结果页都加了「← 返回」按钮，手机返回手势也能回到首页；自测与错题复习进度会自动保存，可随时点「继续答题」。v20：① 新增「弱项报告」：按等级看累计正确率、近 7 / 30 天正确率，自动列出最需要巩固的 20 条并可一键强化。② 词库新增「已练过」筛选。③ 发布新版本时页面会提示刷新，减少旧缓存带来的问题。v19：修复整句朗读被在线接口拦截的问题（页面不再携带来源地址，朗读音频可正常加载）。v18：修复短语填空「听整句」没有声音的问题（在线阅读接口的美音参数改用 en，英音仍用 uk）。v17：① 新增「短语填空」：从例句里挖掉短语骨架，给出中文释义和首字母提示，练习把短语写进具体语境；答错的短语自动进入错题本。② 错题本间隔升级为 1 → 3 → 7 → 15 天，连续答对 5 次毕业。③ 词库与结果页的例句译文默认遮住，点「显示译文」再看，避免一眼看到答案。v16：牛津官网 Oxford Phrase List 的 <b>750 个常用短语（A1–C1）</b>全部收录：每条都配中文释义、精选日常 / 写作例句与翻译、同等级干扰项，可像单词一样参与自测、专项强化、每日一练、错题本、收藏夹和朗读；词库新增「单词 / 短语」筛选。v15：① 干扰项改为同词性、同等级，优先近义 / 形近；② A1–A2 的 1,602 个常用词补齐日常例句，全库 5,259 词均有例句与翻译；③ 首页新增「今日任务」——每日目标 10/20/30/50 题、到期错题一键复习、每日一练；④ 设置里新增美音 / 英音与 0.8× / 1.0× / 1.2× 语速，听过的发音会缓存复用。v14：在线发音修复；v13：B1–C1 全量例句。</p>
       <ul class="rules">
+        <li><b>v30 首页紧凑改版：</b>针对手机端首页过长做整体压缩：首屏只保留标题、核心说明、题量切换与开始按钮；常用工具入口改为单行横向滑动；学习统计、目标倒计时与今日任务改为紧凑排布，今日任务三个按钮同一行，每日目标与每日侧重各占一行；历史成绩改为横向成绩胶囊；页面总高度约减少 43%，核心操作仍可直接在首页完成。</li>
         <li><b>v29 错题重练 / 闪卡范围 / 拼写听写 / 目标计划 / 合并预览：</b>自测和短语填空结果页可直接「重做本轮错题」，重练答错会以「本轮重练」来源进入错题本。新词闪卡顶部可选范围（混合、A1–C1、短语）和每次数量（5 / 10 / 20），并记住上次选择。首页工具区新增「拼写听写」：按等级或混合从全词库抽 10 个单词，支持看中文拼写和听发音听写，答错自动加入错题本。每日一练可选「均衡 / 多复习 / 多学新词」三种侧重，配比实时反映在今日配比里。学习报告新增累计 / 本周 / 近 30 天日均学习时长，以及标准自测、每日一练、错题复习、场景专项、短语填空、写作、拼写听写、听音等题型的正确率。设置里可设目标等级和考试日期，首页学习总览显示倒计时、目标词表已学进度、建议每天新学与复习量，并可一键按建议调整每日目标。同步面板合并前会显示对方条目与预计新增数量，完成后记录上次同步时间和方式。错题本批量「标为已掌握」后出现撤销条，可一键恢复。</li>
         <li><b>v28 今日清单 / 反应时间排期 / 正确率趋势 / 写作整句 / 来源管理 / 备份透明：</b>首页「今日任务」把到期错题、到期闪卡、每日一练、写作或短语填空拆成 4 项可独立完成的清单，全部打勾后会显示今日总结。错题本与闪卡排期接入反应时间：答对但超过 5 秒或标了不确定不再升档，连续两次 2.5 秒内答对可直接跳一档。学习报告新增每日正确率折线图和近 30 天各等级正确率变化。写作高分新增整句中译英与普通句升级高级句，可按当前分类只练写作错题并导出 CSV。错题本新增来源筛选和「只练当前筛选」。设置里可查看备份条目数、复制备份文本、开启每天首次打开自动导出，检查更新会同时显示当前页面版本和离线缓存版本。</li>
         <li><b>v27 写作闭环 / 假会词展开 / 备份提醒：</b>「写作高分」里练中→英填空中途点返回会自动保存，下次打开可点「继续上次」；答错的表达会存进写作错题本，可跨轮「只练错题」，面板显示已练轮次、总正确率和各分类正确率。学习报告里的假会词清单点开可看释义、例句与翻译，能朗读、收藏，也可一键展开全部。今日任务达标后显示今日正确率和连续学习天数；一题没答就退出不会留下 0 题进度。工具面板一次只开一个。安装为 PWA 后，桌面图标角标显示到期错题与到期闪卡数量。合并 / 覆盖同步前自动保留本机快照；超过 14 天没导出备份时，首页会轻提醒并可一键导出。</li>
@@ -3942,7 +4025,7 @@ const PER_LEVEL = 20;
 const DAY = 86400000;
 const BOX_DAYS = [0, 1, 3, 7, 15]; // 错题本档位：答对后的下次复习间隔（天）
 const FAST_SEC = 2.5; // v28：反应时间 ≤ 2.5 秒算快速答对，连续两次可跳档
-const APP_VERSION = 'v29';
+const APP_VERSION = 'v30';
 window.APP_VERSION = APP_VERSION;
 const KEYS = {
   progress: 'ox5000_v7_progress',
@@ -4535,7 +4618,7 @@ function renderStudyOverview(){
   }
   const maxN = Math.max(1, ...days.map(x=>x.n));
   if($('study-week')) $('study-week').innerHTML = days.map(dd=>{
-    const h = dd.n ? Math.max(6, Math.round(dd.n / maxN * 42)) : 3;
+    const h = dd.n ? Math.max(4, Math.round(dd.n / maxN * 22)) : 3;
     return `<div class="sw-day" title="${dd.label} · ${dd.n} 题"><div class="sw-bars"><div class="sw-bar${dd.n ? '' : ' zero'}" style="height:${h}px"></div></div><small>${dd.label}</small></div>`;
   }).join('');
   renderDailyTask();
@@ -4647,14 +4730,14 @@ function renderDailyTask(){
   const br = $('btn-daily-review');
   if(br){
     br.disabled = false;
-    if(due > 0) br.textContent = `复习到期错题（${due > 50 ? '50+' : due}）`;
-    else if(list.length) br.textContent = `提前复习错题本（${Math.min(list.length, 50)}）`;
+    if(due > 0) br.textContent = `复习错题（${due > 50 ? '50+' : due}）`;
+    else if(list.length) br.textContent = `提前复习（${Math.min(list.length, 50)}）`;
     else { br.textContent = '错题本为空'; br.disabled = true; }
   }
   const bs = $('btn-daily-start');
   if(bs){
     const remain = goal - done;
-    bs.textContent = remain > 0 ? `每日一练（${planN} 题）` : '再来 10 题巩固';
+    bs.textContent = remain > 0 ? `每日一练 ${planN} 题` : '再来 10 题';
   }
   const bl = $('btn-learn-start');
   if(bl){
@@ -4705,7 +4788,7 @@ function renderGoalBox(){
   box.hidden = false;
   if(!g){
     box.innerHTML = `<div class="goal-top"><b>学习目标</b><button id="btn-goal-edit" class="ghost sm" type="button">设定目标</button></div>
-      <p class="goal-meta">设定目标等级和考试日期后，这里会显示倒计时、已学进度和每天的新学 / 复习建议。</p>`;
+      <p class="goal-meta">设定后显示倒计时、已学进度与每日建议。</p>`;
     window.__goalInfo = null;
     return;
   }
@@ -7006,7 +7089,7 @@ function drawShareCard(){
     ctx.fillText(`答题用时 ${fmtTime(r.usedSec)} · ${fmtDate(Date.now())}`, 450, 1000);
     ctx.fillStyle = 'rgba(255,255,255,.92)';
     ctx.font = '600 26px ' + FF;
-    ctx.fillText('牛津 5000 词汇自测卷 · v29', 450, 1125);
+    ctx.fillText('牛津 5000 词汇自测卷 · v30', 450, 1125);
   }catch(err){
     alert('绘制分享图失败：' + err.message);
     return;
@@ -7998,7 +8081,7 @@ function refreshLenUI(){
   if(b50){ b50.classList.toggle('on', testLen === 50); b50.setAttribute('aria-pressed', testLen === 50 ? 'true' : 'false'); }
   if(b100){ b100.classList.toggle('on', testLen === 100); b100.setAttribute('aria-pressed', testLen === 100 ? 'true' : 'false'); }
   if($('fact-n')) $('fact-n').textContent = testLen;
-  if($('fact-per')) $('fact-per').textContent = `每级随机 ${testLen / LEVELS.length} 题`;
+  if($('fact-per')) $('fact-per').textContent = `每级 ${testLen / LEVELS.length} 题`;
   if($('fact-time')) $('fact-time').textContent = '自动保存';
 }
 function setTestLen(n){
