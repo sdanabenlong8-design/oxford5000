@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="牛津 5000 词汇与短语掌握率自测卷：5,259 词 + 750 个 Oxford 官方短语、50 / 100 题可选、CEFR 分级掌握率与置信区间、学习报告与趋势、场景专项练习、新词闪卡、错题本间隔复习、短语填空、收藏夹专项测试、词库筛选排序、离线二维码同步，支持安装到主屏幕离线使用。">
+<meta name="description" content="牛津 5000 词汇与短语掌握率自测卷：5,259 词 + 750 个 Oxford 官方短语、50 / 100 题可选、CEFR 分级掌握率与置信区间、自适应每日一练、答题反应与假会词分析、学习报告与趋势、场景专项、写作高分替换词与搭配、新词闪卡、错题本间隔复习、短语填空、收藏夹专项测试、词库筛选排序、合并式离线同步，支持安装到主屏幕离线使用。">
 <meta name="theme-color" content="#0071e3" id="meta-theme">
-<link rel="manifest" href="./manifest.webmanifest?v=25">
+<link rel="manifest" href="./manifest.webmanifest?v=26">
 <link rel="icon" type="image/png" sizes="180x180" href="./icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="牛津5000自测">
-<title>牛津 5000 词汇掌握度自测 v25</title>
+<title>牛津 5000 词汇掌握度自测 v26</title>
 <style>
   /* ===== v9：Apple 风格简洁主题（浅灰底 / 白卡片 / 蓝色胶囊按钮 / 变量化深色模式） ===== */
   :root{
@@ -631,7 +631,7 @@
     #quiz.sticky-on,#cloze.sticky-on{padding-bottom:82px;}
   }
   /* v25 学习报告与趋势 / 场景专项 / 发音状态 */
-  .tool-bar #btn-open-scene{flex:1 1 100%;}
+  /* v26：8 个工具按钮在移动端自动排成 3+3+2 */
   .rep-trend-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;flex-wrap:wrap;}
   .rep-trend-head .rep-sub{margin:0;}
   .rep-range{display:inline-flex;gap:2px;padding:2px;border-radius:999px;background:var(--line-soft);}
@@ -675,6 +675,55 @@
   .tts-status.warn{color:var(--warn);}
   .tts-test-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;}
   .tts-test-row .tiny{margin:0;}
+  /* v26：自适应每日 / 反应统计 / 报告可点 / 同步合并 / 写作专项 */
+  .daily-mix{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;}
+  .daily-mix span{font-size:11.5px;color:var(--sub);background:var(--field);border-radius:999px;padding:3px 9px;line-height:1.5;}
+  .daily-mix b{color:var(--ink);font-weight:600;}
+  .fb-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+  .fb-btn{border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:999px;padding:6px 12px;font-size:12.5px;line-height:1.35;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;}
+  .fb-btn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600;}
+  .sheet-grid button.flag{box-shadow:inset 0 -3px 0 #ff9f0a;}
+  .sheet-legend i.lg-flag{background:#ff9f0a;border-color:#ff9f0a;}
+  .bar-btn{width:100%;border:0;background:transparent;color:inherit;font:inherit;padding:7px 4px;border-radius:10px;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent;}
+  .bar-btn:hover{background:var(--field);}
+  .bar-btn .pct::after{content:" ›";color:var(--mute);font-weight:400;}
+  .rep-slow-actions{margin:6px 0 2px;}
+  .rep-slow-item{grid-template-columns:42px 1fr auto;border-bottom:1px solid var(--line-soft);}
+  .rep-slow-badge{font-size:11.5px;font-weight:700;color:var(--warn);background:var(--warn-bg);border-radius:8px;padding:2px 5px;text-align:center;line-height:1.4;margin-top:1px;font-variant-numeric:tabular-nums;}
+  .rep-wrap{border-bottom:1px solid var(--line-soft);}
+  .rep-wrap:last-child{border-bottom:none;}
+  .rep-wrap .rep-item{border-bottom:none;}
+  .rep-item.rep-toggle{width:100%;background:transparent;border-left:0;border-right:0;border-top:0;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .rep-item.rep-toggle .rep-meta::after{content:" ›";color:var(--mute);}
+  .rep-item.rep-toggle[aria-expanded="true"] .rep-meta::after{content:" ⌄";}
+  .rep-detail{padding:0 0 12px 30px;}
+  .rep-detail .rv-ex{margin-top:6px;}
+  .rep-detail .rv-actions{margin-top:8px;}
+  .sync-mode-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;}
+  .sync-mode{display:inline-flex;gap:2px;padding:2px;border-radius:999px;background:var(--line-soft);}
+  .sync-mode .blv-btn{border:none;background:transparent;box-shadow:none;border-radius:999px;padding:5px 12px;font-size:12px;min-height:30px;color:var(--sub);font-weight:500;}
+  .sync-mode .blv-btn.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12);}
+  .writing-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+  .writing-tags .blv-btn{font-size:12px;padding:5px 11px;}
+  .writing-list{display:flex;flex-direction:column;gap:10px;margin-top:12px;}
+  .writing-item{padding:12px 14px;border-radius:14px;background:var(--field);}
+  .writing-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .writing-top b{font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.25;overflow-wrap:anywhere;}
+  .writing-top .pos{font-size:12.5px;color:var(--sub);margin-top:0;font-style:normal;}
+  .writing-top .say-pill{margin-left:auto;flex:none;}
+  .writing-zh{font-size:14px;color:var(--ink);margin-top:5px;line-height:1.5;}
+  .writing-note{display:inline-block;font-size:11px;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:1px;}
+  .writing-en{font-size:14px;line-height:1.6;color:var(--ink);margin-top:6px;overflow-wrap:anywhere;}
+  .writing-tr{font-size:12.5px;line-height:1.55;color:var(--sub);margin-top:2px;}
+  .w-sentence{font-size:18px;line-height:1.7;color:var(--ink);font-weight:500;margin:10px 0 8px;text-align:left;overflow-wrap:anywhere;}
+  .w-sentence .w-blank{display:inline-block;min-width:76px;padding:0 4px;border-bottom:2px solid var(--accent);color:var(--accent);font-weight:700;text-align:center;}
+  .w-sentence .w-ans{color:var(--ok);font-weight:700;}
+  #wquiz .a-cn{font-size:20px;}
+  @media (max-width:390px){
+    .writing-top b{font-size:17px;}
+    .w-sentence{font-size:17px;}
+    .bar-btn{padding:7px 2px;}
+  }
   @media print{
     body{background:#fff;}
     .wrap{max-width:100%;padding:0;}
@@ -722,7 +771,8 @@
       <button id="btn-browse" class="ghost sm" type="button" aria-expanded="false" aria-controls="browse-card">浏览词库</button>
       <button id="btn-open-cloze" class="ghost sm" type="button">短语填空</button>
       <button id="btn-open-report" class="ghost sm" type="button" aria-expanded="false" aria-controls="report-card">学习报告</button>
-      <button id="btn-open-scene" class="ghost sm" type="button" aria-expanded="false" aria-controls="scene-card">场景专项 · 按目标练习</button>
+      <button id="btn-open-scene" class="ghost sm" type="button" aria-expanded="false" aria-controls="scene-card">场景专项</button>
+      <button id="btn-open-writing" class="ghost sm" type="button" aria-expanded="false" aria-controls="writing-card">写作高分</button>
     </div>
 
     <div id="study-overview" class="study-box">
@@ -739,6 +789,7 @@
         <div class="daily-track"><div id="daily-fill" class="daily-fill"></div></div>
         <div class="daily-meta"><span id="daily-due">暂无错题</span><span id="daily-new">未见过 0 条</span></div>
         <div id="daily-plan" class="daily-plan"></div>
+        <div id="daily-mix" class="daily-mix" hidden></div>
         <div class="daily-actions">
           <button id="btn-daily-start" class="primary sm" type="button">每日一练</button>
           <button id="btn-learn-start" class="ghost sm" type="button">学新词</button>
@@ -802,8 +853,9 @@
 
     <details id="guide" class="more-box">
       <summary>玩法说明与更新日志</summary>
-      <p class="tiny"><b>v25 更新：</b>① 学习报告升级：新增近 7 / 14 / 30 天学习趋势（每日答题 + 学新词堆叠柱状图）、学习天数 / 正确率阶段对比和历次自测成绩变化；② 发音离线兜底：断网或在线音频失败时自动改用设备系统英语朗读，设置里显示当前发音方式并可点「测试发音」；③ 新增「场景专项」：旅行出行、职场商务、日常口语、学术写作、健康医疗、科技网络、环境社会、情感沟通 8 个主题，每轮 20 题、优先抽没练过的词条。v24 更新：① 今日任务新增「学新词」闪卡：每次 10 个，先回忆再看释义 / 例句 / 发音，按认识 / 模糊 / 不认识安排 1 → 3 → 7 → 15 → 30 天回顾，不认识的自动进错题本；② 答题即时反馈：选完直接显示对错、正确答案与例句，底部固定「下一题 / 提交答卷」按钮，手机上不用再滚动；自动跳题改为「答对自动下一题」，答错或不认识会停下来等你看反馈；③ 错题本和收藏夹支持搜索、按等级 / 类型筛选、只看到期、复选批量管理：错题可批量标为已掌握，收藏可批量移除或一键加入今日任务。v23 更新：① 词库压缩内嵌，首次打开更快；② 学习计划：本周打卡、最长连续天数、今天该复习的词预览；③ 弱项报告新增单词 / 短语拆分、词性弱项和最该先背的 50 条清单；④ 备份增强：记录上次导出时间，导入前自动保留一份可恢复快照；⑤ PWA 快捷入口（每日一练 / 错题复习 / 弱项报告），检测到更新只在顶部提示，不再自动刷新打断答题，增加离线可用状态与安装入口，安装后自动隐藏；⑥ 弱项强化支持 50 词冲刺。v22：修复 PWA 安装清单（改用绝对地址和内嵌图标），在 Chrome 里可以正常安装成独立应用。v21：答题、复习、拼写、听音、短语填空和结果页都加了「← 返回」按钮，手机返回手势也能回到首页；自测与错题复习进度会自动保存，可随时点「继续答题」。v20：① 新增「弱项报告」：按等级看累计正确率、近 7 / 30 天正确率，自动列出最需要巩固的 20 条并可一键强化。② 词库新增「已练过」筛选。③ 发布新版本时页面会提示刷新，减少旧缓存带来的问题。v19：修复整句朗读被在线接口拦截的问题（页面不再携带来源地址，朗读音频可正常加载）。v18：修复短语填空「听整句」没有声音的问题（在线阅读接口的美音参数改用 en，英音仍用 uk）。v17：① 新增「短语填空」：从例句里挖掉短语骨架，给出中文释义和首字母提示，练习把短语写进具体语境；答错的短语自动进入错题本。② 错题本间隔升级为 1 → 3 → 7 → 15 天，连续答对 5 次毕业。③ 词库与结果页的例句译文默认遮住，点「显示译文」再看，避免一眼看到答案。v16：牛津官网 Oxford Phrase List 的 <b>750 个常用短语（A1–C1）</b>全部收录：每条都配中文释义、精选日常 / 写作例句与翻译、同等级干扰项，可像单词一样参与自测、专项强化、每日一练、错题本、收藏夹和朗读；词库新增「单词 / 短语」筛选。v15：① 干扰项改为同词性、同等级，优先近义 / 形近；② A1–A2 的 1,602 个常用词补齐日常例句，全库 5,259 词均有例句与翻译；③ 首页新增「今日任务」——每日目标 10/20/30/50 题、到期错题一键复习、每日一练；④ 设置里新增美音 / 英音与 0.8× / 1.0× / 1.2× 语速，听过的发音会缓存复用。v14：在线发音修复；v13：B1–C1 全量例句。</p>
+      <p class="tiny"><b>v26 更新：</b>① 每日一练升级为自适应配比：按「到期错题 / 到期闪卡 → 弱项与假会词 → 新词」抽题，今日任务显示具体配比；② 答题记录每道题反应时间，答对但超过 5 秒标为「犹豫」，学习报告新增平均反应时间、假会词清单与 10 题专项；③ 同步导入默认改为「合并」，错题、收藏、历史和打卡按条目合并，不再整包覆盖，仍可切换为「覆盖本机」；④ 学习报告的等级、词性弱项可直接点进 10 题专项，最弱清单可展开看例句、朗读、收藏；⑤ 答题反馈新增「标为不确定，加入复习」和「收藏」按钮，蒙对但没把握的词也能进入复习；⑥ 新增「写作高分」专项：80 个 B1–C1 写作替换、高频搭配、连接表达和话题短语，带例句、译文、发音和中→英填空。v25 更新：① 学习报告升级：新增近 7 / 14 / 30 天学习趋势（每日答题 + 学新词堆叠柱状图）、学习天数 / 正确率阶段对比和历次自测成绩变化；② 发音离线兜底：断网或在线音频失败时自动改用设备系统英语朗读，设置里显示当前发音方式并可点「测试发音」；③ 新增「场景专项」：旅行出行、职场商务、日常口语、学术写作、健康医疗、科技网络、环境社会、情感沟通 8 个主题，每轮 20 题、优先抽没练过的词条。v24 更新：① 今日任务新增「学新词」闪卡：每次 10 个，先回忆再看释义 / 例句 / 发音，按认识 / 模糊 / 不认识安排 1 → 3 → 7 → 15 → 30 天回顾，不认识的自动进错题本；② 答题即时反馈：选完直接显示对错、正确答案与例句，底部固定「下一题 / 提交答卷」按钮，手机上不用再滚动；自动跳题改为「答对自动下一题」，答错或不认识会停下来等你看反馈；③ 错题本和收藏夹支持搜索、按等级 / 类型筛选、只看到期、复选批量管理：错题可批量标为已掌握，收藏可批量移除或一键加入今日任务。v23 更新：① 词库压缩内嵌，首次打开更快；② 学习计划：本周打卡、最长连续天数、今天该复习的词预览；③ 弱项报告新增单词 / 短语拆分、词性弱项和最该先背的 50 条清单；④ 备份增强：记录上次导出时间，导入前自动保留一份可恢复快照；⑤ PWA 快捷入口（每日一练 / 错题复习 / 弱项报告），检测到更新只在顶部提示，不再自动刷新打断答题，增加离线可用状态与安装入口，安装后自动隐藏；⑥ 弱项强化支持 50 词冲刺。v22：修复 PWA 安装清单（改用绝对地址和内嵌图标），在 Chrome 里可以正常安装成独立应用。v21：答题、复习、拼写、听音、短语填空和结果页都加了「← 返回」按钮，手机返回手势也能回到首页；自测与错题复习进度会自动保存，可随时点「继续答题」。v20：① 新增「弱项报告」：按等级看累计正确率、近 7 / 30 天正确率，自动列出最需要巩固的 20 条并可一键强化。② 词库新增「已练过」筛选。③ 发布新版本时页面会提示刷新，减少旧缓存带来的问题。v19：修复整句朗读被在线接口拦截的问题（页面不再携带来源地址，朗读音频可正常加载）。v18：修复短语填空「听整句」没有声音的问题（在线阅读接口的美音参数改用 en，英音仍用 uk）。v17：① 新增「短语填空」：从例句里挖掉短语骨架，给出中文释义和首字母提示，练习把短语写进具体语境；答错的短语自动进入错题本。② 错题本间隔升级为 1 → 3 → 7 → 15 天，连续答对 5 次毕业。③ 词库与结果页的例句译文默认遮住，点「显示译文」再看，避免一眼看到答案。v16：牛津官网 Oxford Phrase List 的 <b>750 个常用短语（A1–C1）</b>全部收录：每条都配中文释义、精选日常 / 写作例句与翻译、同等级干扰项，可像单词一样参与自测、专项强化、每日一练、错题本、收藏夹和朗读；词库新增「单词 / 短语」筛选。v15：① 干扰项改为同词性、同等级，优先近义 / 形近；② A1–A2 的 1,602 个常用词补齐日常例句，全库 5,259 词均有例句与翻译；③ 首页新增「今日任务」——每日目标 10/20/30/50 题、到期错题一键复习、每日一练；④ 设置里新增美音 / 英音与 0.8× / 1.0× / 1.2× 语速，听过的发音会缓存复用。v14：在线发音修复；v13：B1–C1 全量例句。</p>
       <ul class="rules">
+        <li><b>v26 自适应每日 / 假会词 / 合并同步 / 写作专项：</b>首页「每日一练」会按「到期复习 → 弱项巩固 → 新词」自适应配比抽题，目标上方显示今日配比；做过的每题会记录反应时间，答对但超过 5 秒或答题后主动标记「不确定」的词会进入学习报告的假会词清单，可一键练 10 题。同步到手机时默认合并数据，导入前可在同步面板切换「合并（推荐）/ 覆盖本机」。学习报告里的等级条、词性弱项可点击直接练 10 题，最弱清单点开可看例句、听发音、收藏。答题反馈区新增「标为不确定，加入复习」和「收藏」。首页工具区新增「写作高分」，含 80 条写作替换 / 搭配 / 连接词 / 话题表达及中→英填空。</li>
         <li><b>v25 学习报告 / 离线发音 / 场景专项：</b>首页点「学习报告」可看学习趋势：选 7 / 14 / 30 天，柱状图蓝色是答题量、绿色是学新词量，上方汇总学习天数、答题数、正确率与较前一段的变化；下方还列出最近 5 次标准自测成绩和涨跌。设置里点「测试发音」可检查当前发音方式：在线优先用单词 / 例句音频，断网或在线加载失败时自动改用设备自带的系统英语朗读，并显示离线状态。首页工具区点「场景专项 · 按目标练习」，可按旅行出行、职场商务、日常口语、学术写作、健康医疗、科技网络、环境社会、情感沟通 8 个主题各练 20 题，优先抽没练过的词条，答错自动进错题本。</li>
         <li><b>v24 新词闪卡与答题体验：</b>首页「今日任务」里点「学新词（10）」，每次学 10 个没学过的新词或到期闪卡；点「显示释义与例句」后按认识 / 模糊 / 不认识评分，认识的按 1 → 3 → 7 → 15 → 30 天回顾，模糊和不认识的 1 天后再次出现，不认识的会同步加入错题本。答题页现在选完立刻看到对错、正确答案和例句；已答题目底部固定「下一题 / 提交答卷」，在手机上不用滚动就能继续；「答对自动下一题」默认开启，答错或不认识不会自动跳题，方便把反馈看完。错题本和收藏夹列表增加搜索、等级 / 类型筛选（错题本还可只看到期）与复选批量管理：错题可批量标为已掌握移出错题本；收藏可批量移除，或一键加入今日任务（当天的每日一练会优先出现这些词）。</li>
         <li><b>v23 学习计划与 PWA：</b>今日任务下新增本周打卡进度与「今天该复习」预览；弱项报告可按单词 / 短语和词性查看正确率，并列出最该先背的 50 条（可做 50 词冲刺）。更新改为顶部提示，不再自动刷新；设置里可检查更新、查看离线缓存状态和安装到桌面。长按桌面图标的 3 个快捷入口需要 Chrome 通过「安装应用」生成 PWA 图标；如果旧图标是在旧版本安装的，卸载后重新安装一次即可出现。manifest 改为网络优先读取，保证快捷入口能随版本刷新；应用已打开时也会响应快捷入口。</li>
@@ -864,11 +916,15 @@
     <div class="rep-legend"><span><i class="lg-ans"></i>答题</span><span><i class="lg-learn"></i>学新词</span></div>
     <div class="rep-sub">历次自测成绩</div>
     <div id="rep-tests" class="rep-tests"></div>
-    <div class="rep-sub">等级正确率</div>
+    <div class="rep-sub">答题反应 · 假会词</div>
+    <p id="rep-rt-summary" class="rep-summary"></p>
+    <div id="rep-slow-list" class="rep-slow-list"></div>
+    <div class="rep-slow-actions"><button id="btn-slow-start" class="ghost sm" type="button" disabled>专项练假会词（10 题）</button></div>
+    <div class="rep-sub">等级正确率 · 点击可练 10 题</div>
     <div id="rep-levels" class="rep-levels"></div>
     <div class="rep-sub">单词 / 短语</div>
     <div id="rep-types" class="rep-split"></div>
-    <div class="rep-sub">词性弱项</div>
+    <div class="rep-sub">词性弱项 · 点击可练 10 题</div>
     <div id="rep-pos" class="rep-bar-list"></div>
     <div class="weak-head">
       <span class="eyebrow">最该先背的 50 条</span>
@@ -889,6 +945,22 @@
     </div>
     <p class="lead compact-lead">选一个目标场景，每轮 20 题；优先抽没练过的词和短语，答错的自动进入错题本。</p>
     <div id="scene-list" class="scene-grid"></div>
+  </section>
+
+  <!-- ===== 视图：写作高分专项 ===== -->
+  <section id="writing-card" class="card tool-card" hidden>
+    <div class="panel-head">
+      <span class="eyebrow" style="margin-bottom:0;">写作高分 · 替换词与搭配</span>
+      <button id="btn-writing-close" class="ghost sm" type="button">收起</button>
+    </div>
+    <p class="lead compact-lead">80 个 B1–C1 写作高频替换、动词搭配、连接表达和话题短语；每条配经典例句、译文和发音，可练中→英填空。</p>
+    <div id="writing-tags" class="writing-tags" role="group" aria-label="写作分类"></div>
+    <div class="btn-row" style="margin-top:12px;align-items:center;">
+      <button id="btn-writing-quiz" class="primary" type="button">中→英填空（10 题）</button>
+      <span id="writing-count" class="tiny" style="margin:0;"></span>
+    </div>
+    <div id="writing-list" class="writing-list"></div>
+    <button id="btn-writing-more" class="ghost sm" type="button" style="margin-top:10px;width:100%;" hidden>显示更多</button>
   </section>
 
   <!-- ===== 视图：错题本 ===== -->
@@ -974,6 +1046,14 @@
       <button id="btn-sync-close" class="ghost sm" type="button">收起</button>
     </div>
     <p class="lead compact-lead">生成离线二维码 / 链接，手机扫码打开即导入，不需要联网。</p>
+    <div class="sync-mode-row">
+      <span class="len-label">导入方式</span>
+      <div class="sync-mode" role="group" aria-label="导入方式">
+        <button id="sync-mode-merge" class="blv-btn" type="button" data-mode="merge">合并（推荐）</button>
+        <button id="sync-mode-overwrite" class="blv-btn" type="button" data-mode="overwrite">覆盖本机</button>
+      </div>
+    </div>
+    <p id="sync-mode-hint" class="tiny" style="margin:6px 0 10px;">合并：保留本机数据，把对方的错题、收藏、历史和打卡补进来，不会互相覆盖。</p>
     <div class="btn-row" style="margin-top:0;">
       <button id="btn-sync-phone" class="primary" type="button">📱 一键同步到手机</button>
       <button id="btn-cloud-pull" class="ghost" type="button">导入 / 从云端拉取</button>
@@ -1056,6 +1136,7 @@
       <div class="sheet-legend">
         <span><i class="lg-done"></i>已答</span>
         <span><i class="lg-unsure"></i>不认识/凭猜</span>
+        <span><i class="lg-flag"></i>标记不确定</span>
         <span><i class="lg-todo"></i>未答</span>
       </div>
     </div>
@@ -1227,6 +1308,38 @@
         <button id="btn-learn-done" class="primary" type="button">完成</button>
       </div>
     </div>
+  </section>
+
+  <!-- ===== 视图：写作中→英填空 ===== -->
+  <section id="wquiz" class="card" hidden>
+    <div id="wquiz-main">
+      <div class="view-head no-print">
+        <button id="btn-wquiz-back" class="back-btn" type="button" aria-label="返回首页">← 返回</button>
+        <span class="view-title">写作表达 · 中→英填空</span>
+      </div>
+      <div class="topbar">
+        <span id="w-progress">第 1 / 10 题</span>
+        <span id="w-group">写作替换</span>
+      </div>
+      <div class="progress" role="progressbar" aria-label="写作填空进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="w-bar"></i></div>
+      <div class="qbox">
+        <div class="ask" style="margin-top:4px;">根据中文提示和句子，补全英文表达</div>
+        <div class="a-cn" id="w-cn">—</div>
+        <div class="w-sentence" id="w-sentence"></div>
+        <div class="a-hint" id="w-hint"></div>
+        <input id="w-input" class="a-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="输入缺失的单词或短语">
+        <div class="a-btns">
+          <button id="w-submit" class="primary" type="button">提交</button>
+          <button id="w-skip" class="ghost" type="button">不会，看答案</button>
+        </div>
+        <div id="w-feedback" class="a-feedback" hidden></div>
+        <div class="a-btns">
+          <button id="w-say" class="say-pill" type="button" hidden>🔊 听整句</button>
+          <button id="w-next" class="primary" type="button" hidden>下一题</button>
+        </div>
+      </div>
+    </div>
+    <div id="wquiz-summary" hidden></div>
   </section>
 
   <!-- ===== 视图：结果 ===== -->
@@ -3654,7 +3767,9 @@ const KEYS = {
   lastexport:'ox5000_v7_lastexport',
   schema:   'ox5000_v7_schema',
   learn:    'ox5000_v8_learn',
-  dailypin: 'ox5000_v8_dailypin'
+  dailypin: 'ox5000_v8_dailypin',
+  qstat:    'ox5000_v9_qstat',
+  syncmode: 'ox5000_v9_syncmode'
 };
 /* 云端备用中转（离线二维码太大时才用；按顺序尝试） */
 const RELAYS = ['https://ntfy.sh', 'https://ntfy.envs.net'];
@@ -3707,14 +3822,111 @@ SCENES.forEach(sc=>{
     return sc.re.test(q.a[0] || '') || sc.wre.test(w);
   }).map(q=>q.id);
 });
+const WRITING_GROUPS = {
+  replace: '写作替换',
+  collocation: '高频搭配',
+  link: '连接论证',
+  topic: '话题表达'
+};
+const WRITING = [
+  {id:"r1",g:"replace",w:"crucial",pos:"adj.",zh:"关键的；至关重要的",en:"Regular exercise is crucial for both physical and mental health.",tr:"经常锻炼对身心健康都至关重要。",note:"替换 important"},
+  {id:"r2",g:"replace",w:"demonstrate",pos:"v.",zh:"证明；表明",en:"The survey demonstrates that most students support the plan.",tr:"这项调查表明大多数学生支持该计划。",note:"替换 show"},
+  {id:"r3",g:"replace",w:"maintain",pos:"v.",zh:"认为；主张",en:"Many experts maintain that early education matters.",tr:"许多专家认为早期教育很重要。",note:"写作中引出观点"},
+  {id:"r4",g:"replace",w:"considerable",pos:"adj.",zh:"相当大的；可观的",en:"The project required a considerable amount of time.",tr:"这个项目需要相当多的时间。",note:"替换 big / a lot of"},
+  {id:"r5",g:"replace",w:"minor",pos:"adj.",zh:"次要的；轻微的",en:"The change had only a minor effect on the final result.",tr:"这一改动对最终结果只有轻微影响。",note:"替换 small"},
+  {id:"r6",g:"replace",w:"beneficial",pos:"adj.",zh:"有益的",en:"Regular reading is beneficial to language learning.",tr:"经常阅读对语言学习有益。",note:"替换 good"},
+  {id:"r7",g:"replace",w:"harmful",pos:"adj.",zh:"有害的",en:"Lack of sleep is harmful to concentration.",tr:"睡眠不足会损害注意力。",note:"替换 bad"},
+  {id:"r8",g:"replace",w:"increasingly",pos:"adv.",zh:"越来越多地；日益",en:"People are increasingly aware of environmental problems.",tr:"人们越来越意识到环境问题。",note:"替换 more and more"},
+  {id:"r9",g:"replace",w:"therefore",pos:"adv.",zh:"因此",en:"The road was closed; therefore, we had to take a detour.",tr:"道路封闭了，因此我们不得不绕行。",note:"替换 so"},
+  {id:"r10",g:"replace",w:"due to",pos:"prep.",zh:"由于",en:"The flight was delayed due to heavy fog.",tr:"航班因大雾延误。",note:"替换 because of"},
+  {id:"r11",g:"replace",w:"enhance",pos:"v.",zh:"提高；增强",en:"The course aims to enhance students' speaking skills.",tr:"这门课程旨在提高学生的口语能力。",note:"替换 improve"},
+  {id:"r12",g:"replace",w:"contribute to",pos:"phr.",zh:"有助于；促成",en:"Volunteering can contribute to a stronger sense of community.",tr:"志愿服务有助于增强社区归属感。",note:"替换 help"},
+  {id:"r13",g:"replace",w:"address",pos:"v.",zh:"解决；处理",en:"The government must address the housing shortage.",tr:"政府必须解决住房短缺问题。",note:"替换 solve"},
+  {id:"r14",g:"replace",w:"obtain",pos:"v.",zh:"获得；取得",en:"Students can obtain useful information from the survey.",tr:"学生可以从调查中获得有用信息。",note:"替换 get"},
+  {id:"r15",g:"replace",w:"utilize",pos:"v.",zh:"利用；使用",en:"Researchers utilize advanced tools to analyze the data.",tr:"研究人员使用先进工具分析数据。",note:"替换 use（更正式）"},
+  {id:"r16",g:"replace",w:"numerous",pos:"adj.",zh:"许多的；大量的",en:"Numerous studies have shown the benefits of exercise.",tr:"大量研究表明锻炼有益。",note:"替换 many"},
+  {id:"r17",g:"replace",w:"a wide range of",pos:"phr.",zh:"各种各样的",en:"The library offers a wide range of digital resources.",tr:"图书馆提供各种各样的数字资源。",note:"替换 a lot of"},
+  {id:"r18",g:"replace",w:"take into account",pos:"phr.",zh:"考虑到；顾及",en:"We must take into account the cost of the project.",tr:"我们必须考虑项目成本。",note:"替换 think about"},
+  {id:"r19",g:"replace",w:"in practice",pos:"phr.",zh:"实际上；在实践中",en:"In practice, the plan proved too expensive.",tr:"实际上，这个计划成本太高。",note:"替换 in fact"},
+  {id:"r20",g:"replace",w:"ultimately",pos:"adv.",zh:"最终；归根结底",en:"Ultimately, the decision depends on public support.",tr:"最终，这一决定取决于公众支持。",note:"替换 finally"},
+  {id:"c1",g:"collocation",w:"play a vital role in",pos:"phr.",zh:"在……中起重要作用",en:"Parents play a vital role in shaping their children's habits.",tr:"父母在塑造孩子习惯方面起重要作用。",note:"写作高频搭配"},
+  {id:"c2",g:"collocation",w:"make a significant contribution to",pos:"phr.",zh:"对……做出重大贡献",en:"The new treatment can make a significant contribution to modern medicine.",tr:"这种新疗法可以对现代医学做出重大贡献。",note:"写作高频搭配"},
+  {id:"c3",g:"collocation",w:"pose a threat to",pos:"phr.",zh:"对……构成威胁",en:"Climate change can pose a threat to coastal cities.",tr:"气候变化可能对沿海城市构成威胁。",note:"写作高频搭配"},
+  {id:"c4",g:"collocation",w:"have a positive impact on",pos:"phr.",zh:"对……有积极影响",en:"Volunteering can have a positive impact on young people.",tr:"志愿服务可以对年轻人产生积极影响。",note:"写作高频搭配"},
+  {id:"c5",g:"collocation",w:"draw a conclusion",pos:"phr.",zh:"得出结论",en:"We can draw a conclusion from the survey results.",tr:"我们可以从调查结果中得出结论。",note:"写作高频搭配"},
+  {id:"c6",g:"collocation",w:"take measures to",pos:"phr.",zh:"采取措施做……",en:"Governments should take measures to protect wildlife.",tr:"政府应采取措施保护野生动物。",note:"写作高频搭配"},
+  {id:"c7",g:"collocation",w:"raise awareness of",pos:"phr.",zh:"提高对……的认识",en:"The campaign aims to raise awareness of mental health.",tr:"这项活动旨在提高人们对心理健康的认识。",note:"写作高频搭配"},
+  {id:"c8",g:"collocation",w:"provide access to",pos:"phr.",zh:"为……提供机会 / 途径",en:"Online courses provide access to education for more people.",tr:"在线课程为更多人提供受教育的机会。",note:"写作高频搭配"},
+  {id:"c9",g:"collocation",w:"keep pace with",pos:"phr.",zh:"跟上……的步伐",en:"Education must keep pace with rapid technological change.",tr:"教育必须跟上技术快速变化的步伐。",note:"写作高频搭配"},
+  {id:"c10",g:"collocation",w:"meet the demand for",pos:"phr.",zh:"满足对……的需求",en:"The new library will help meet the demand for study space.",tr:"新图书馆将有助于满足对学习空间的需求。",note:"写作高频搭配"},
+  {id:"c11",g:"collocation",w:"overcome difficulties",pos:"phr.",zh:"克服困难",en:"She worked hard to overcome difficulties in her studies.",tr:"她努力学习，克服学习中的困难。",note:"写作高频搭配"},
+  {id:"c12",g:"collocation",w:"achieve a goal",pos:"phr.",zh:"实现目标",en:"Clear planning can help you achieve a goal more efficiently.",tr:"清晰的规划能帮助你更高效地实现目标。",note:"写作高频搭配"},
+  {id:"c13",g:"collocation",w:"gain experience",pos:"phr.",zh:"获得经验",en:"Internships allow students to gain experience in a real workplace.",tr:"实习让学生能在真实职场中获得经验。",note:"写作高频搭配"},
+  {id:"c14",g:"collocation",w:"broaden horizons",pos:"phr.",zh:"开阔眼界",en:"Travelling abroad can broaden horizons and deepen understanding.",tr:"出国旅行可以开阔眼界、加深理解。",note:"写作高频搭配"},
+  {id:"c15",g:"collocation",w:"strike a balance between",pos:"phr.",zh:"在……之间取得平衡",en:"It is important to strike a balance between work and rest.",tr:"在工作和休息之间取得平衡很重要。",note:"写作高频搭配"},
+  {id:"c16",g:"collocation",w:"make full use of",pos:"phr.",zh:"充分利用",en:"Students should make full use of the resources available.",tr:"学生应充分利用可用资源。",note:"写作高频搭配"},
+  {id:"c17",g:"collocation",w:"attach importance to",pos:"phr.",zh:"重视",en:"Many schools attach importance to creative thinking.",tr:"许多学校重视创造性思维。",note:"写作高频搭配"},
+  {id:"c18",g:"collocation",w:"come up with",pos:"phr.",zh:"想出；提出",en:"We need to come up with a practical solution.",tr:"我们需要想出一个切实可行的解决方案。",note:"写作高频搭配"},
+  {id:"c19",g:"collocation",w:"put forward",pos:"phr.",zh:"提出（观点、建议）",en:"The researcher put forward a new theory.",tr:"这位研究者提出了一个新理论。",note:"写作高频搭配"},
+  {id:"c20",g:"collocation",w:"carry out",pos:"phr.",zh:"开展；执行",en:"The team will carry out a series of experiments.",tr:"团队将开展一系列实验。",note:"写作高频搭配"},
+  {id:"l1",g:"link",w:"moreover",pos:"adv.",zh:"此外；而且",en:"The plan is affordable; moreover, it benefits local families.",tr:"这个计划费用可控，而且有利于当地家庭。",note:"递进"},
+  {id:"l2",g:"link",w:"in addition",pos:"phr.",zh:"此外",en:"In addition, the course offers practical training.",tr:"此外，这门课程还提供实践培训。",note:"递进"},
+  {id:"l3",g:"link",w:"however",pos:"adv.",zh:"然而",en:"However, the results were not entirely satisfactory.",tr:"然而，结果并不完全令人满意。",note:"转折"},
+  {id:"l4",g:"link",w:"nevertheless",pos:"adv.",zh:"尽管如此",en:"The task was difficult; nevertheless, they completed it on time.",tr:"任务很艰巨，尽管如此，他们还是按时完成了。",note:"转折"},
+  {id:"l5",g:"link",w:"on the contrary",pos:"phr.",zh:"恰恰相反",en:"The new policy did not reduce costs; on the contrary, it increased them.",tr:"新政策没有降低成本；恰恰相反，它增加了成本。",note:"对比"},
+  {id:"l6",g:"link",w:"as a result",pos:"phr.",zh:"结果；因此",en:"The road was flooded; as a result, traffic came to a standstill.",tr:"道路被淹，结果交通陷入瘫痪。",note:"因果"},
+  {id:"l7",g:"link",w:"consequently",pos:"adv.",zh:"因此；所以",en:"He missed the deadline; consequently, he had to apply again.",tr:"他错过了截止日期，因此不得不重新申请。",note:"因果"},
+  {id:"l8",g:"link",w:"for instance",pos:"phr.",zh:"例如",en:"For instance, cycling can reduce both traffic and pollution.",tr:"例如，骑自行车既能缓解交通，也能减少污染。",note:"举例"},
+  {id:"l9",g:"link",w:"in contrast",pos:"phr.",zh:"相比之下",en:"In contrast, rural areas often lack reliable public transport.",tr:"相比之下，农村地区往往缺乏可靠的公共交通。",note:"对比"},
+  {id:"l10",g:"link",w:"while",pos:"conj.",zh:"虽然；然而",en:"While online learning is convenient, it requires self-discipline.",tr:"虽然在线学习很方便，但它需要自律。",note:"让步 / 对比"},
+  {id:"l11",g:"link",w:"although",pos:"conj.",zh:"尽管",en:"Although the task was challenging, the students enjoyed it.",tr:"尽管任务很有挑战性，学生们却很享受。",note:"让步"},
+  {id:"l12",g:"link",w:"despite",pos:"prep.",zh:"尽管",en:"Despite the heavy rain, the match continued.",tr:"尽管下着大雨，比赛仍继续进行。",note:"让步（后接名词）"},
+  {id:"l13",g:"link",w:"as long as",pos:"phr.",zh:"只要",en:"You can borrow the book as long as you return it on time.",tr:"只要你按时归还，就可以借这本书。",note:"条件"},
+  {id:"l14",g:"link",w:"unless",pos:"conj.",zh:"除非",en:"The plan will not work unless everyone participates.",tr:"除非每个人都参与，否则这个计划不会奏效。",note:"条件"},
+  {id:"l15",g:"link",w:"but also",pos:"phr.",zh:"而且；还",en:"The museum is not only free but also open late.",tr:"这家博物馆不仅免费，而且开放到很晚。",note:"not only ... but also"},
+  {id:"l16",g:"link",w:"in other words",pos:"phr.",zh:"换句话说",en:"The problem is complex; in other words, it needs more research.",tr:"这个问题很复杂；换句话说，它需要更多研究。",note:"解释"},
+  {id:"l17",g:"link",w:"from my perspective",pos:"phr.",zh:"在我看来",en:"From my perspective, the benefits outweigh the drawbacks.",tr:"在我看来，好处大于坏处。",note:"表达观点"},
+  {id:"l18",g:"link",w:"it is widely believed that",pos:"phr.",zh:"人们普遍认为",en:"It is widely believed that education is the key to social progress.",tr:"人们普遍认为教育是社会进步的关键。",note:"引出普遍观点"},
+  {id:"l19",g:"link",w:"to sum up",pos:"phr.",zh:"总之",en:"To sum up, both sides should work together to solve the problem.",tr:"总之，双方应共同努力解决问题。",note:"总结"},
+  {id:"l20",g:"link",w:"as far as I am concerned",pos:"phr.",zh:"就我而言",en:"As far as I am concerned, honesty is the most important quality.",tr:"就我而言，诚实是最重要的品质。",note:"表达观点"},
+  {id:"t1",g:"topic",w:"sustainable development",pos:"phr.",zh:"可持续发展",en:"Governments should invest more in sustainable development.",tr:"政府应加大对可持续发展的投入。",note:"环境"},
+  {id:"t2",g:"topic",w:"reduce carbon emissions",pos:"phr.",zh:"减少碳排放",en:"Using public transport can help reduce carbon emissions.",tr:"使用公共交通有助于减少碳排放。",note:"环境"},
+  {id:"t3",g:"topic",w:"protect natural resources",pos:"phr.",zh:"保护自然资源",en:"We must protect natural resources for future generations.",tr:"我们必须为子孙后代保护自然资源。",note:"环境"},
+  {id:"t4",g:"topic",w:"live a healthy lifestyle",pos:"phr.",zh:"过健康的生活方式",en:"People who live a healthy lifestyle tend to feel more energetic.",tr:"过健康生活方式的人往往更有活力。",note:"健康"},
+  {id:"t5",g:"topic",w:"mental health",pos:"phr.",zh:"心理健康",en:"Schools should pay more attention to students' mental health.",tr:"学校应更加关注学生的心理健康。",note:"健康"},
+  {id:"t6",g:"topic",w:"lifelong learning",pos:"phr.",zh:"终身学习",en:"Lifelong learning helps people adapt to a changing world.",tr:"终身学习帮助人们适应不断变化的世界。",note:"教育"},
+  {id:"t7",g:"topic",w:"critical thinking",pos:"phr.",zh:"批判性思维",en:"Critical thinking is essential when we evaluate online information.",tr:"在评估网络信息时，批判性思维至关重要。",note:"教育"},
+  {id:"t8",g:"topic",w:"digital literacy",pos:"phr.",zh:"数字素养",en:"Digital literacy is now a basic skill for everyday life.",tr:"数字素养如今是日常生活的一项基本技能。",note:"科技"},
+  {id:"t9",g:"topic",w:"personal privacy",pos:"phr.",zh:"个人隐私",en:"Companies must take personal privacy seriously.",tr:"企业必须认真对待个人隐私。",note:"科技"},
+  {id:"t10",g:"topic",w:"social responsibility",pos:"phr.",zh:"社会责任",en:"Businesses should recognize their social responsibility.",tr:"企业应认识到自己的社会责任。",note:"社会"},
+  {id:"t11",g:"topic",w:"equal opportunities",pos:"phr.",zh:"平等机会",en:"Education should provide equal opportunities for all children.",tr:"教育应为所有儿童提供平等机会。",note:"社会"},
+  {id:"t12",g:"topic",w:"public transport",pos:"phr.",zh:"公共交通",en:"Better public transport can reduce traffic congestion.",tr:"更好的公共交通可以缓解交通拥堵。",note:"城市"},
+  {id:"t13",g:"topic",w:"work-life balance",pos:"phr.",zh:"工作与生活的平衡",en:"A healthy work-life balance improves productivity.",tr:"健康的工作与生活平衡能提高工作效率。",note:"职场"},
+  {id:"t14",g:"topic",w:"cultural diversity",pos:"phr.",zh:"文化多样性",en:"Cultural diversity makes a city more vibrant.",tr:"文化多样性让城市更有活力。",note:"文化"},
+  {id:"t15",g:"topic",w:"global warming",pos:"phr.",zh:"全球变暖",en:"Global warming is causing more extreme weather.",tr:"全球变暖正在导致更多极端天气。",note:"环境"},
+  {id:"t16",g:"topic",w:"food waste",pos:"phr.",zh:"食物浪费",en:"Reducing food waste is an easy way to protect the environment.",tr:"减少食物浪费是保护环境的一种简单方式。",note:"环境"},
+  {id:"t17",g:"topic",w:"career development",pos:"phr.",zh:"职业发展",en:"Mentors can support young people's career development.",tr:"导师可以支持年轻人的职业发展。",note:"职场"},
+  {id:"t18",g:"topic",w:"academic performance",pos:"phr.",zh:"学业成绩",en:"Enough sleep can improve academic performance.",tr:"充足的睡眠可以提高学业成绩。",note:"教育"},
+  {id:"t19",g:"topic",w:"social media",pos:"phr.",zh:"社交媒体",en:"Social media has changed the way people communicate.",tr:"社交媒体改变了人们交流的方式。",note:"科技"},
+  {id:"t20",g:"topic",w:"online safety",pos:"phr.",zh:"网络安全",en:"Parents should teach children about online safety.",tr:"父母应教孩子网络安全知识。",note:"科技"}
+];
 const $ = id => document.getElementById(id);
 let deck = [];          // [{qid, opts:[原选项下标...]}]
 let answers = [];       // null | 0..3 | 'unsure'
+let uncertainMarks = []; // v26：答对但主动标记“不确定”，交卷后加入复习
+let qTimes = [];        // v26：每题首次作答反应时间（秒）
+let qShownAt = 0;       // 当前题开始展示的时刻
+const SLOW_SEC = 5;     // 正确但超过 5 秒算“犹豫 / 假会”
 let cur = 0;
 let mode = 'test';      // 'test' | 'review' | 'drill' | 'fav' | 'weak' | 'daily' | 'scene'
 let startTs = 0, elapsedBase = 0, newCount = 0;
 let sceneId = null;     // v25：当前场景专项 id
 let reportRange = 14;   // v25：学习报告趋势范围 7 / 14 / 30 天
+let weakLabel = '弱项强化', weakKind = 'weak', weakLimit = 20; // v26：自定义弱项 / 词性 / 假会专项
+let drillCount = 20;    // v26：等级专项题数（10 / 20）
+let syncImportMode = 'merge'; // v26：导入同步默认合并
+let writingFilter = 'all', writingShown = 10; // v26：写作高分专项
+let wDeck = [], wIdx = 0, wRes = [], wDone = false;
 let finished = false;
 let timerId = null;
 let autoTimer = null;
@@ -3754,6 +3966,44 @@ function saveBook(b){ lsSet(KEYS.notebook, b); }
 function bookEntries(){
   const b = getBook();
   return Object.keys(b).map(k=>b[k]).filter(e => e && Number.isInteger(e.id) && QUESTIONS[e.id]);
+}
+
+/* v26：每题反应时间 / 假会词统计（正确但超过 5 秒，或主动标记不确定） */
+function normalizeQStat(raw){
+  const out = {};
+  if(raw && typeof raw === 'object' && !Array.isArray(raw)){
+    Object.keys(raw).forEach(k=>{
+      const e = raw[k];
+      if(!e || typeof e !== 'object') return;
+      const id = e.id !== undefined ? parseInt(e.id, 10) : parseInt(k, 10);
+      if(!Number.isInteger(id) || !QUESTIONS[id]) return;
+      const n = Math.max(0, parseInt(e.n, 10) || 0);
+      if(!n) return;
+      out[id] = {
+        id, n,
+        ok: Math.max(0, parseInt(e.ok, 10) || 0),
+        rtSum: Math.max(0, Number(e.rtSum) || 0),
+        slow: Math.max(0, parseInt(e.slow, 10) || 0),
+        lastRt: Math.max(0, Number(e.lastRt) || 0),
+        lastAt: Number(e.lastAt) || 0
+      };
+    });
+  }
+  return out;
+}
+function getQStat(){ return normalizeQStat(lsGet(KEYS.qstat, null)); }
+function saveQStat(o){ lsSet(KEYS.qstat, o); }
+function slowEntries(limit){
+  const arr = Object.values(getQStat())
+    .filter(e => e.slow > 0 || e.lastRt >= SLOW_SEC)
+    .sort((a,b) => (b.slow - a.slow) || (b.lastRt - a.lastRt) || (b.lastAt - a.lastAt));
+  return typeof limit === 'number' ? arr.slice(0, limit) : arr;
+}
+function reactionStats(){
+  const arr = Object.values(getQStat());
+  let n = 0, rt = 0;
+  arr.forEach(e=>{ n += e.n; rt += e.rtSum; });
+  return {avg: n ? rt / n : null, total: n, slow: arr.filter(e => e.slow > 0 || e.lastRt >= SLOW_SEC).length};
 }
 
 /* v24：新词闪卡（按 qid 记录 1/3/7/15/30 天回顾）与收藏夹「加入今日任务」 */
@@ -3892,6 +4142,24 @@ function normalizeStudy(st){
   return out;
 }
 function getStudy(){ return normalizeStudy(lsGet(KEYS.study, null)); }
+function mergeStudyLog(a, b){
+  const out = normalizeStudy(a), bst = normalizeStudy(b);
+  Object.keys(bst.days).forEach(k=>{
+    if(!out.days[k]) out.days[k] = emptyStudyDay();
+    const x = out.days[k], y = bst.days[k] || {};
+    ['sessions','answers','correct','sec','active','listen','learn'].forEach(f=>{
+      x[f] = Math.max(Number(x[f]) || 0, Number(y[f]) || 0);
+    });
+  });
+  const ks = Object.keys(out.days).sort();
+  while(ks.length > 120){ delete out.days[ks.shift()]; }
+  ['sessions','answers','correct','sec','active','listen','learn'].forEach(f=>{
+    const sum = Object.values(out.days).reduce((s,d) => s + (Number(d[f]) || 0), 0);
+    out.totals[f] = Math.max(Number(out.totals[f]) || 0, Number(bst.totals[f]) || 0, sum);
+  });
+  out.totals.graduated = Math.max(Number(out.totals.graduated) || 0, Number(bst.totals.graduated) || 0);
+  return out;
+}
 function hasStudyActivity(d){
   return !!d && ((d.sessions||0) + (d.answers||0) + (d.active||0) + (d.listen||0) + (d.learn||0) > 0);
 }
@@ -4030,6 +4298,19 @@ function renderDailyTask(){
     if(pinN) plan += ` · 收藏置顶 <b>${pinN}</b> 个`;
     $('daily-plan').innerHTML = plan;
   }
+  const planN = dailyPlanSize();
+  if($('daily-mix')){
+    const sel = buildDailySelection(planN);
+    const m = sel.mix;
+    const bits = [];
+    if(m.pin) bits.push(`收藏置顶 <b>${m.pin}</b>`);
+    if(m.due) bits.push(`到期复习 <b>${m.due}</b>`);
+    if(m.weak) bits.push(`弱项巩固 <b>${m.weak}</b>`);
+    if(m.new) bits.push(`新词 <b>${m.new}</b>`);
+    if(m.review) bits.push(`回顾 <b>${m.review}</b>`);
+    $('daily-mix').hidden = !bits.length;
+    $('daily-mix').innerHTML = bits.length ? `<span>今日配比</span>${bits.map(b => `<span>${b}</span>`).join('')}` : '';
+  }
   const br = $('btn-daily-review');
   if(br){
     br.disabled = false;
@@ -4040,8 +4321,7 @@ function renderDailyTask(){
   const bs = $('btn-daily-start');
   if(bs){
     const remain = goal - done;
-    const n = remain > 0 ? Math.min(50, Math.max(5, remain)) : 10;
-    bs.textContent = remain > 0 ? `每日一练（${n} 题）` : '再来 10 题巩固';
+    bs.textContent = remain > 0 ? `每日一练（${planN} 题）` : '再来 10 题巩固';
   }
   const bl = $('btn-learn-start');
   if(bl){
@@ -4320,69 +4600,131 @@ function drawDeck(){
 }
 
 /* ---------- 专项强化：只从最弱等级的词库里抽 20 题 ---------- */
-function drawDrill(level){
+function drawDrill(level, count){
+  const n = count === 10 ? 10 : 20;
   const seen = new Set(getSeen());
   const ids = POOL[level] ? POOL[level].slice() : [];
   const unseen = shuffle(ids.filter(i=>!seen.has(i)));
   const seenL  = shuffle(ids.filter(i=>seen.has(i)));
-  let picks = unseen.slice(0, 20);
-  while(picks.length < 20 && seenL.length) picks.push(seenL.shift());
+  let picks = unseen.slice(0, n);
+  while(picks.length < n && seenL.length) picks.push(seenL.shift());
   shuffle(picks);
   return picks.map(qid => ({qid, opts: shuffle([0,1,2,3])}));
 }
-function startDrill(level){
+function startDrill(level, count){
   if(!POOL[level]) return;
   if(loadSaved() && !confirm('开始专项强化会丢弃上次未完成的进度，确定继续？')) return;
+  drillCount = count === 10 ? 10 : 20;
   lsDel(KEYS.progress);
-  mode = 'drill'; drillLevel = level;
-  deck = drawDrill(level);
+  mode = 'drill'; drillLevel = level; weakLabel = '弱项强化'; weakKind = 'weak';
+  deck = drawDrill(level, drillCount);
   const seen = new Set(getSeen());
   newCount = deck.filter(d=>!seen.has(d.qid)).length;
-  answers = new Array(deck.length).fill(null);
+  answers = new Array(deck.length).fill(null); uncertainMarks = new Array(deck.length).fill(false); qTimes = new Array(deck.length).fill(null);
   cur = 0; elapsedBase = 0; startTs = Date.now(); finished = false;
   saveProgress();
   showQuiz();
 }
 
-function drawDaily(n){
+/* v26：自适应每日一练（到期复习 → 弱项 / 假会词 → 新词） */
+function dailyPlanSize(){
+  const done = todayStudyAnswers();
+  const remain = dailyGoal - done;
+  const pinN = getDailyPin().length;
+  return Math.min(50, Math.max(5, remain > 0 ? remain : 10, pinN));
+}
+function dailyUnseenByLevel(count){
   const seen = new Set(getSeen());
-  const per = Math.floor(n / LEVELS.length);
-  let rem = n - per * LEVELS.length;
+  const per = Math.floor(count / LEVELS.length);
+  const rem = count - per * LEVELS.length;
   let picks = [];
   LEVELS.forEach((l, idx)=>{
     const want = per + (idx < rem ? 1 : 0);
     if(!want) return;
-    const ids = POOL[l].slice();
-    const unseen = shuffle(ids.filter(i=>!seen.has(i)));
-    const seenL  = shuffle(ids.filter(i=>seen.has(i)));
-    const got = unseen.slice(0, want);
-    while(got.length < want && seenL.length) got.push(seenL.shift());
-    picks = picks.concat(got);
+    const ids = POOL[l].filter(i => !seen.has(i));
+    picks = picks.concat(shuffle(ids).slice(0, want));
   });
-  shuffle(picks);
-  return picks.map(qid => ({qid, opts: shuffle([0,1,2,3])}));
+  if(picks.length < count){
+    const have = new Set(picks);
+    const rest = QUESTIONS.filter(q => !seen.has(q.id) && !have.has(q.id)).map(q => q.id);
+    picks = picks.concat(shuffle(rest).slice(0, count - picks.length));
+  }
+  return picks;
+}
+function dailyPools(now){
+  const book = getBook(), learn = getLearn();
+  const pins = getDailyPin();
+  const pinSet = new Set(pins);
+  const dueMap = new Map();
+  Object.values(book).forEach(e=>{
+    if(e && QUESTIONS[e.id] && (e.dueAt || 0) <= now && !pinSet.has(e.id)) dueMap.set(e.id, Math.min(dueMap.has(e.id) ? dueMap.get(e.id) : Infinity, e.dueAt || 0));
+  });
+  Object.values(learn).forEach(e=>{
+    if(e && QUESTIONS[e.id] && (e.dueAt || 0) <= now && !pinSet.has(e.id)) dueMap.set(e.id, Math.min(dueMap.has(e.id) ? dueMap.get(e.id) : Infinity, e.dueAt || 0));
+  });
+  const due = Array.from(dueMap.entries()).sort((a,b) => a[1] - b[1]).map(x => x[0]);
+  const weakPool = [];
+  const addWeak = id => { if(QUESTIONS[id] && !pinSet.has(id) && weakPool.indexOf(id) === -1) weakPool.push(id); };
+  slowEntries(20).forEach(e => addWeak(e.id));
+  bookEntries().filter(e => !pinSet.has(e.id))
+    .sort((a,b) => (b.wrong || 0) - (a.wrong || 0) || (b.uncertain || 0) - (a.uncertain || 0) || (a.box || 0) - (b.box || 0))
+    .forEach(e => addWeak(e.id));
+  learnEntries().filter(e => !pinSet.has(e.id))
+    .sort((a,b) => (a.box || 0) - (b.box || 0) || (a.dueAt || 0) - (b.dueAt || 0))
+    .forEach(e => addWeak(e.id));
+  const weak = weakPool.filter(id => !dueMap.has(id));
+  return {pins, due, weak};
+}
+function dailyMixTargets(n, pools){
+  const pinCount = Math.min(pools.pins.length, n);
+  const remain = Math.max(0, n - pinCount);
+  const dueCount = Math.min(pools.due.length, Math.max(0, Math.ceil(n * 0.5)), remain);
+  const weakCount = Math.min(pools.weak.length, Math.max(0, Math.ceil(n * 0.3)), remain - dueCount);
+  const newTarget = Math.max(0, remain - dueCount - weakCount);
+  return {pin:pinCount, due:dueCount, weak:weakCount, new:newTarget};
+}
+function buildDailySelection(n){
+  const pools = dailyPools(Date.now());
+  const mix = dailyMixTargets(n, pools);
+  const items = [], used = new Set();
+  const push = (qid, src)=>{
+    if(items.length >= n || used.has(qid) || !QUESTIONS[qid]) return;
+    used.add(qid); items.push({qid, src});
+  };
+  pools.pins.slice(0, mix.pin).forEach(id => push(id, 'pin'));
+  pools.due.slice(0, mix.due).forEach(id => push(id, 'due'));
+  pools.weak.slice(0, mix.weak).forEach(id => push(id, 'weak'));
+  dailyUnseenByLevel(n - items.length + 4).forEach(id => push(id, 'new'));
+  if(items.length < n){
+    pools.weak.forEach(id => push(id, 'weak'));
+    pools.due.forEach(id => push(id, 'due'));
+  }
+  if(items.length < n){
+    const seen = new Set(getSeen());
+    const fallback = shuffle(QUESTIONS.filter(q => seen.has(q.id) && !used.has(q.id)).map(q => q.id));
+    fallback.slice(0, n - items.length).forEach(id => push(id, 'review'));
+  }
+  const actual = {pin:0, due:0, weak:0, new:0, review:0};
+  items.forEach(it => actual[it.src] = (actual[it.src] || 0) + 1);
+  return {items, mix:actual};
+}
+function dailyDeckMix(dk){
+  const m = {pin:0, due:0, weak:0, new:0, review:0};
+  (dk || []).forEach(d => { if(d && d.src) m[d.src] = (m[d.src] || 0) + 1; });
+  return m;
 }
 function startDaily(){
   if(loadSaved() && !confirm('开始每日一练会丢弃上次未完成的进度，确定继续？')) return;
-  const done = todayStudyAnswers();
-  const remain = dailyGoal - done;
-  const pinIds = getDailyPin().slice(0, 50);
-  const n = Math.min(50, Math.max(5, remain > 0 ? remain : 10, pinIds.length));
+  const n = dailyPlanSize();
+  const sel = buildDailySelection(n);
+  if(!sel.items.length){ alert('词库暂时没有可抽的题。'); return; }
   lsDel(KEYS.progress);
   mode = 'daily';
-  const pinned = pinIds.map(qid => ({qid, opts: shuffle([0,1,2,3])}));
-  const extraNeed = Math.max(0, n - pinned.length);
-  const pinSet = new Set(pinIds);
-  let extra = [];
-  if(extraNeed > 0){
-    const pool = drawDaily(n + pinIds.length).filter(d => !pinSet.has(d.qid));
-    extra = pool.slice(0, extraNeed);
-  }
-  deck = shuffle(pinned.concat(extra));
-  if(!deck.length){ alert('词库暂时没有可抽的题。'); return; }
+  deck = shuffle(sel.items.map(it => ({qid:it.qid, opts:shuffle([0,1,2,3]), src:it.src})));
+  window.__dailyMix = sel.mix;
   const seen = new Set(getSeen());
-  newCount = deck.filter(d=>!seen.has(d.qid)).length;
-  answers = new Array(deck.length).fill(null);
+  newCount = deck.filter(d => !seen.has(d.qid)).length;
+  answers = new Array(deck.length).fill(null); uncertainMarks = new Array(deck.length).fill(false); qTimes = new Array(deck.length).fill(null);
   cur = 0; elapsedBase = 0; startTs = Date.now(); finished = false;
   saveProgress();
   showQuiz();
@@ -4393,7 +4735,7 @@ function startNew(){
   deck = drawDeck();
   const seen = new Set(getSeen());
   newCount = deck.filter(d=>!seen.has(d.qid)).length;
-  answers = new Array(deck.length).fill(null);
+  answers = new Array(deck.length).fill(null); uncertainMarks = new Array(deck.length).fill(false); qTimes = new Array(deck.length).fill(null);
   cur = 0; elapsedBase = 0; startTs = Date.now(); finished = false;
   saveProgress();
   showQuiz();
@@ -4419,32 +4761,53 @@ function startReview(){
   mode = 'review';
   shuffle(ids);
   deck = ids.map(qid => ({qid, opts: shuffle([0,1,2,3])}));
-  answers = new Array(deck.length).fill(null);
+  answers = new Array(deck.length).fill(null); uncertainMarks = new Array(deck.length).fill(false); qTimes = new Array(deck.length).fill(null);
   cur = 0; elapsedBase = 0; startTs = Date.now(); finished = false; newCount = 0;
   saveProgress();
   showQuiz();
 }
 
 function hideToolPanels(){
-  ['book-card','fav-card','sync-card','browse-card','report-card','scene-card'].forEach(id=>{ const c = $(id); if(c) c.hidden = true; });
-  ['btn-open-book','btn-open-fav','btn-open-sync','btn-browse','btn-open-report','btn-open-scene'].forEach(id=>{ const b = $(id); if(b && b.setAttribute) b.setAttribute('aria-expanded','false'); });
+  ['book-card','fav-card','sync-card','browse-card','report-card','scene-card','writing-card'].forEach(id=>{ const c = $(id); if(c) c.hidden = true; });
+  ['btn-open-book','btn-open-fav','btn-open-sync','btn-browse','btn-open-report','btn-open-scene','btn-open-writing'].forEach(id=>{ const b = $(id); if(b && b.setAttribute) b.setAttribute('aria-expanded','false'); });
 }
-function startWeakQuiz(ids, limit){
+function startWeakQuiz(ids, limit, opts){
   ids = (ids || []).filter(id => QUESTIONS[id]);
-  limit = limit === 50 ? 50 : 20;
+  limit = [10,20,50].indexOf(Number(limit)) !== -1 ? Number(limit) : 20;
   if(!ids.length){ alert('错题本里还没有可强化的词条，先完成一次自测或短语填空。'); return; }
   if(loadSaved() && !confirm('开始弱项强化会丢弃上次未完成的进度，确定继续？')) return;
   lsDel(KEYS.progress);
   mode = 'weak';
+  weakLabel = (opts && opts.label) || '弱项强化';
+  weakKind = (opts && opts.kind) || 'weak';
+  weakLimit = limit;
   window.__weakIds = ids.slice();
   const picked = shuffle(ids.slice()).slice(0, Math.min(limit, ids.length));
   deck = picked.map(qid => ({qid, opts: shuffle([0,1,2,3])}));
   const seen = new Set(getSeen());
   newCount = deck.filter(d=>!seen.has(d.qid)).length;
-  answers = new Array(deck.length).fill(null);
+  answers = new Array(deck.length).fill(null); uncertainMarks = new Array(deck.length).fill(false); qTimes = new Array(deck.length).fill(null);
   cur = 0; elapsedBase = 0; startTs = Date.now(); finished = false;
   saveProgress();
   showQuiz();
+}
+function drawPosPool(pos, count){
+  const n = count || 10;
+  const ids = QUESTIONS.filter(q => posTokens(q.p).indexOf(pos) !== -1).map(q => q.id);
+  const seen = new Set(getSeen());
+  const unseen = shuffle(ids.filter(i => !seen.has(i)));
+  const seenL = shuffle(ids.filter(i => seen.has(i)));
+  return unseen.concat(seenL).slice(0, n);
+}
+function startPosDrill(pos){
+  const ids = drawPosPool(pos, 10);
+  if(!ids.length){ alert('这个词性暂时没有可练的词条。'); return; }
+  startWeakQuiz(ids, 10, {label: posLabel(pos) + '专项', kind:'pos'});
+}
+function startSlowDrill(){
+  const ids = slowEntries(20).map(e => e.id);
+  if(!ids.length){ alert('还没有反应慢或标记不确定的假会词，先完成几轮练习。'); return; }
+  startWeakQuiz(ids, 10, {label:'反应慢专项', kind:'slow'});
 }
 function startFavQuiz(){
   const ids = getFav().filter(id => QUESTIONS[id]);
@@ -4456,7 +4819,7 @@ function startFavQuiz(){
   deck = picked.map(qid => ({qid, opts: shuffle([0,1,2,3])}));
   const seen = new Set(getSeen());
   newCount = deck.filter(d=>!seen.has(d.qid)).length;
-  answers = new Array(deck.length).fill(null);
+  answers = new Array(deck.length).fill(null); uncertainMarks = new Array(deck.length).fill(false); qTimes = new Array(deck.length).fill(null);
   cur = 0; elapsedBase = 0; startTs = Date.now(); finished = false;
   saveProgress();
   showQuiz();
@@ -4483,7 +4846,7 @@ function startScene(id){
   if(!deck.length){ alert('这个场景暂时没有可练的词条。'); return; }
   const seen = new Set(getSeen());
   newCount = deck.filter(d => !seen.has(d.qid)).length;
-  answers = new Array(deck.length).fill(null);
+  answers = new Array(deck.length).fill(null); uncertainMarks = new Array(deck.length).fill(false); qTimes = new Array(deck.length).fill(null);
   cur = 0; elapsedBase = 0; startTs = Date.now(); finished = false;
   saveProgress();
   showQuiz();
@@ -4527,7 +4890,7 @@ function startLearn(){
   learnDeck = drawLearnDeck(10);
   learnIdx = 0; learnSummary = {yes:0, maybe:0, no:0};
   hideToolPanels();
-  ['intro','result','quiz','active','listen','cloze'].forEach(id=>{ const el = $(id); if(el) el.hidden = true; });
+  ['intro','result','quiz','active','listen','cloze','wquiz'].forEach(id=>{ const el = $(id); if(el) el.hidden = true; });
   try{ document.body.classList.remove('quiz-mode'); }catch(e){}
   $('learn').hidden = false;
   markView('learn');
@@ -4622,7 +4985,7 @@ function finishLearn(){
 
 /* v21：返回按钮与系统返回手势（答题 / 复习 / 加测 / 填空 / 结果页 → 首页） */
 function visibleInnerView(){
-  const order = ['quiz','active','listen','cloze','learn','result'];
+  const order = ['quiz','active','listen','cloze','learn','wquiz','result'];
   for(let i=0;i<order.length;i++){
     const el = $(order[i]);
     if(el && !el.hidden) return order[i];
@@ -4641,6 +5004,8 @@ function leaveConfirmKind(){
   const am = $('active-main'), lm = $('listen-main');
   if(a && !a.hidden && am && !am.hidden && (activeIdx > 0 || activeRes.length > 0)) return '拼写';
   if(l && !l.hidden && lm && !lm.hidden && (listenIdx > 0 || listenRes.length > 0)) return '听音';
+  const w = $('wquiz'), wm = $('wquiz-main');
+  if(w && !w.hidden && wm && !wm.hidden && wRes.length > 0) return '写作填空';
   return '';
 }
 function returnHome(){
@@ -4648,7 +5013,7 @@ function returnHome(){
   if(timerId){ clearInterval(timerId); timerId = null; }
   if(autoTimer){ clearTimeout(autoTimer); autoTimer = null; }
   try{ if(typeof curTtsAudio !== 'undefined' && curTtsAudio) curTtsAudio.pause(); }catch(e){}
-  ['quiz','result','active','listen','cloze','learn'].forEach(id=>{ const el = $(id); if(el) el.hidden = true; });
+  ['quiz','result','active','listen','cloze','learn','wquiz'].forEach(id=>{ const el = $(id); if(el) el.hidden = true; });
   if($('quiz-sticky')) $('quiz-sticky').hidden = true;
   if($('cloze-sticky')) $('cloze-sticky').hidden = true;
   const qz = $('quiz'); if(qz) qz.classList.remove('sticky-on');
@@ -4688,6 +5053,7 @@ function showQuiz(){
   $('listen').hidden = true;
   $('cloze').hidden = true;
   $('learn').hidden = true;
+  $('wquiz').hidden = true;
   $('quiz').hidden = false;
   markView('quiz');
   renderQuestion();
@@ -4702,7 +5068,9 @@ function saveProgress(){
   const now = Date.now();
   const effNow = (hiddenAt && hiddenAt > startTs) ? hiddenAt : now; // 页面在后台时不把后台时间算进用时
   lsSet(KEYS.progress, {
-    v: 6, mode, drillLevel, sceneId, deck, answers, cur, newCount,
+    v: 6, mode, drillLevel, drillCount, sceneId, weakLabel, weakKind, weakLimit,
+    weakIds: mode === 'weak' && Array.isArray(window.__weakIds) ? window.__weakIds.slice() : null,
+    deck, answers, uncertainMarks, qTimes, cur, newCount,
     elapsedSec: elapsedBase + Math.max(0, effNow - startTs)/1000,
     savedAt: now
   });
@@ -4728,7 +5096,15 @@ function resumeSaved(s){
   newCount = s.newCount || 0;
   mode = ['review','drill','fav','weak','daily','scene'].indexOf(s.mode) !== -1 ? s.mode : 'test';
   drillLevel = mode === 'drill' ? (s.drillLevel || (deck[0] ? QUESTIONS[deck[0].qid].l : 'B1')) : null;
+  drillCount = mode === 'drill' ? (deck.length <= 10 ? 10 : 20) : 20;
   sceneId = mode === 'scene' ? s.sceneId : null;
+  weakLabel = (mode === 'weak' && typeof s.weakLabel === 'string' && s.weakLabel) ? s.weakLabel : '弱项强化';
+  weakKind = (mode === 'weak' && typeof s.weakKind === 'string') ? s.weakKind : 'weak';
+  weakLimit = [10,20,50].indexOf(Number(s.weakLimit)) !== -1 ? Number(s.weakLimit) : 20;
+  window.__weakIds = mode === 'weak' ? ((Array.isArray(s.weakIds) && s.weakIds.length ? s.weakIds : deck.map(d=>d.qid)).filter(id => QUESTIONS[id])) : [];
+  qTimes = Array.isArray(s.qTimes) && s.qTimes.length === deck.length ? s.qTimes.map(x => (x !== null && Number.isFinite(Number(x))) ? Math.max(0, Number(x)) : null) : new Array(deck.length).fill(null);
+  uncertainMarks = Array.isArray(s.uncertainMarks) && s.uncertainMarks.length === deck.length ? s.uncertainMarks.map(Boolean) : new Array(deck.length).fill(false);
+  if(mode === 'daily') window.__dailyMix = dailyDeckMix(deck);
   elapsedBase = Number(s.elapsedSec) || 0;
   startTs = Date.now(); hiddenAt = 0; finished = false;
   showQuiz();
@@ -4746,10 +5122,11 @@ function startTimer(){
 function renderQuestion(){
   const d = deck[cur];
   const q = QUESTIONS[d.qid];
+  if(answers[cur] === null) qShownAt = Date.now();
   const _qz = $('quiz'); if(_qz && _qz.classList) _qz.classList.toggle('phrase-mode', q.p === '短语');
-  if($('q-view-title')) $('q-view-title').textContent = mode==='review' ? '错题复习' : (mode==='drill' ? (drillLevel||'') + ' 专项强化' : (mode==='daily' ? '每日一练' : (mode==='weak' ? '弱项强化' : (mode==='fav' ? '收藏夹测试' : (mode==='scene' ? ((getScene(sceneId) || {}).name || '场景') + '专项' : '标准自测')))));
+  if($('q-view-title')) $('q-view-title').textContent = mode==='review' ? '错题复习' : (mode==='drill' ? (drillLevel||'') + ' 专项强化' : (mode==='daily' ? '每日一练' : (mode==='weak' ? (weakLabel || '弱项强化') : (mode==='fav' ? '收藏夹测试' : (mode==='scene' ? ((getScene(sceneId) || {}).name || '场景') + '专项' : '标准自测')))));
   const answeredCount = answers.filter(x=>x!==null).length;
-  $('q-progress-text').textContent = (mode==='review' ? '错题复习 · ' : (mode==='drill' ? '专项强化 · ' : (mode==='daily' ? '每日一练 · ' : (mode==='weak' ? '弱项强化 · ' : (mode==='scene' ? ((getScene(sceneId) || {}).name || '场景') + ' · ' : ''))))) + `第 ${cur+1} / ${deck.length} 题`;
+  $('q-progress-text').textContent = (mode==='review' ? '错题复习 · ' : (mode==='drill' ? '专项强化 · ' : (mode==='daily' ? '每日一练 · ' : (mode==='weak' ? (weakLabel || '弱项强化') + ' · ' : (mode==='scene' ? ((getScene(sceneId) || {}).name || '场景') + ' · ' : ''))))) + `第 ${cur+1} / ${deck.length} 题`;
   $('q-answered').textContent = `已答 ${answeredCount}`;
   $('progress-bar').style.width = ((cur+1)/deck.length*100).toFixed(1)+'%';
   const pbar = $('progress-bar').parentElement;
@@ -4793,11 +5170,17 @@ function renderQuestion(){
     }else{
       const ok = a !== 'unsure' && d.opts[a] === 0;
       const ex = q.en ? `<div class="a-ex"><span lang="en">${esc(q.en)}</span>${zhBlock(q.zh)}</div>` : '';
+      const rt = Number.isFinite(qTimes[cur]) ? Number(qTimes[cur]) : 0;
+      const flagOn = !!uncertainMarks[cur];
+      const favOn = getFav().indexOf(q.id) !== -1;
+      const actions = `<div class="fb-actions"><button type="button" class="fb-btn${flagOn?' on':''}" data-fb-uncertain aria-pressed="${flagOn?'true':'false'}">${flagOn?'✓ 已标为不确定':'标为不确定，加入复习'}</button><button type="button" class="fb-btn${favOn?' on':''}" data-fb-fav aria-pressed="${favOn?'true':'false'}">${favOn?'★ 已收藏':'☆ 收藏'}</button></div>`;
+      const slowTxt = ok && rt >= SLOW_SEC ? ` · 用时 ${rt.toFixed(1)} 秒，已标记为犹豫` : '';
+      const flagTxt = flagOn ? ' · 已标为不确定，交卷后加入复习' : '';
       fb.hidden = false;
       fb.className = 'a-feedback q-feedback ' + (ok ? 'ok' : 'bad');
-      if(ok) fb.innerHTML = `✓ 答对了 · <b>${esc(q.w)}</b>：${esc(q.a[0])}${ex}`;
-      else if(a === 'unsure') fb.innerHTML = `— 这个还不认识 · 正确答案：<b>${esc(q.a[0])}</b>${ex}`;
-      else fb.innerHTML = `✗ 答错了 · 正确答案：<b>${esc(q.a[0])}</b>${ex}`;
+      if(ok) fb.innerHTML = `✓ 答对了 · <b>${esc(q.w)}</b>：${esc(q.a[0])}${slowTxt}${flagTxt}${ex}${actions}`;
+      else if(a === 'unsure') fb.innerHTML = `— 这个还不认识 · 正确答案：<b>${esc(q.a[0])}</b>${ex}${actions}`;
+      else fb.innerHTML = `✗ 答错了 · 正确答案：<b>${esc(q.a[0])}</b>${ex}${actions}`;
     }
   }
 
@@ -4826,6 +5209,7 @@ function renderSheet(){
     let cls = '';
     if(answers[i]==='unsure') cls = 'unsure';
     else if(answers[i]!==null) cls = 'done';
+    if(uncertainMarks[i]) cls += ' flag';
     if(i===cur) cls += ' cur';
     b.className = cls.trim();
     b.textContent = i+1;
@@ -4841,6 +5225,9 @@ function autoNextOn(){
 
 function choose(val){
   const qIndex = cur;
+  if(qTimes[qIndex] === null || qTimes[qIndex] === undefined){
+    qTimes[qIndex] = Math.max(0, Math.min(300, Math.round((Date.now() - qShownAt) / 10) / 100));
+  }
   answers[qIndex] = val;
   if(autoTimer){ clearTimeout(autoTimer); autoTimer = null; }
   renderQuestion();
@@ -4931,14 +5318,29 @@ function submit(){
 
   // 更新错题本：错/不认识 → 入本并重置为现在到期；答对 → 升档，连续 5 次答对毕业
   const book = getBook();
-  let graduated = 0;
+  const learn = getLearn();
+  const qstat = getQStat();
+  let graduated = 0, learnChanged = false, flaggedCount = 0;
+  let rtN = 0, rtSum = 0, slowCount = 0;
+  const todayNow = now;
   deck.forEach((d,i)=>{
     const qid = d.qid;
     const a = answers[i];
     const ok = (a !== null && a !== 'unsure' && d.opts[a] === 0);
-    if(a !== null) addLevelStat(QUESTIONS[qid], ok);
+    const flagged = !!uncertainMarks[i] && a !== null;
+    const rt = (qTimes[i] === null || qTimes[i] === undefined) ? 0 : Math.max(0, Number(qTimes[i]) || 0);
+    if(flagged) flaggedCount++;
+    if(a !== null){
+      rtN++; rtSum += rt;
+      addLevelStat(QUESTIONS[qid], ok);
+      if((ok && rt >= SLOW_SEC) || flagged) slowCount++;
+      const qs = qstat[qid] || {id:qid, n:0, ok:0, rtSum:0, slow:0, lastRt:0, lastAt:0};
+      qs.n++; if(ok) qs.ok++; qs.rtSum += rt; qs.lastRt = rt; qs.lastAt = now;
+      if((ok && rt >= SLOW_SEC) || flagged) qs.slow++;
+      qstat[qid] = qs;
+    }
     const e = book[qid];
-    if(ok){
+    if(ok && !flagged){
       if(e){
         e.right = (e.right || 0) + 1;
         e.lastAt = now;
@@ -4946,14 +5348,34 @@ function submit(){
         if(e.box > 4){ delete book[qid]; graduated++; }
         else { e.dueAt = now + BOX_DAYS[e.box] * DAY; }
       }
+    }else if(ok && flagged){
+      const ent = e || {id:qid, box:0, wrong:0, right:0, addedAt:now};
+      ent.uncertain = (ent.uncertain || 0) + 1;
+      ent.box = 0; ent.lastAt = now; ent.dueAt = now;
+      book[qid] = ent;
     }else{
       const ent = e || {id:qid, box:0, wrong:0, right:0, addedAt:now};
       ent.wrong = (ent.wrong || 0) + 1;
+      if(flagged) ent.uncertain = (ent.uncertain || 0) + 1;
       ent.box = 0; ent.lastAt = now; ent.dueAt = now;
       book[qid] = ent;
     }
+    // 每日一练中抽到的“到期闪卡”：答完同步推进 / 重置闪卡复习间隔
+    if(mode === 'daily' && learn[qid]){
+      const le = learn[qid];
+      if(ok && !flagged){
+        le.reps = (le.reps || 0) + 1;
+        le.box = Math.min(5, (le.box || 0) + 1);
+        le.dueAt = now + LEARN_BOX_DAYS[le.box] * DAY;
+      }else{
+        le.box = 0; le.dueAt = now;
+      }
+      le.lastAt = now; learnChanged = true;
+    }
   });
   saveBook(book);
+  if(learnChanged) saveLearn(learn);
+  saveQStat(qstat);
   const bookAfter = Object.keys(book).length;
 
   // 记录已见词
@@ -4982,11 +5404,17 @@ function submit(){
     const attempted = s.totalAttempted;
     const acc = attempted ? s.totalCorrect / attempted : 0;
     pct = Math.round(acc * 100);
-    loc = {tag:'弱项强化', desc:'只测错题本里最需要巩固的 20 条：答对升档，答错或不认识重置为"现在到期"；回到首页可继续按 1 → 3 → 7 → 15 天复习。'};
-    entry = {ts:now, mode:'weak', rate:pct, est:0, level:'弱项强化', correct:s.totalCorrect, attempted, unsure:s.totalUnsure, total:deck.length, sec:usedSec, newCount, graduated, bookAfter};
+    const wl = weakLabel || '弱项强化';
+    const wdesc = weakKind === 'slow'
+      ? '只练“答对但反应慢 / 主动标记不确定”的假会词：答对升档，答错或不认识会重置为“现在到期”；回到学习报告可继续看平均反应时间。'
+      : (weakKind === 'pos'
+        ? `只练${wl}里的词条：答对升档，答错或不认识会进入错题本，回到首页可继续按间隔复习。`
+        : '只测错题本里最需要巩固的词条：答对升档，答错或不认识重置为“现在到期”；回到首页可继续按 1 → 3 → 7 → 15 天复习。');
+    loc = {tag:wl, desc:wdesc};
+    entry = {ts:now, mode:'weak', weakKind, rate:pct, est:0, level:wl, correct:s.totalCorrect, attempted, unsure:s.totalUnsure, total:deck.length, sec:usedSec, newCount, graduated, bookAfter};
   }else if(mode === 'drill'){
     const dl = drillLevel || (deck[0] ? QUESTIONS[deck[0].qid].l : 'B1');
-    const r = s.per[dl];
+    const r = s.per[dl] || {corr:0, est:0, lo:0, hi:0};
     pct = Math.round(r.corr * 100);
     const dci = [Math.round(r.lo*100), Math.round(r.hi*100)];
     loc = {tag:`${dl} 专项强化`, desc:`只从 ${dl} 词库里抽题：本轮去猜测掌握率 ${pct}%（95% 置信区间 ${dci[0]}%–${dci[1]}%）。把本轮的错题和"不认识"的词过一遍，再回到标准自测看看整体掌握率的变化。`};
@@ -4995,8 +5423,9 @@ function submit(){
     const attempted = s.totalAttempted;
     const acc = attempted ? s.totalCorrect / attempted : 0;
     pct = Math.round(acc * 100);
-    loc = {tag:'每日一练', desc:'按每日目标从 A1–C1 各等级优先抽取没见过的词；本轮答题数已计入首页「今日任务」进度，明天继续保持。'};
-    entry = {ts:now, mode:'daily', rate:pct, est:0, level:'每日一练', correct:s.totalCorrect, attempted, unsure:s.totalUnsure, total:deck.length, sec:usedSec, newCount, graduated, bookAfter};
+    const dm = dailyDeckMix(deck);
+    loc = {tag:'每日一练', desc:'按「到期复习 → 弱项巩固 → 新词」自适应配比抽题；到期错题、到期闪卡和反应慢的假会词优先，本轮答题数已计入首页「今日任务」进度。'};
+    entry = {ts:now, mode:'daily', rate:pct, est:0, level:'每日一练', correct:s.totalCorrect, attempted, unsure:s.totalUnsure, total:deck.length, sec:usedSec, newCount, mix:dm, graduated, bookAfter};
   }else if(mode === 'scene'){
     const sc = getScene(sceneId) || {id:'scene', name:'场景'};
     const attempted = s.totalAttempted;
@@ -5009,6 +5438,9 @@ function submit(){
     loc = locate(s.per);
     entry = {ts:now, mode:'test', rate:pct, est:Math.round(s.est), level:loc.tag, correct:s.totalCorrect, unsure:s.totalUnsure, total:deck.length, sec:usedSec, newCount, per:Object.fromEntries(LEVELS.map(l=>[l, Math.round(s.per[l].corr*100)])), ci:[Math.round(s.ciLo*100), Math.round(s.ciHi*100)], graduated, bookAfter};
   }
+  entry.avgRt = rtN ? Math.round(rtSum / rtN * 10) / 10 : 0;
+  entry.slow = slowCount;
+  entry.flagged = flaggedCount;
   hist.unshift(entry);
   if(hist.length > 30) hist.length = 30;
   lsSet(KEYS.history, hist);
@@ -5036,7 +5468,7 @@ function renderHistTable(){
     const isDl = h.mode === 'daily';
     const isWk = h.mode === 'weak';
     const isSc = h.mode === 'scene';
-    const typeTxt = isRv ? '错题复习' : (isFv ? '收藏测试' : (isWk ? '弱项强化' : (isSc ? '场景专项' : (isDr ? '专项强化' : (isDl ? '每日一练' : '自测')))));
+    const typeTxt = isRv ? '错题复习' : (isFv ? '收藏测试' : (isWk ? (h.level || '弱项强化') : (isSc ? '场景专项' : (isDr ? '专项强化' : (isDl ? '每日一练' : '自测')))));
     const denom = (isRv || isFv || isDl || isWk || isSc) ? (h.attempted ?? 0) : (h.total || 100);
     const act = h.active ? `${h.active.ok}/${h.active.total}` : '—';
     const lis = h.listen ? `${h.listen.ok}/${h.listen.total}` : '—';
@@ -5098,6 +5530,7 @@ function openActiveView(){
   $('listen').hidden = true;
   $('cloze').hidden = true;
   $('learn').hidden = true;
+  $('wquiz').hidden = true;
   try{ document.body.classList.remove('quiz-mode'); }catch(e){}
   $('active').hidden = false;
   $('active-main').hidden = false;
@@ -5266,7 +5699,7 @@ function buildListenPlan(){
 let listenCtx = {type:'result'};
 function openListenView(){
   hideToolPanels();
-  $('result').hidden = true; $('intro').hidden = true; $('quiz').hidden = true; $('active').hidden = true; $('active-summary').hidden = true; $('cloze').hidden = true; $('learn').hidden = true;
+  $('result').hidden = true; $('intro').hidden = true; $('quiz').hidden = true; $('active').hidden = true; $('active-summary').hidden = true; $('cloze').hidden = true; $('learn').hidden = true; $('wquiz').hidden = true;
   try{ document.body.classList.remove('quiz-mode'); }catch(e){}
   $('listen').hidden = false;
   $('listen-main').hidden = false;
@@ -5461,7 +5894,7 @@ function drawPhraseCloze(n){
 }
 function openClozeView(){
   hideToolPanels();
-  ['intro','result','quiz','active','listen','learn'].forEach(id=>{ const el = $(id); if(el) el.hidden = true; });
+  ['intro','result','quiz','active','listen','learn','wquiz'].forEach(id=>{ const el = $(id); if(el) el.hidden = true; });
   try{ document.body.classList.remove('quiz-mode'); }catch(e){}
   $('cloze').hidden = false;
   $('cloze-sticky').hidden = true;
@@ -5582,14 +6015,21 @@ function renderResult(s, loc, usedSec, pct){
     $('r-est').innerHTML = `答对 <b>${s.totalCorrect}</b> / 作答 ${s.totalAttempted} 题 · 本轮收藏测试 ${deck.length} 题 · 凭猜 ${s.totalUnsure} 题`;
     $('r-meta').textContent = `用时 ${fmtTime(usedSec)} · 新题 ${newCount} 个 · 错题本现有 ${bookAfter} 个词`;
   }else if(isWeak){
-    $('r-est').innerHTML = `答对 <b>${s.totalCorrect}</b> / 作答 ${s.totalAttempted} 题 · 本轮弱项强化 ${deck.length} 题 · 凭猜 ${s.totalUnsure} 题`;
+    const wl = weakLabel || '弱项强化';
+    $('r-est').innerHTML = `答对 <b>${s.totalCorrect}</b> / 作答 ${s.totalAttempted} 题 · 本轮${esc(wl)} ${deck.length} 题 · 凭猜 ${s.totalUnsure} 题`;
     $('r-meta').textContent = `用时 ${fmtTime(usedSec)} · 错题本现有 ${bookAfter} 个词`;
   }else if(isDrill){
-    const r = s.per[dLevel];
-    $('r-est').innerHTML = `专项强化（${dLevel}）· 共答对 <b>${s.totalCorrect}</b> / ${deck.length} 题 · 该级去猜测掌握率 <b>${pct}%</b>（95% 置信区间 ${Math.round(r.lo*100)}%–${Math.round(r.hi*100)}%）· 估算该级已掌握约 <b>${Math.round(r.est).toLocaleString()}</b> / ${SIZES[dLevel].toLocaleString()} 词`;
+    const r = s.per[dLevel] || {corr:0, est:0, lo:0, hi:0};
+    if(drillCount === 10){
+      $('r-est').innerHTML = `专项强化（${dLevel}）· 答对 <b>${s.totalCorrect}</b> / ${deck.length} 题 · 正确率 <b>${pct}%</b>（10 题快练，用于查漏补缺，不做整级估算）`;
+    }else{
+      $('r-est').innerHTML = `专项强化（${dLevel}）· 共答对 <b>${s.totalCorrect}</b> / ${deck.length} 题 · 该级去猜测掌握率 <b>${pct}%</b>（95% 置信区间 ${Math.round(r.lo*100)}%–${Math.round(r.hi*100)}%）· 估算该级已掌握约 <b>${Math.round(r.est).toLocaleString()}</b> / ${SIZES[dLevel].toLocaleString()} 词`;
+    }
     $('r-meta').textContent = `用时 ${fmtTime(usedSec)} · 新题 ${newCount} 个 · 不认识/凭猜 ${s.totalUnsure} 题 · 错题本 ${bookAfter} 个词`;
   }else if(isDaily){
-    $('r-est').innerHTML = `共答对 <b>${s.totalCorrect}</b> / 作答 ${s.totalAttempted} 题 · 本轮每日一练 ${deck.length} 题 · 凭猜 ${s.totalUnsure} 题`;
+    const dm = dailyDeckMix(deck);
+    const mixTxt = [dm.pin ? `收藏置顶 ${dm.pin}` : '', dm.due ? `到期 ${dm.due}` : '', dm.weak ? `弱项 ${dm.weak}` : '', dm.new ? `新词 ${dm.new}` : '', dm.review ? `回顾 ${dm.review}` : ''].filter(Boolean).join(' · ');
+    $('r-est').innerHTML = `共答对 <b>${s.totalCorrect}</b> / 作答 ${s.totalAttempted} 题 · 本轮每日一练 ${deck.length} 题${mixTxt ? '（' + mixTxt + '）' : ''} · 凭猜 ${s.totalUnsure} 题`;
     $('r-meta').textContent = `用时 ${fmtTime(usedSec)} · 今日已练 ${todayStudyAnswers()} / ${dailyGoal} 题 · 错题本 ${bookAfter} 个词`;
   }else if(isScene){
     $('r-est').innerHTML = `场景「${esc(scNow.name)}」· 答对 <b>${s.totalCorrect}</b> / ${deck.length} 题 · 凭猜 ${s.totalUnsure} 题`;
@@ -5599,15 +6039,15 @@ function renderResult(s, loc, usedSec, pct){
     $('r-meta').textContent = `用时 ${fmtTime(usedSec)} · 新题 ${newCount} 个 · 不认识/凭猜 ${s.totalUnsure} 题 · 错题本 ${bookAfter} 个词`;
   }
   $('r-level').textContent = loc.tag;
-  if($('r-eyebrow')) $('r-eyebrow').textContent = isWeak ? '强化结果' : (isReview ? '复习结果' : (isDaily ? '每日一练结果' : (isScene ? '场景练习结果' : (isFav || isDrill ? '专项测试结果' : '自测结果'))));
+  if($('r-eyebrow')) $('r-eyebrow').textContent = isWeak ? (weakKind === 'slow' ? '假会词专项结果' : (weakKind === 'pos' ? '词性专项结果' : '强化结果')) : (isReview ? '复习结果' : (isDaily ? '每日一练结果' : (isScene ? '场景练习结果' : (isFav || isDrill ? '专项测试结果' : '自测结果'))));
   $('r-desc').textContent = loc.desc;
-  if($('btn-again')) $('btn-again').textContent = isWeak ? '再测一轮弱项 20 条' : (isFav ? '再测一轮收藏夹' : (isDaily ? '继续每日一练' : (isScene ? `再练一轮「${scNow.name}」` : '再测一次（优先抽新题）')));
+  if($('btn-again')) $('btn-again').textContent = isWeak ? `再练一轮${weakLabel}（${weakLimit} 题）` : (isFav ? '再测一轮收藏夹' : (isDaily ? '继续每日一练' : (isScene ? `再练一轮「${scNow.name}」` : (isDrill ? `再来一轮 ${dLevel} 专项强化（${drillCount} 题）` : '再测一次（优先抽新题）'))));
 
-  // 各等级明细（错题复习 / 收藏测试 / 场景专项不做分层估计，隐藏）
-  $('card-levels').hidden = isReview || isFav || isDaily || isWeak || isScene;
+  // 各等级明细（错题复习 / 收藏测试 / 场景专项不做分层估计，隐藏；10 题快练也不做整级估算）
+  $('card-levels').hidden = isReview || isFav || isDaily || isWeak || isScene || (isDrill && drillCount === 10);
   const bars = $('r-bars'); bars.innerHTML = '';
   const tbody = $('r-tbody'); tbody.innerHTML = '';
-  if(!isReview && !isFav && !isDaily && !isWeak && !isScene){
+  if(!isReview && !isFav && !isDaily && !isWeak && !isScene && !(isDrill && drillCount === 10)){
     const rowLevels = isDrill ? [dLevel] : LEVELS;
     rowLevels.forEach(l=>{
       const r = s.per[l];
@@ -5665,7 +6105,7 @@ function renderResult(s, loc, usedSec, pct){
   $('r-wrong-n').textContent = review.length;
   const wbox = $('r-wrong');
   if(!review.length){
-    wbox.innerHTML = `<p class="all-right">${isReview ? '本轮复习全部答对，没有遗留错题。' : (isWeak ? '弱项强化本轮全部答对，这 20 条都答对了。' : (isFav ? '收藏夹本轮全部答对，没有错题。' : (isScene ? `「${esc(scNow.name)}」场景本轮全部答对，没有错题。` : deck.length + ' 题全部答对，没有错题。')))}</p>`;
+    wbox.innerHTML = `<p class="all-right">${isReview ? '本轮复习全部答对，没有遗留错题。' : (isWeak ? `${esc(weakLabel || '弱项强化')}本轮全部答对，这 ${deck.length} 条都答对了。` : (isFav ? '收藏夹本轮全部答对，没有错题。' : (isScene ? `「${esc(scNow.name)}」场景本轮全部答对，没有错题。` : deck.length + ' 题全部答对，没有错题。')))}</p>`;
   }else{
     wbox.innerHTML = review
       .sort((a,b)=>LEVELS.indexOf(b.q.l)-LEVELS.indexOf(a.q.l))
@@ -5760,13 +6200,24 @@ function renderResult(s, loc, usedSec, pct){
   }else if(isWeak){
     const attempted = s.totalAttempted;
     const acc = attempted ? s.totalCorrect / attempted : 0;
-    if(acc >= 0.9) tips.push('最需要巩固的这 20 条基本过关：答对的已升档，按 1 → 3 → 7 → 15 天的间隔再复习。');
-    else if(acc >= 0.6) tips.push('大部分弱项已经补上，剩下的已重置为"现在到期"，可以回到首页点"复习到期错题"再过一遍。');
-    else tips.push('这一轮弱项错得较多，已重置为"现在到期"：建议先点开例句、听整句，隔几分钟再强化一轮。');
-    if(bookAfter > 0) tips.push(`错题本现有 <b>${bookAfter}</b> 个词，首页「弱项报告」可按正确率查看各等级表现。`);
+    if(weakKind === 'slow'){
+      if(acc >= 0.9) tips.push('这一轮假会词基本清掉了：答对的已升档，下次做阅读或写作时留意它们是否还能马上反应过来。');
+      else tips.push('这些词你并不是完全不会，而是反应偏慢或没把握：先看例句、听整句，再回到学习报告看平均反应时间是否下降。');
+      tips.push('“假会词”= 答对但用时超过 5 秒，或答题后主动标记“不确定”的词；回到学习报告可随时再练一批。');
+    }else if(weakKind === 'pos'){
+      if(acc >= 0.9) tips.push(`${esc(weakLabel)}这 10 题基本过关：答对的已升档，答错或不认识的已进入错题本。`);
+      else if(acc >= 0.6) tips.push(`${esc(weakLabel)}大部分已经补上，剩下的已重置为“现在到期”，可以回到学习报告继续按词性补弱。`);
+      else tips.push(`${esc(weakLabel)}这一轮错得较多，建议先看例句、听整句，隔几分钟再点“再练一轮”。`);
+      tips.push('学习报告里的词性弱项按正确率排序，点击任意词性都能直接抽 10 题专项。');
+    }else{
+      if(acc >= 0.9) tips.push('最需要巩固的这批词基本过关：答对的已升档，按 1 → 3 → 7 → 15 天的间隔再复习。');
+      else if(acc >= 0.6) tips.push('大部分弱项已经补上，剩下的已重置为"现在到期"，可以回到首页点"复习到期错题"再过一遍。');
+      else tips.push('这一轮弱项错得较多，已重置为"现在到期"：建议先点开例句、听整句，隔几分钟再强化一轮。');
+      if(bookAfter > 0) tips.push(`错题本现有 <b>${bookAfter}</b> 个词，首页「学习报告」可按正确率查看各等级表现。`);
+    }
   }else if(isDrill){
-    const r = s.per[dLevel];
-    tips.push(`本轮 <b>${dLevel}</b> 专项强化掌握率 ${Math.round(r.corr*100)}%（答对 ${s.totalCorrect} / 作答 ${s.totalAttempted} 题）。该等级词库共 60 词，建议把 3 轮专项抽满、把这一层的词都过一遍。`);
+    const r = s.per[dLevel] || {corr:0};
+    tips.push(`本轮 <b>${dLevel}</b> 专项强化掌握率 ${Math.round(r.corr*100)}%（答对 ${s.totalCorrect} / 作答 ${s.totalAttempted} 题）。该等级词库共 ${SIZES[dLevel].toLocaleString()} 个词条，可以分多轮把这一层过完。`);
     tips.push(`错题本现有 <b>${bookAfter}</b> 个词——本轮答错或不认识的 ${dLevel} 词已自动加入，回到顶部点<b>"开始错题复习"</b>按 1 → 3 → 7 → 15 天滚动复习。`);
     if(r.corr < 0.7) tips.push(`该级掌握率仍低于 70%：先看错题例句、点朗读，再打开"浏览词库"筛选 ${dLevel} 集中过词，然后再来一轮专项强化。`);
     else tips.push(`这一级基本过关：可以再点下面"再来一轮 ${dLevel} 专项强化"巩固未抽到的词，或回到首页做标准自测看整体掌握率变化。`);
@@ -5821,7 +6272,7 @@ function renderResult(s, loc, usedSec, pct){
       const weak = isDrill ? dLevel : weakestLevel(s.per);
       window.__weakestLevel = weak;
       btnDrill.hidden = false;
-      btnDrill.textContent = isDrill ? `再来一轮 ${dLevel} 专项强化（20 题）` : `专项强化最弱等级 ${weak}（20 题）`;
+      btnDrill.textContent = isDrill ? `再来一轮 ${dLevel} 专项强化（${drillCount} 题）` : `专项强化最弱等级 ${weak}（20 题）`;
     }else{
       btnDrill.hidden = true;
     }
@@ -5830,8 +6281,10 @@ function renderResult(s, loc, usedSec, pct){
   // 供复制 / 导出使用
   window.__lastResult = {
     mode, pct, est, loc, usedSec, s, bookAfter,
+    weakKind, weakLabel,
     drill: isDrill ? dLevel : null,
-    ci: (isReview || isFav || isDaily || isWeak || isScene) ? null : (isDrill ? [Math.round(s.per[dLevel].lo*100), Math.round(s.per[dLevel].hi*100)] : [Math.round(s.ciLo*100), Math.round(s.ciHi*100)]),
+    drillCount: isDrill ? drillCount : null,
+    ci: (isReview || isFav || isDaily || isWeak || isScene) ? null : (isDrill ? [Math.round((s.per[dLevel]||{lo:0}).lo*100), Math.round((s.per[dLevel]||{hi:0}).hi*100)] : [Math.round(s.ciLo*100), Math.round(s.ciHi*100)]),
     review: review.map(it=>({level:it.q.l, word:it.q.w, pos:it.q.p, picked:it.picked, correct:it.q.a[0], en:it.q.en, zh:it.q.zh, unsure:it.unsure}))
   };
 }
@@ -5868,7 +6321,7 @@ function drawShareCard(){
     ctx.fillText('OXFORD 3000 + 5000 · 词汇自测', 450, 235);
     ctx.fillStyle = dark ? '#94a3b8' : '#64748b';
     ctx.font = '500 26px ' + FF;
-    ctx.fillText(r.mode === 'review' ? '错题复习成绩' : (r.mode === 'weak' ? '弱项强化成绩' : (r.mode === 'fav' ? '收藏夹专项测试' : (r.mode === 'drill' ? (r.drill + ' 级专项强化') : (r.mode === 'scene' ? (r.loc.tag + '成绩') : (r.mode === 'daily' ? '每日一练成绩' : '我的 5000 词掌握率'))))), 450, 285);
+    ctx.fillText(r.mode === 'review' ? '错题复习成绩' : (r.mode === 'weak' ? (r.loc.tag || '弱项强化') + '成绩' : (r.mode === 'fav' ? '收藏夹专项测试' : (r.mode === 'drill' ? (r.drill + ' 级专项强化') : (r.mode === 'scene' ? (r.loc.tag + '成绩') : (r.mode === 'daily' ? '每日一练成绩' : '我的 5000 词掌握率'))))), 450, 285);
     const g2 = ctx.createLinearGradient(260, 0, 640, 0);
     g2.addColorStop(0, '#4f46e5'); g2.addColorStop(1, '#0ea5e9');
     ctx.fillStyle = g2;
@@ -5880,11 +6333,6 @@ function drawShareCard(){
       ctx.fillText(`答对 ${r.s.totalCorrect} / 作答 ${r.s.totalAttempted} 题`, 450, 540);
     }else if(r.mode === 'drill'){
       ctx.fillText(`专项强化 · ${r.drill} 级 · 答对 ${r.s.totalCorrect} / ${r.s.totalAttempted} 题`, 450, 540);
-      if(r.ci){
-        ctx.fillStyle = dark ? '#94a3b8' : '#64748b';
-        ctx.font = '500 24px ' + FF;
-        ctx.fillText(`95% 置信区间 ${r.ci[0]}%–${r.ci[1]}%`, 450, 582);
-      }
     }else{
       ctx.fillText(`估算认识约 ${r.est.toLocaleString()} / ${TOTAL.toLocaleString()} 词`, 450, 540);
       if(r.ci){
@@ -5900,7 +6348,7 @@ function drawShareCard(){
     roundRectPath(ctx, 450 - tw / 2, 620, tw, 64, 32); ctx.fill();
     ctx.fillStyle = dark ? '#c7d2fe' : '#4338ca';
     ctx.fillText(tag, 450, 663);
-    if((r.mode === 'test' || r.mode === 'drill') && r.s && r.s.per){
+    if((r.mode === 'test' || (r.mode === 'drill' && r.drillCount !== 10)) && r.s && r.s.per){
       let y = 745;
       const barLs = r.mode === 'drill' ? [r.drill] : LEVELS;
       barLs.forEach(l=>{
@@ -5928,7 +6376,7 @@ function drawShareCard(){
     ctx.fillText(`答题用时 ${fmtTime(r.usedSec)} · ${fmtDate(Date.now())}`, 450, 1000);
     ctx.fillStyle = 'rgba(255,255,255,.92)';
     ctx.font = '600 26px ' + FF;
-    ctx.fillText('牛津 5000 词汇自测卷 · v25', 450, 1125);
+    ctx.fillText('牛津 5000 词汇自测卷 · v26', 450, 1125);
   }catch(err){
     alert('绘制分享图失败：' + err.message);
     return;
@@ -5964,7 +6412,7 @@ function buildSummary(){
   }
   if(r.mode === 'weak'){
     return [
-      '牛津 5000 · 弱项强化摘要',
+      `牛津 5000 · ${r.loc.tag || '弱项强化'}摘要`,
       `时间：${fmtDate(Date.now())}`,
       `正确率：${r.pct}%（答对 ${r.s.totalCorrect} / 作答 ${r.s.totalAttempted}）`,
       `凭猜：${r.s.totalUnsure} 题　错题本现有：${r.bookAfter} 个词`,
@@ -6003,10 +6451,9 @@ function buildSummary(){
     return [
       '牛津 5000 词汇自测 · 专项强化摘要',
       `时间：${fmtDate(Date.now())}`,
-      `等级：${dl}（专项强化）`,
-      `掌握率：${r.pct}%（答对 ${r.s.totalCorrect} / 作答 ${r.s.totalAttempted}）` + (r.ci ? `，95% 置信区间 ${r.ci[0]}%–${r.ci[1]}%` : ''),
-      `估算该级已掌握：约 ${r.est.toLocaleString()} / ${SIZES[dl].toLocaleString()} 词`,
-      `不认识/凭猜：${r.s.totalUnsure}　用时：${fmtTime(r.usedSec)}`
+      `等级：${dl}（专项强化 · ${r.drillCount || 20} 题）`,
+      `掌握率：${r.pct}%（答对 ${r.s.totalCorrect} / 作答 ${r.s.totalAttempted}）`,
+      (r.drillCount === 10 ? `不认识/凭猜：${r.s.totalUnsure}　用时：${fmtTime(r.usedSec)}` : `估算该级已掌握：约 ${r.est.toLocaleString()} / ${SIZES[dl].toLocaleString()} 词\n不认识/凭猜：${r.s.totalUnsure}　用时：${fmtTime(r.usedSec)}`)
     ].join('\n');
   }
   const perTxt = LEVELS.map(l=>`${l} ${Math.round(r.s.per[l].corr*100)}%`).join(' · ');
@@ -6099,7 +6546,7 @@ function importBackup(file){
   reader.onload = ()=>{
     try{
       const d = JSON.parse(reader.result);
-      if(!d || ['oxford5000_v7','oxford5000_v6','oxford5000_v5','oxford5000_v4','oxford5000_v3'].indexOf(d.app) === -1) throw new Error('不是本工具导出的备份文件');
+      validSyncPayload(d);
       const prev = buildSyncPayload();
       const oldSnap = lsGet(KEYS.lastbackup, null);
       lsSet(KEYS.lastbackup, prev);
@@ -6107,10 +6554,23 @@ function importBackup(file){
       const nHist = Array.isArray(d.history) ? d.history.length : 0;
       const nBook = (d.notebook && typeof d.notebook === 'object' && !Array.isArray(d.notebook)) ? Object.keys(d.notebook).length : 0;
       const nFav = Array.isArray(d.fav) ? d.fav.length : 0;
-      if(!confirm(`确认导入？将覆盖当前数据（历史 ${histBefore} 条、错题本 ${bookBefore} 个、收藏 ${favBefore} 个）\n备份里包含：历史 ${nHist} 条、错题本 ${nBook} 个、收藏 ${nFav} 个。\n导入前会自动保留一份当前数据，可随时恢复。`)){ if(oldSnap) lsSet(KEYS.lastbackup, oldSnap); else lsDel(KEYS.lastbackup); refreshBackupUI(); return; }
+      const modeNow = getSyncImportMode();
+      if(modeNow === 'merge'){
+        const res = applySmartSync(d, true);
+        if(res.ok && res.merged){
+          const a = res.added || {};
+          refreshBackupUI();
+          alert(`合并完成：新增错题 ${a.book || 0} 个、收藏 ${a.fav || 0} 个、历史 ${a.history || 0} 条、已见词 ${a.seen || 0} 个。\n导入前的本机数据已保留为快照，可随时恢复。`);
+        }else{
+          if(oldSnap) lsSet(KEYS.lastbackup, oldSnap); else lsDel(KEYS.lastbackup);
+          refreshBackupUI();
+        }
+        return;
+      }
+      if(!confirm(`确认覆盖导入？将用备份替换当前数据（本机：历史 ${histBefore} 条、错题本 ${bookBefore} 个、收藏 ${favBefore} 个）\n备份里包含：历史 ${nHist} 条、错题本 ${nBook} 个、收藏 ${nFav} 个。\n导入前会自动保留一份当前数据，可随时恢复。`)){ if(oldSnap) lsSet(KEYS.lastbackup, oldSnap); else lsDel(KEYS.lastbackup); refreshBackupUI(); return; }
       if(applySyncPayload(d, true)){
         refreshBackupUI();
-        alert('导入成功');
+        alert('覆盖导入成功');
       }
     }catch(err){
       alert('导入失败：' + err.message);
@@ -6217,6 +6677,136 @@ function renderBookList(){
   $('book-list').innerHTML = `<div class="tbl-scroll"><table class="tbl small plain tbl-book tbl-cards"><thead><tr><th>词条</th><th>释义</th><th>复习档</th><th>错次</th><th>下次复习</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
+/* ---------- v26：写作高分专项（替换词 / 搭配 / 连接 / 话题） ---------- */
+function writingPool(){
+  return WRITING.filter(it => writingFilter === 'all' || it.g === writingFilter);
+}
+function refreshWritingTags(){
+  if(!$('writing-tags')) return;
+  const groups = [{id:'all', name:'全部'}].concat(Object.keys(WRITING_GROUPS).map(k=>({id:k, name:WRITING_GROUPS[k]})));
+  $('writing-tags').innerHTML = groups.map(g=>`<button type="button" class="blv-btn${writingFilter===g.id?' on':''}" data-wg="${g.id}" aria-pressed="${writingFilter===g.id?'true':'false'}">${g.name}</button>`).join('');
+}
+function writeCardHtml(it){
+  return `<div class="writing-item">
+    <div class="writing-top"><b lang="en">${esc(it.w)}</b><span class="pos">${esc(it.pos)}</span><button class="say-pill" type="button" data-say="${esc(it.w)}" aria-label="朗读 ${esc(it.w)}">🔊</button></div>
+    <div class="writing-zh">${esc(it.zh)}${it.note?`<span class="writing-note">${esc(it.note)}</span>`:''}</div>
+    <div class="writing-en" lang="en">${esc(it.en)}</div>
+    <div class="writing-tr">${esc(it.tr)}</div>
+  </div>`;
+}
+function renderWritingList(){
+  const pool = writingPool();
+  if($('writing-count')) $('writing-count').textContent = `当前分类 ${pool.length} 条`;
+  if($('writing-list')) $('writing-list').innerHTML = pool.slice(0, writingShown).map(writeCardHtml).join('');
+  if($('btn-writing-more')){
+    $('btn-writing-more').hidden = pool.length <= writingShown;
+    $('btn-writing-more').textContent = `显示更多（还有 ${Math.max(0, pool.length - writingShown)} 条）`;
+  }
+}
+function openWritingCard(){
+  hideToolPanels();
+  if(!$('writing-card')) return;
+  $('writing-card').hidden = false;
+  if($('btn-open-writing')) $('btn-open-writing').setAttribute('aria-expanded','true');
+  writingShown = 10;
+  refreshWritingTags(); renderWritingList();
+  try{ if($('writing-card').scrollIntoView) $('writing-card').scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){}
+}
+function closeWritingCard(){
+  if($('writing-card')) $('writing-card').hidden = true;
+  if($('btn-open-writing')) $('btn-open-writing').setAttribute('aria-expanded','false');
+}
+function normWrite(s){
+  return String(s||'').toLowerCase().replace(/[’]/g,"'").replace(/\s+/g,' ').trim().replace(/[.,!?;:]+$/,'');
+}
+function writeBlankHtml(en, w){
+  const idx = en.toLowerCase().indexOf(w.toLowerCase());
+  if(idx < 0) return esc(en);
+  return esc(en.slice(0,idx)) + '<span class="w-blank">______</span>' + esc(en.slice(idx + w.length));
+}
+function writeAnswerHtml(en, w){
+  const idx = en.toLowerCase().indexOf(w.toLowerCase());
+  if(idx < 0) return esc(en);
+  return esc(en.slice(0,idx)) + '<span class="w-ans">' + esc(en.slice(idx, idx + w.length)) + '</span>' + esc(en.slice(idx + w.length));
+}
+function startWritingQuiz(){
+  const pool = writingPool();
+  if(!pool.length){ alert('当前分类没有可练的内容。'); return; }
+  wDeck = shuffle(pool.slice()).slice(0, Math.min(10, pool.length));
+  wIdx = 0; wRes = []; wDone = false;
+  hideToolPanels();
+  ['intro','quiz','active','listen','cloze','learn','result','wquiz'].forEach(id=>{ const el=$(id); if(el) el.hidden = true; });
+  $('wquiz').hidden = false; $('wquiz-main').hidden = false; $('wquiz-summary').hidden = true;
+  try{ document.body.classList.remove('quiz-mode'); }catch(e){}
+  markView('wquiz');
+  window.scrollTo({top:0});
+  renderWritingQuestion();
+}
+function renderWritingQuestion(){
+  const it = wDeck[wIdx]; if(!it) return;
+  $('w-progress').textContent = `第 ${wIdx+1} / ${wDeck.length} 题`;
+  $('w-group').textContent = WRITING_GROUPS[it.g] || '写作表达';
+  $('w-bar').style.width = ((wIdx+1)/wDeck.length*100).toFixed(1)+'%';
+  const wbar = $('w-bar').parentElement;
+  if(wbar && wbar.setAttribute) wbar.setAttribute('aria-valuenow', Math.round((wIdx+1)/wDeck.length*100));
+  $('w-cn').textContent = it.zh;
+  $('w-sentence').innerHTML = writeBlankHtml(it.en, it.w);
+  const words = it.w.split(/\s+/);
+  $('w-hint').textContent = words.length > 1 ? `提示：${words.length} 个单词，首字母 ${it.w[0]}…` : `提示：首字母 ${it.w[0]}，共 ${it.w.length} 个字母`;
+  const inp = $('w-input'); inp.value = ''; inp.disabled = false;
+  $('w-feedback').hidden = true; $('w-feedback').innerHTML = ''; $('w-feedback').className = 'a-feedback';
+  $('w-submit').hidden = false; $('w-skip').hidden = false; $('w-say').hidden = true; $('w-next').hidden = true;
+  try{ inp.focus(); }catch(e){}
+}
+function finishWritingQuestion(inputVal, skipped){
+  const it = wDeck[wIdx];
+  if(!it || $('w-input').disabled) return;
+  const ok = !skipped && normWrite(inputVal) === normWrite(it.w);
+  wRes.push({id:it.id, ok, given:String(inputVal||'').trim(), skipped:!!skipped, it});
+  const inp = $('w-input'); inp.disabled = true;
+  $('w-submit').hidden = true; $('w-skip').hidden = true;
+  const fb = $('w-feedback');
+  fb.hidden = false; fb.className = 'a-feedback ' + (ok ? 'ok' : 'bad');
+  fb.innerHTML = (ok ? '✓ 正确' : (skipped ? '— 已看答案' : '✗ 写错了')) + ` · 答案：<b>${esc(it.w)}</b><div class="a-ex"><span lang="en">${writeAnswerHtml(it.en, it.w)}</span><span>${esc(it.tr)}</span></div>`;
+  $('w-say').hidden = false;
+  $('w-next').hidden = false;
+  $('w-next').textContent = wIdx === wDeck.length - 1 ? '查看结果' : '下一题';
+}
+function nextWritingQuestion(){
+  if(!$('w-input').disabled) return;
+  if(wIdx >= wDeck.length - 1){ finishWritingQuiz(); return; }
+  wIdx++; renderWritingQuestion();
+  try{ window.scrollTo({top: Math.max(0, $('wquiz').getBoundingClientRect().top + (window.pageYOffset||0) - 8)}); }catch(e){}
+}
+function finishWritingQuiz(){
+  const total = wDeck.length, okN = wRes.filter(r => r.ok).length;
+  const wrong = wRes.filter(r => !r.ok).map(r => r.it);
+  window.__lastWriting = {total, ok:okN, wrong:wrong.map(x=>x.id)};
+  $('wquiz-main').hidden = true;
+  const sm = $('wquiz-summary'); sm.hidden = false;
+  sm.innerHTML = `<div class="view-head no-print"><button id="btn-wquiz-home2" class="back-btn" type="button" aria-label="返回首页">← 返回</button><span class="view-title">写作填空结果</span></div>
+    <div class="big" style="font-size:52px;font-weight:700;letter-spacing:-.03em;margin-top:8px;">${okN} / ${total}</div>
+    <p style="color:var(--sub);font-size:14px;line-height:1.65;margin:4px 0 12px;">答对 ${okN} / ${total} 题${wrong.length ? `，还有 ${wrong.length} 个表达需要再练。` : '，这一轮全部写对了。'}</p>
+    ${wrong.length ? `<div class="writing-list">${wrong.map(writeCardHtml).join('')}</div>` : ''}
+    <div class="a-btns" style="margin-top:14px;">
+      <button id="btn-wquiz-retry-wrong" class="primary" type="button" ${wrong.length ? '' : 'hidden'}>只练错题（${wrong.length}）</button>
+      <button id="btn-wquiz-again" class="ghost" type="button">再练一轮</button>
+      <button id="btn-wquiz-home" class="primary" type="button">返回首页</button>
+    </div>`;
+  const bind = (id, fn)=>{ const el=$(id); if(el) el.addEventListener('click', fn); };
+  bind('btn-wquiz-home2', exitToHome);
+  bind('btn-wquiz-home', exitToHome);
+  bind('btn-wquiz-again', startWritingQuiz);
+  bind('btn-wquiz-retry-wrong', ()=>{
+    if(!wrong.length) return;
+    wDeck = wrong.slice(); wIdx = 0; wRes = []; wDone = false;
+    $('wquiz-summary').hidden = true; $('wquiz-main').hidden = false; renderWritingQuestion();
+    window.scrollTo({top:0});
+  });
+  window.__writingSummary = {total, ok:okN, wrong:wrong.length};
+  window.scrollTo({top:0});
+}
+
 /* ---------- 页面初始化 ---------- */
 function refreshIntro(){
   const saved = loadSaved();
@@ -6239,7 +6829,7 @@ function refreshIntro(){
       const isWk = h.mode === 'weak';
       const isSc = h.mode === 'scene';
       const denom = (isRv || isFv || isDl || isWk || isSc) ? (h.attempted ?? 0) : (h.total || 100);
-      return `<div class="hist-line"><span>${fmtDate(h.ts)} · ${isRv ? '错题复习' : (isFv ? '收藏测试' : (isWk ? '弱项强化' : (isSc ? (h.level || '场景专项') : (isDr ? h.level : (isDl ? '每日一练' : '自测 · ' + h.level)))))}</span><span>${h.rate}% · 答对 ${h.correct}/${denom}</span></div>`;
+      return `<div class="hist-line"><span>${fmtDate(h.ts)} · ${isRv ? '错题复习' : (isFv ? '收藏测试' : (isWk ? (h.level || '弱项强化') : (isSc ? (h.level || '场景专项') : (isDr ? h.level : (isDl ? '每日一练' : '自测 · ' + h.level)))))}</span><span>${h.rate}% · 答对 ${h.correct}/${denom}</span></div>`;
     }).join('');
   }else{
     $('intro-history').hidden = true;
@@ -6275,7 +6865,29 @@ $('learn-say').addEventListener('click', ()=>{ if(learnDeck[learnIdx] !== undefi
 $('learn-say-ex').addEventListener('click', ()=>{ const q = QUESTIONS[learnDeck[learnIdx]]; if(q && q.en) speak(q.en); });
 $('btn-learn-more').addEventListener('click', startLearn);
 $('btn-learn-done').addEventListener('click', exitToHome);
-$('btn-again').addEventListener('click', ()=>{ if(mode === 'weak') startWeakQuiz(window.__weakIds || []); else if(mode === 'fav') startFavQuiz(); else if(mode === 'daily') startDaily(); else if(mode === 'scene') startScene(sceneId || 'daily'); else startNew(); });
+$('btn-again').addEventListener('click', ()=>{
+  if(mode === 'weak') startWeakQuiz(window.__weakIds || [], weakLimit, {label:weakLabel, kind:weakKind});
+  else if(mode === 'fav') startFavQuiz();
+  else if(mode === 'daily') startDaily();
+  else if(mode === 'scene') startScene(sceneId || 'daily');
+  else if(mode === 'drill' && drillLevel) startDrill(drillLevel, drillCount);
+  else startNew();
+});
+if($('q-feedback')) $('q-feedback').addEventListener('click', e=>{
+  const b = e.target && e.target.closest ? e.target.closest('button') : null;
+  if(!b) return;
+  if(b.hasAttribute('data-fb-uncertain')){
+    if(answers[cur] === null) return;
+    uncertainMarks[cur] = !uncertainMarks[cur];
+    renderQuestion();
+    return;
+  }
+  if(b.hasAttribute('data-fb-fav')){
+    const d = deck[cur]; if(!d) return;
+    toggleFav(d.qid);
+    renderQuestion();
+  }
+});
 $('btn-copy').addEventListener('click', copySummary);
 $('btn-csv').addEventListener('click', exportCSV);
 $('btn-print').addEventListener('click', ()=>window.print());
@@ -6602,16 +7214,44 @@ function renderReport(){
       }).join('');
     }
   }
+  if($('rep-rt-summary')){
+    const rs = reactionStats();
+    if(rs.total){
+      $('rep-rt-summary').innerHTML = `平均反应 <b>${rs.avg.toFixed(1)} 秒</b> · 正确但超过 ${SLOW_SEC} 秒或主动标记“不确定”的假会词 <b>${rs.slow}</b> 个`;
+    }else{
+      $('rep-rt-summary').textContent = '完成几轮练习后，这里会统计每题反应时间，并找出“答对了但反应慢 / 没把握”的假会词。';
+    }
+  }
+  const slowList = slowEntries(20);
+  window.__slowIds = slowList.map(e => e.id);
+  if($('rep-slow-list')){
+    if(!slowList.length){
+      $('rep-slow-list').innerHTML = '<p class="tiny" style="margin:0 0 4px;">暂时没有反应慢或标记不确定的词。</p>';
+    }else{
+      $('rep-slow-list').innerHTML = slowList.slice(0, 6).map(e=>{
+        const q = QUESTIONS[e.id];
+        return `<div class="rep-item rep-slow-item">
+          <span class="rep-slow-badge">${e.lastRt.toFixed(1)}s</span>
+          <div class="rep-main"><b lang="en">${esc(q.w)}</b> <span class="lv-tag lv-${q.l}">${q.l}</span><div class="rep-def">${esc(q.a[0])}</div></div>
+          <span class="rep-meta">犹豫 ${e.slow} 次<br>答对 ${e.ok}/${e.n}</span>
+        </div>`;
+      }).join('');
+    }
+  }
+  if($('btn-slow-start')){
+    $('btn-slow-start').disabled = !slowList.length;
+    $('btn-slow-start').textContent = slowList.length ? `专项练假会词（10 题）` : '暂无假会词';
+  }
   if($('rep-levels')){
     const rows = LEVELS.map(l=>{
       const x = lv.levels[l] || {a:0,c:0};
       const pct = x.a ? Math.round(x.c / x.a * 100) : 0;
       const right = x.a ? `${pct}% · ${x.c}/${x.a}` : '暂无练习';
-      return `<div class="bar-row" title="${l} 累计答对 ${x.c} / 作答 ${x.a}">
+      return `<button type="button" class="bar-row bar-btn" data-drill-level="${l}" title="点击抽 10 题 ${l} 专项">
         <span class="lv">${l}</span>
         <div class="track"><div class="fill lv-${l}" style="width:${x.a ? pct : 0}%"></div></div>
         <span class="pct">${right}</span>
-      </div>`;
+      </button>`;
     }).join('');
     $('rep-levels').innerHTML = rows;
   }
@@ -6634,11 +7274,11 @@ function renderReport(){
     }else{
       $('rep-pos').innerHTML = arr.map(x=>{
         const pct = Math.round(x.pct * 100);
-        return `<div class="bar-row" title="${esc(posLabel(x.k))} 答对 ${x.c} / 作答 ${x.a}">
+        return `<button type="button" class="bar-row bar-btn" data-drill-pos="${esc(x.k)}" title="点击抽 10 题 ${esc(posLabel(x.k))} 专项">
           <span class="lv">${esc(posLabel(x.k))}</span>
           <div class="track"><div class="fill" style="width:${pct}%"></div></div>
           <span class="pct">${pct}% · ${x.c}/${x.a}</span>
-        </div>`;
+        </button>`;
       }).join('');
     }
   }
@@ -6649,10 +7289,23 @@ function renderReport(){
   const rowHtml = (it, idx) => {
     const e = it.e, q = it.q;
     const dueTxt = (e.dueAt && e.dueAt > Date.now()) ? fmtDate(e.dueAt).slice(0,5) : '现在';
-    return `<div class="rep-item">
-      <span class="rep-rank">${idx+1}</span>
-      <div class="rep-main"><b lang="en">${esc(q.w)}</b> <span class="lv-tag lv-${q.l}">${q.l}</span><div class="rep-def">${esc(q.a[0])}</div></div>
-      <span class="rep-meta">错 ${e.wrong || 0} 次<br>档 ${e.box || 0}/4<br>${dueTxt}</span>
+    const favOn = getFav().indexOf(q.id) !== -1;
+    const exHtml = q.en ? `<div class="rv-ex"><div class="en" lang="en">${esc(q.en)}</div><div class="zh">${esc(q.zh || '')}</div></div>` : '';
+    return `<div class="rep-wrap">
+      <button type="button" class="rep-item rep-toggle" data-rep="${q.id}" aria-expanded="false">
+        <span class="rep-rank">${idx+1}</span>
+        <div class="rep-main"><b lang="en">${esc(q.w)}</b> <span class="lv-tag lv-${q.l}">${q.l}</span><div class="rep-def">${esc(q.a[0])}</div></div>
+        <span class="rep-meta">错 ${e.wrong || 0} 次<br>档 ${e.box || 0}/4<br>${dueTxt}</span>
+      </button>
+      <div class="rep-detail" id="rep-d-${q.id}" hidden>
+        <div class="rep-def" style="margin-top:2px;"><b>${esc(q.a[0])}</b></div>
+        ${exHtml}
+        <div class="rv-actions">
+          <button class="say-pill" type="button" data-rep-say="${esc(q.w)}">🔊 朗读</button>
+          ${q.en ? `<button class="say-pill" type="button" data-rep-say="${esc(q.en)}">🔊 读例句</button>` : ''}
+          <button class="say-pill" type="button" data-rep-fav="${q.id}">${favOn ? '★ 已收藏' : '☆ 收藏'}</button>
+        </div>
+      </div>
     </div>`;
   };
   if($('btn-weak-start')) $('btn-weak-start').disabled = !weakList.length;
@@ -6687,6 +7340,7 @@ function openTool(id, btnId){
     if(id === 'fav-card'){ if($('fav-list')) $('fav-list').hidden = true; if($('fav-mgmt')) $('fav-mgmt').hidden = true; }
     if(id === 'report-card') renderReport();
     if(id === 'scene-card') refreshSceneList();
+    if(id === 'sync-card') refreshSyncModeUI();
     try{ if(card.scrollIntoView) card.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){}
   }
 }
@@ -6859,6 +7513,11 @@ function buildSyncPayload(){
     if(h.active) o.active = h.active;
     if(h.listen) o.listen = h.listen;
     if(h.est) o.est = h.est;
+    if(h.avgRt) o.avgRt = h.avgRt;
+    if(h.slow) o.slow = h.slow;
+    if(h.flagged) o.flagged = h.flagged;
+    if(h.mix) o.mix = h.mix;
+    if(h.weakKind) o.weakKind = h.weakKind;
     return o;
   });
   return {
@@ -6877,16 +7536,146 @@ function buildSyncPayload(){
     study: getStudy(),
     levelstat: ensureLevelStats(),
     learn: getLearn(),
-    dailypin: {day: dayKey(Date.now()), ids: getDailyPin()}
+    dailypin: {day: dayKey(Date.now()), ids: getDailyPin()},
+    qstat: getQStat()
   };
 }
+const SYNC_APPS = ['oxford5000_v7','oxford5000_v6','oxford5000_v5','oxford5000_v4','oxford5000_v3'];
+function validSyncPayload(d){
+  if(!d || SYNC_APPS.indexOf(d.app) === -1) throw new Error('不是本工具导出的备份 / 同步数据');
+  return d;
+}
+function getSyncImportMode(){
+  const v = lsGet(KEYS.syncmode, 'merge');
+  return v === 'overwrite' ? 'overwrite' : 'merge';
+}
+function refreshSyncModeUI(){
+  syncImportMode = getSyncImportMode();
+  if($('sync-mode-merge')){ const on = syncImportMode === 'merge'; $('sync-mode-merge').classList.toggle('on', on); $('sync-mode-merge').setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  if($('sync-mode-overwrite')){ const on = syncImportMode === 'overwrite'; $('sync-mode-overwrite').classList.toggle('on', on); $('sync-mode-overwrite').setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  if($('sync-mode-hint')) $('sync-mode-hint').textContent = syncImportMode === 'merge'
+    ? '合并：保留本机数据，把对方的错题、收藏、历史和打卡补进来，不会互相覆盖。'
+    : '覆盖：用导入的数据整包替换本机数据（导入前会自动保留一份本机快照，可恢复）。';
+}
+function historySig(h){
+  return [h.ts || 0, h.mode || 'test', h.total || 0, h.correct || 0, h.rate || 0, h.level || '', h.drill || '', h.scene || ''].join('|');
+}
+function mergeSyncPayload(d){
+  validSyncPayload(d);
+  const added = {seen:0, fav:0, book:0, history:0, learn:0, slow:0};
+  // 已见词并集
+  const seen = new Set(getSeen());
+  const bSeen = seen.size;
+  (Array.isArray(d.seen) ? d.seen : []).forEach(id=>{ const n = Number(id); if(Number.isInteger(n) && QUESTIONS[n]) seen.add(n); });
+  added.seen = seen.size - bSeen;
+  lsSet(KEYS.seen, Array.from(seen));
+  // 收藏并集
+  const fav = new Set(getFav());
+  const bFav = fav.size;
+  (Array.isArray(d.fav) ? d.fav : []).forEach(id=>{ const n = Number(id); if(Number.isInteger(n) && QUESTIONS[n]) fav.add(n); });
+  added.fav = fav.size - bFav;
+  lsSet(KEYS.fav, Array.from(fav));
+  // 错题本：并集，重叠条目取“更难”的状态，避免丢错题
+  const book = getBook();
+  const bBook = Object.keys(book).length;
+  const inBook = (d.notebook && typeof d.notebook === 'object' && !Array.isArray(d.notebook)) ? d.notebook : {};
+  Object.keys(inBook).forEach(k=>{
+    const e = inBook[k];
+    if(!e || typeof e !== 'object') return;
+    const id = Number.isInteger(e.id) ? e.id : parseInt(k, 10);
+    if(!Number.isInteger(id) || !QUESTIONS[id]) return;
+    const inc = {id, box: Math.max(0, Math.min(4, parseInt(e.box, 10) || 0)), wrong: Math.max(0, parseInt(e.wrong, 10) || 0), right: Math.max(0, parseInt(e.right, 10) || 0), addedAt: Number(e.addedAt) || 0, lastAt: Number(e.lastAt) || 0, dueAt: Number(e.dueAt) || 0, uncertain: Math.max(0, parseInt(e.uncertain, 10) || 0)};
+    const cur = book[id];
+    if(!cur){ book[id] = inc; return; }
+    cur.box = Math.min(cur.box || 0, inc.box);
+    cur.wrong = Math.max(cur.wrong || 0, inc.wrong);
+    cur.right = Math.max(cur.right || 0, inc.right);
+    cur.uncertain = Math.max(cur.uncertain || 0, inc.uncertain);
+    const aAdd = cur.addedAt || inc.addedAt || Date.now(), iAdd = inc.addedAt || cur.addedAt || Date.now();
+    cur.addedAt = Math.min(aAdd, iAdd);
+    cur.lastAt = Math.max(cur.lastAt || 0, inc.lastAt);
+    const dueMin = Math.min(cur.dueAt || Infinity, inc.dueAt || Infinity);
+    cur.dueAt = Number.isFinite(dueMin) ? dueMin : 0;
+  });
+  added.book = Object.keys(book).length - bBook;
+  saveBook(book);
+  // 历史成绩：按签名去重合并
+  const hist = getHistory();
+  const sigs = new Set(hist.map(historySig));
+  const bHist = hist.length;
+  (Array.isArray(d.history) ? d.history : []).forEach(h=>{
+    if(!h || !Number.isFinite(Number(h.ts))) return;
+    const sig = historySig(h);
+    if(sigs.has(sig)) return;
+    sigs.add(sig); hist.push(Object.assign({}, h));
+  });
+  hist.sort((a,b)=>(b.ts||0)-(a.ts||0));
+  if(hist.length > 30) hist.length = 30;
+  added.history = Math.max(0, hist.length - bHist);
+  lsSet(KEYS.history, hist);
+  // 学习打卡：按天逐项取较大值，避免重复同步导致翻倍
+  lsSet(KEYS.study, mergeStudyLog(getStudy(), d.study || null));
+  // 等级 / 词性统计：逐项取较大值，避免覆盖已有练习
+  if(d.levelstat && typeof d.levelstat === 'object' && d.levelstat.levels){
+    const a = ensureLevelStats(), b = normalizeLevelStats(d.levelstat);
+    LEVELS.forEach(l=>{ a.levels[l].a = Math.max(a.levels[l].a, b.levels[l].a); a.levels[l].c = Math.max(a.levels[l].c, b.levels[l].c); });
+    ['word','phrase'].forEach(t=>{ if(b.types && b.types[t]){ a.types[t].a = Math.max(a.types[t].a, b.types[t].a); a.types[t].c = Math.max(a.types[t].c, b.types[t].c); } });
+    Object.keys(b.pos || {}).forEach(k=>{ if(!a.pos[k]) a.pos[k] = {a:0,c:0}; a.pos[k].a = Math.max(a.pos[k].a, b.pos[k].a); a.pos[k].c = Math.max(a.pos[k].c, b.pos[k].c); });
+    lsSet(KEYS.levelstat, a);
+  }
+  // 新词闪卡：并集，重叠取更难 / 更早复习的状态
+  const learn = getLearn();
+  const bLearn = Object.keys(learn).length;
+  const inLearn = (d.learn && typeof d.learn === 'object' && !Array.isArray(d.learn)) ? d.learn : {};
+  Object.keys(inLearn).forEach(k=>{
+    const e = inLearn[k];
+    if(!e || typeof e !== 'object') return;
+    const id = Number.isInteger(e.id) ? e.id : parseInt(k, 10);
+    if(!Number.isInteger(id) || !QUESTIONS[id]) return;
+    const inc = {id, box: Math.max(0, Math.min(5, parseInt(e.box, 10) || 0)), dueAt: Number(e.dueAt) || 0, lastAt: Number(e.lastAt) || 0, reps: Math.max(0, parseInt(e.reps, 10) || 0)};
+    const cur = learn[id];
+    if(!cur){ learn[id] = inc; return; }
+    cur.box = Math.min(cur.box || 0, inc.box);
+    const dueMin = Math.min(cur.dueAt || Infinity, inc.dueAt || Infinity);
+    cur.dueAt = Number.isFinite(dueMin) ? dueMin : 0;
+    cur.lastAt = Math.max(cur.lastAt || 0, inc.lastAt);
+    cur.reps = Math.max(cur.reps || 0, inc.reps);
+  });
+  added.learn = Object.keys(learn).length - bLearn;
+  saveLearn(learn);
+  // 反应时间统计：每个词取较新的记录
+  const qs = getQStat(), inQs = normalizeQStat(d.qstat);
+  let slowChanged = 0;
+  Object.keys(inQs).forEach(id=>{
+    if(!qs[id] || inQs[id].lastAt > qs[id].lastAt){ qs[id] = inQs[id]; slowChanged++; }
+  });
+  added.slow = slowChanged;
+  saveQStat(qs);
+  // 今日置顶：本机没有且对方是今天的才补入
+  if(!getDailyPin().length && d.dailypin && d.dailypin.day === dayKey(Date.now()) && Array.isArray(d.dailypin.ids)){
+    setDailyPin(d.dailypin.ids.map(Number).filter(id => QUESTIONS[id]));
+  }
+  // 不覆盖本机设置和未完成进度
+  refreshIntro(); refreshBookUI(); refreshFavUI();
+  if(typeof refreshBackupUI === 'function') refreshBackupUI();
+  if($('report-card') && !$('report-card').hidden) renderReport();
+  if($('scene-card') && !$('scene-card').hidden) refreshSceneList();
+  if($('writing-card') && !$('writing-card').hidden) renderWritingList();
+  return {added};
+}
+function applySmartSync(d, skipConfirm){
+  validSyncPayload(d);
+  if(getSyncImportMode() === 'overwrite') return {ok: applySyncPayload(d, skipConfirm), merged: false};
+  const r = mergeSyncPayload(d);
+  return {ok: true, merged: true, added: r.added};
+}
 function applySyncPayload(d, skipConfirm){
-  if(!d || ['oxford5000_v7','oxford5000_v6','oxford5000_v5','oxford5000_v4','oxford5000_v3'].indexOf(d.app) === -1) throw new Error('不是本工具导出的备份 / 同步数据');
+  validSyncPayload(d);
   const nHist = Array.isArray(d.history) ? d.history.length : 0;
   const nBook = (d.notebook && typeof d.notebook === 'object' && !Array.isArray(d.notebook)) ? Object.keys(d.notebook).length : 0;
   const nSeen = Array.isArray(d.seen) ? d.seen.length : 0;
   const nFav = Array.isArray(d.fav) ? d.fav.length : 0;
-  if(!skipConfirm && !confirm(`确认导入？将覆盖当前本机数据（历史 ${nHist} 条、错题本 ${nBook} 个词、收藏 ${nFav} 个、已见词 ${nSeen} 个）。`)) return false;
+  if(!skipConfirm && !confirm(`确认覆盖导入？将用对方数据替换当前本机数据（对方：历史 ${nHist} 条、错题本 ${nBook} 个词、收藏 ${nFav} 个、已见词 ${nSeen} 个）。`)) return false;
   lsSet(KEYS.seen, Array.isArray(d.seen) ? d.seen : []);
   lsSet(KEYS.history, Array.isArray(d.history) ? d.history : []);
   lsSet(KEYS.notebook, (d.notebook && typeof d.notebook === 'object' && !Array.isArray(d.notebook)) ? d.notebook : {});
@@ -6904,6 +7693,7 @@ function applySyncPayload(d, skipConfirm){
     });
     lsSet(KEYS.learn, cleanLearn);
   }else lsDel(KEYS.learn);
+  if(d.qstat && typeof d.qstat === 'object' && !Array.isArray(d.qstat)) lsSet(KEYS.qstat, normalizeQStat(d.qstat)); else lsDel(KEYS.qstat);
   if(d.dailypin && typeof d.dailypin === 'object' && d.dailypin.day === dayKey(Date.now()) && Array.isArray(d.dailypin.ids)){
     setDailyPin(d.dailypin.ids.map(Number));
   }else lsDel(KEYS.dailypin);
@@ -7106,9 +7896,14 @@ async function cloudPullManual(){
     setSyncStatus('正在解析离线同步码…');
     try{
       const data = await decodeSyncData(p.packed);
-      const ok = applySyncPayload(data, false);
-      if(ok){ setSyncStatus('已从离线同步码导入 ✓'); alert('同步完成'); }
-      else setSyncStatus('已取消同步。');
+      const res = applySmartSync(data, false);
+      if(res.ok){
+        if(res.merged){
+          const a = res.added || {};
+          setSyncStatus(`已合并离线同步码 ✓（新增错题 ${a.book || 0}、收藏 ${a.fav || 0}、历史 ${a.history || 0} 条）`);
+          alert(`合并完成：新增错题 ${a.book || 0} 个、收藏 ${a.fav || 0} 个、历史 ${a.history || 0} 条。`);
+        }else{ setSyncStatus('已从离线同步码覆盖导入 ✓'); alert('同步完成'); }
+      }else setSyncStatus('已取消同步。');
     }catch(err){
       setSyncStatus('离线同步码解析失败：' + err.message);
     }
@@ -7120,9 +7915,14 @@ async function cloudPullManual(){
   setSyncStatus('正在从云端拉取…');
   try{
     const data = await cloudPull(topic);
-    const ok = applySyncPayload(data, false);
-    if(ok){ setSyncStatus('已从云端同步 ✓（同步码：' + topic + '）'); alert('同步完成'); }
-    else setSyncStatus('已取消同步。');
+    const res = applySmartSync(data, false);
+    if(res.ok){
+      if(res.merged){
+        const a = res.added || {};
+        setSyncStatus(`已从云端合并 ✓（同步码：${topic} · 新增错题 ${a.book || 0}、收藏 ${a.fav || 0}、历史 ${a.history || 0} 条）`);
+        alert(`合并完成：新增错题 ${a.book || 0} 个、收藏 ${a.fav || 0} 个、历史 ${a.history || 0} 条。`);
+      }else{ setSyncStatus('已从云端覆盖同步 ✓（同步码：' + topic + '）'); alert('同步完成'); }
+    }else setSyncStatus('已取消同步。');
   }catch(err){
     setSyncStatus('拉取失败：' + err.message);
   }
@@ -7196,8 +7996,13 @@ async function handleSyncHash(){
     setSyncStatus('检测到离线同步二维码数据，正在导入…');
     try{
       const data = await decodeSyncData(packed);
-      const ok = applySyncPayload(data, localEmpty);
-      if(ok) setSyncStatus('已通过离线二维码同步 ✓（无需联网）');
+      const res = applySmartSync(data, localEmpty);
+      if(res.ok){
+        if(res.merged){
+          const a = res.added || {};
+          setSyncStatus(`已通过离线二维码合并 ✓（无需联网 · 新增错题 ${a.book || 0}、收藏 ${a.fav || 0}、历史 ${a.history || 0} 条）`);
+        }else setSyncStatus('已通过离线二维码覆盖导入 ✓（无需联网）');
+      }
       clearSyncHash();
     }catch(err){
       setSyncStatus('离线同步数据解析失败：' + err.message + '。可在手机上重新扫码，或让电脑端点"分享 / 发给手机"发链接。');
@@ -7213,8 +8018,13 @@ async function handleSyncHash(){
   setSyncStatus('检测到同步链接，正在从云端拉取数据…');
   try{
     const data = await cloudPull(topic);
-    const ok = applySyncPayload(data, localEmpty);
-    if(ok) setSyncStatus('已从云端同步 ✓（同步码：' + topic + '）');
+    const res = applySmartSync(data, localEmpty);
+    if(res.ok){
+      if(res.merged){
+        const a = res.added || {};
+        setSyncStatus(`已从云端合并 ✓（同步码：${topic} · 新增错题 ${a.book || 0}、收藏 ${a.fav || 0}、历史 ${a.history || 0} 条）`);
+      }else setSyncStatus('已从云端覆盖同步 ✓（同步码：' + topic + '）');
+    }
     clearSyncHash();
   }catch(err){
     setSyncStatus('自动同步失败：' + err.message + '。可以在下方手动点"导入 / 从云端拉取"重试。');
@@ -7225,10 +8035,11 @@ async function handleSyncHash(){
 function wipeAll(){
   if(!confirm('确定清空全部数据？将删除历史成绩、错题本、已做过的题和主题设置，不可恢复。')) return;
   if(!confirm('再次确认：真的要全部清空吗？')) return;
-  ['progress','seen','history','autonext','notebook','theme','len','fav','sync','relay','study','goal','accent','rate','levelstat','lastbackup','lastexport','learn','dailypin'].forEach(k=>{ try{ lsDel(KEYS[k]); }catch(e){} });
+  ['progress','seen','history','autonext','notebook','theme','len','fav','sync','relay','study','goal','accent','rate','levelstat','lastbackup','lastexport','learn','dailypin','qstat'].forEach(k=>{ try{ lsDel(KEYS[k]); }catch(e){} });
   testLen = 100; dailyGoal = 20; ttsAccent = 'us'; ttsRate = 1;
   hiddenAt = 0; finished = true; sceneId = null; reportRange = 14;
-  ['quiz','result','active','listen','cloze','learn'].forEach(id=>{ const el = $(id); if(el) el.hidden = true; });
+  ['quiz','result','active','listen','cloze','learn','wquiz'].forEach(id=>{ const el = $(id); if(el) el.hidden = true; });
+  wDeck = []; wIdx = 0; wRes = []; wDone = false;
   hideToolPanels();
   if($('quiz-sticky')) $('quiz-sticky').hidden = true;
   if($('cloze-sticky')) $('cloze-sticky').hidden = true;
@@ -7319,11 +8130,70 @@ $('btn-open-fav').addEventListener('click', ()=>openTool('fav-card','btn-open-fa
 $('btn-open-sync').addEventListener('click', ()=>openTool('sync-card','btn-open-sync'));
 $('btn-open-report').addEventListener('click', ()=>openTool('report-card','btn-open-report'));
 $('btn-open-scene').addEventListener('click', ()=>openTool('scene-card','btn-open-scene'));
+$('btn-open-writing').addEventListener('click', ()=>{ const c = $('writing-card'); if(c && !c.hidden) closeWritingCard(); else openWritingCard(); });
 $('btn-book-close').addEventListener('click', ()=>closeTool('book-card','btn-open-book'));
 $('btn-fav-close').addEventListener('click', ()=>closeTool('fav-card','btn-open-fav'));
 $('btn-sync-close').addEventListener('click', ()=>closeTool('sync-card','btn-open-sync'));
 $('btn-report-close').addEventListener('click', ()=>closeTool('report-card','btn-open-report'));
 $('btn-scene-close').addEventListener('click', ()=>closeTool('scene-card','btn-open-scene'));
+/* v26：学习报告可点击 + 列表展开 + 写作高分 + 同步合并 */
+if($('report-card')) $('report-card').addEventListener('click', e=>{
+  const t = e.target;
+  if(!t || !t.closest) return;
+  const lvBtn = t.closest('[data-drill-level]');
+  if(lvBtn){ startDrill(lvBtn.getAttribute('data-drill-level'), 10); return; }
+  const posBtn = t.closest('[data-drill-pos]');
+  if(posBtn){ startPosDrill(posBtn.getAttribute('data-drill-pos')); return; }
+  const repSay = t.closest('[data-rep-say]');
+  if(repSay){ speak(repSay.getAttribute('data-rep-say')); return; }
+  const repFav = t.closest('[data-rep-fav]');
+  if(repFav){
+    const id = parseInt(repFav.getAttribute('data-rep-fav'), 10);
+    if(!Number.isInteger(id)) return;
+    toggleFav(id);
+    const on = getFav().indexOf(id) !== -1;
+    repFav.textContent = on ? '★ 已收藏' : '☆ 收藏';
+    return;
+  }
+  const toggle = t.closest('.rep-toggle');
+  if(toggle){
+    const id = toggle.getAttribute('data-rep');
+    const box = $('rep-d-' + id);
+    if(!box) return;
+    const open = box.hidden;
+    box.hidden = !open;
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+});
+if($('btn-slow-start')) $('btn-slow-start').addEventListener('click', ()=>{ if(!$('btn-slow-start').disabled) startSlowDrill(); });
+if($('sync-mode-merge')) $('sync-mode-merge').addEventListener('click', ()=>{ lsSet(KEYS.syncmode, 'merge'); refreshSyncModeUI(); });
+if($('sync-mode-overwrite')) $('sync-mode-overwrite').addEventListener('click', ()=>{ lsSet(KEYS.syncmode, 'overwrite'); refreshSyncModeUI(); });
+if($('btn-writing-close')) $('btn-writing-close').addEventListener('click', closeWritingCard);
+if($('btn-writing-quiz')) $('btn-writing-quiz').addEventListener('click', startWritingQuiz);
+if($('btn-writing-more')) $('btn-writing-more').addEventListener('click', ()=>{ writingShown += 10; renderWritingList(); });
+if($('writing-tags')) $('writing-tags').addEventListener('click', e=>{
+  const b = e.target && e.target.closest ? e.target.closest('[data-wg]') : null;
+  if(!b) return;
+  const g = b.getAttribute('data-wg');
+  if(g !== 'all' && !WRITING_GROUPS[g]) return;
+  writingFilter = g; writingShown = 10;
+  refreshWritingTags(); renderWritingList();
+});
+if($('writing-list')) $('writing-list').addEventListener('click', e=>{
+  const b = e.target && e.target.closest ? e.target.closest('[data-say]') : null;
+  if(b) speak(b.getAttribute('data-say'));
+});
+if($('btn-wquiz-back')) $('btn-wquiz-back').addEventListener('click', exitToHome);
+if($('w-submit')) $('w-submit').addEventListener('click', ()=>finishWritingQuestion($('w-input').value, false));
+if($('w-skip')) $('w-skip').addEventListener('click', ()=>finishWritingQuestion('', true));
+if($('w-next')) $('w-next').addEventListener('click', nextWritingQuestion);
+if($('w-say')) $('w-say').addEventListener('click', ()=>{ const it = wDeck[wIdx]; if(it) speak(it.en); });
+if($('w-input')) $('w-input').addEventListener('keydown', e=>{
+  if(e.key === 'Enter'){
+    e.preventDefault();
+    if($('w-input').disabled) nextWritingQuestion(); else finishWritingQuestion($('w-input').value, false);
+  }
+});
 /* v25：场景专项与报告时间范围 */
 if($('scene-list')) $('scene-list').addEventListener('click', e=>{
   const b = e.target && e.target.closest ? e.target.closest('.scene-btn') : null;
@@ -7353,7 +8223,7 @@ if($('btn-tts-test')) $('btn-tts-test').addEventListener('click', ()=>{
 });
 try{ if(window.speechSynthesis && window.speechSynthesis.addEventListener){ window.speechSynthesis.addEventListener('voiceschanged', refreshTtsStatus); } }catch(e){}
 /* v6：专项强化 / 收藏夹 / 云同步 */
-$('btn-drill').addEventListener('click', ()=>{ const lv = window.__weakestLevel || drillLevel; if(lv) startDrill(lv); });
+$('btn-drill').addEventListener('click', ()=>{ const lv = window.__weakestLevel || drillLevel; if(lv) startDrill(lv, mode === 'drill' ? drillCount : 20); });
 $('btn-fav-list').addEventListener('click', ()=>{
   const p = $('fav-list'), m = $('fav-mgmt');
   const open = p.hidden;
@@ -7631,6 +8501,7 @@ ttsAccent = lsGet(KEYS.accent, 'us') === 'uk' ? 'uk' : 'us';
 ttsRate = [0.8,1,1.2].indexOf(Number(lsGet(KEYS.rate, 1))) !== -1 ? Number(lsGet(KEYS.rate, 1)) : 1;
 initTheme();
 refreshTtsUI();
+refreshSyncModeUI();
 syncAutoChk();
 refreshLenUI();
 refreshIntro();
