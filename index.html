@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="牛津 5000 词汇与短语掌握率自测卷：5,259 词 + 750 个 Oxford 官方短语、50 / 100 题可选、CEFR 分级掌握率与置信区间、学习总览、错题本间隔复习、短语填空、收藏夹专项测试、词库筛选排序、离线二维码同步，支持安装到主屏幕离线使用。">
+<meta name="description" content="牛津 5000 词汇与短语掌握率自测卷：5,259 词 + 750 个 Oxford 官方短语、50 / 100 题可选、CEFR 分级掌握率与置信区间、学习报告与趋势、场景专项练习、新词闪卡、错题本间隔复习、短语填空、收藏夹专项测试、词库筛选排序、离线二维码同步，支持安装到主屏幕离线使用。">
 <meta name="theme-color" content="#0071e3" id="meta-theme">
-<link rel="manifest" href="./manifest.webmanifest?v=24">
+<link rel="manifest" href="./manifest.webmanifest?v=25">
 <link rel="icon" type="image/png" sizes="180x180" href="./icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="牛津5000自测">
-<title>牛津 5000 词汇掌握度自测 v24</title>
+<title>牛津 5000 词汇掌握度自测 v25</title>
 <style>
   /* ===== v9：Apple 风格简洁主题（浅灰底 / 白卡片 / 蓝色胶囊按钮 / 变量化深色模式） ===== */
   :root{
@@ -630,6 +630,51 @@
     .quiz-sticky[hidden]{display:none !important;}
     #quiz.sticky-on,#cloze.sticky-on{padding-bottom:82px;}
   }
+  /* v25 学习报告与趋势 / 场景专项 / 发音状态 */
+  .tool-bar #btn-open-scene{flex:1 1 100%;}
+  .rep-trend-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;flex-wrap:wrap;}
+  .rep-trend-head .rep-sub{margin:0;}
+  .rep-range{display:inline-flex;gap:2px;padding:2px;border-radius:999px;background:var(--line-soft);}
+  .rep-range .blv-btn{border:none;background:transparent;box-shadow:none;border-radius:999px;padding:4px 10px;font-size:11.5px;min-height:28px;color:var(--sub);justify-content:center;font-weight:500;}
+  .rep-range .blv-btn.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12);}
+  .rep-summary{font-size:12.5px;color:var(--sub);line-height:1.55;margin:8px 0 4px;}
+  .rep-summary b{color:var(--ink);font-weight:600;}
+  .trend-chart{display:flex;align-items:flex-end;gap:4px;height:116px;margin:8px 0 2px;padding:6px 2px 0;overflow:hidden;}
+  .tr-col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%;}
+  .tr-track{width:100%;max-width:22px;height:78px;display:flex;flex-direction:column;justify-content:flex-end;gap:1px;}
+  .tr-seg{border-radius:4px;min-height:0;transition:height .2s;}
+  .tr-ans{background:var(--accent);opacity:.82;}
+  .tr-learn{background:#34c759;opacity:.85;}
+  .tr-zero{height:3px !important;background:var(--line-soft);border-radius:4px;}
+  .tr-x{font-size:9.5px;color:var(--mute);white-space:nowrap;line-height:1.2;}
+  .tr-col.today .tr-x{color:var(--ink);font-weight:600;}
+  .rep-legend{display:flex;gap:12px;align-items:center;font-size:11px;color:var(--sub);margin-top:2px;}
+  .rep-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:-1px;}
+  .rep-legend .lg-ans{background:var(--accent);opacity:.82;}
+  .rep-legend .lg-learn{background:#34c759;opacity:.85;}
+  .rep-tests{display:flex;flex-direction:column;gap:6px;margin-top:6px;}
+  .rep-test-line{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--sub);padding:7px 10px;border-radius:10px;background:var(--field);}
+  .rep-test-line b{color:var(--ink);font-weight:600;}
+  .rep-test-line .up{color:var(--ok);}
+  .rep-test-line .down{color:var(--bad);}
+  .scene-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
+  .scene-btn{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:13px 12px;border:1px solid var(--line-soft);border-radius:14px;background:var(--field);color:var(--ink);font-family:inherit;cursor:pointer;min-height:94px;-webkit-tap-highlight-color:transparent;}
+  .scene-btn:active{transform:scale(.985);}
+  .scene-btn .scene-name{font-size:15px;font-weight:600;letter-spacing:-.01em;}
+  .scene-btn .scene-desc{font-size:11.5px;color:var(--sub);line-height:1.45;}
+  .scene-btn .scene-meta{font-size:11px;color:var(--mute);margin-top:auto;line-height:1.3;}
+  .scene-btn:disabled{opacity:.45;cursor:default;}
+  @media (max-width:420px){
+    .scene-grid{gap:8px;}
+    .scene-btn{padding:12px 10px;}
+    .trend-chart{gap:3px;}
+    .tr-x{font-size:8.5px;}
+  }
+  .tts-status{font-size:12px;color:var(--sub);line-height:1.5;margin:8px 0 0;}
+  .tts-status.ok{color:var(--ok);}
+  .tts-status.warn{color:var(--warn);}
+  .tts-test-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;}
+  .tts-test-row .tiny{margin:0;}
   @media print{
     body{background:#fff;}
     .wrap{max-width:100%;padding:0;}
@@ -676,7 +721,8 @@
       <button id="btn-open-sync" class="ghost sm" type="button" aria-expanded="false" aria-controls="sync-card">同步到手机</button>
       <button id="btn-browse" class="ghost sm" type="button" aria-expanded="false" aria-controls="browse-card">浏览词库</button>
       <button id="btn-open-cloze" class="ghost sm" type="button">短语填空</button>
-      <button id="btn-open-report" class="ghost sm" type="button" aria-expanded="false" aria-controls="report-card">弱项报告</button>
+      <button id="btn-open-report" class="ghost sm" type="button" aria-expanded="false" aria-controls="report-card">学习报告</button>
+      <button id="btn-open-scene" class="ghost sm" type="button" aria-expanded="false" aria-controls="scene-card">场景专项 · 按目标练习</button>
     </div>
 
     <div id="study-overview" class="study-box">
@@ -747,13 +793,18 @@
           <button id="tts-rate-12" class="blv-btn" type="button" data-rate="1.2">1.2×</button>
         </div>
       </div>
-      <p class="tiny" style="margin:8px 0 0;">单词与例句均在线发音，不依赖手机系统朗读；听过的内容会复用已加载音频，点选口音 / 语速会试读“example”。</p>
+      <p class="tiny" style="margin:8px 0 0;">单词与例句优先使用在线发音；断网或在线音频失败时自动改用设备自带的英语朗读，设置里可查看当前状态并测试。</p>
+      <div class="tts-test-row no-print">
+        <button id="btn-tts-test" class="ghost sm" type="button">测试发音</button>
+        <span id="tts-status" class="tts-status" role="status" aria-live="polite">正在检测发音方式…</span>
+      </div>
     </details>
 
     <details id="guide" class="more-box">
       <summary>玩法说明与更新日志</summary>
-      <p class="tiny"><b>v24 更新：</b>① 今日任务新增「学新词」闪卡：每次 10 个，先回忆再看释义 / 例句 / 发音，按认识 / 模糊 / 不认识安排 1 → 3 → 7 → 15 → 30 天回顾，不认识的自动进错题本；② 答题即时反馈：选完直接显示对错、正确答案与例句，底部固定「下一题 / 提交答卷」按钮，手机上不用再滚动；自动跳题改为「答对自动下一题」，答错或不认识会停下来等你看反馈；③ 错题本和收藏夹支持搜索、按等级 / 类型筛选、只看到期、复选批量管理：错题可批量标为已掌握，收藏可批量移除或一键加入今日任务。v23 更新：① 词库压缩内嵌，首次打开更快；② 学习计划：本周打卡、最长连续天数、今天该复习的词预览；③ 弱项报告新增单词 / 短语拆分、词性弱项和最该先背的 50 条清单；④ 备份增强：记录上次导出时间，导入前自动保留一份可恢复快照；⑤ PWA 快捷入口（每日一练 / 错题复习 / 弱项报告），检测到更新只在顶部提示，不再自动刷新打断答题，增加离线可用状态与安装入口，安装后自动隐藏；⑥ 弱项强化支持 50 词冲刺。v22：修复 PWA 安装清单（改用绝对地址和内嵌图标），在 Chrome 里可以正常安装成独立应用。v21：答题、复习、拼写、听音、短语填空和结果页都加了「← 返回」按钮，手机返回手势也能回到首页；自测与错题复习进度会自动保存，可随时点「继续答题」。v20：① 新增「弱项报告」：按等级看累计正确率、近 7 / 30 天正确率，自动列出最需要巩固的 20 条并可一键强化。② 词库新增「已练过」筛选。③ 发布新版本时页面会提示刷新，减少旧缓存带来的问题。v19：修复整句朗读被在线接口拦截的问题（页面不再携带来源地址，朗读音频可正常加载）。v18：修复短语填空「听整句」没有声音的问题（在线阅读接口的美音参数改用 en，英音仍用 uk）。v17：① 新增「短语填空」：从例句里挖掉短语骨架，给出中文释义和首字母提示，练习把短语写进具体语境；答错的短语自动进入错题本。② 错题本间隔升级为 1 → 3 → 7 → 15 天，连续答对 5 次毕业。③ 词库与结果页的例句译文默认遮住，点「显示译文」再看，避免一眼看到答案。v16：牛津官网 Oxford Phrase List 的 <b>750 个常用短语（A1–C1）</b>全部收录：每条都配中文释义、精选日常 / 写作例句与翻译、同等级干扰项，可像单词一样参与自测、专项强化、每日一练、错题本、收藏夹和朗读；词库新增「单词 / 短语」筛选。v15：① 干扰项改为同词性、同等级，优先近义 / 形近；② A1–A2 的 1,602 个常用词补齐日常例句，全库 5,259 词均有例句与翻译；③ 首页新增「今日任务」——每日目标 10/20/30/50 题、到期错题一键复习、每日一练；④ 设置里新增美音 / 英音与 0.8× / 1.0× / 1.2× 语速，听过的发音会缓存复用。v14：在线发音修复；v13：B1–C1 全量例句。</p>
+      <p class="tiny"><b>v25 更新：</b>① 学习报告升级：新增近 7 / 14 / 30 天学习趋势（每日答题 + 学新词堆叠柱状图）、学习天数 / 正确率阶段对比和历次自测成绩变化；② 发音离线兜底：断网或在线音频失败时自动改用设备系统英语朗读，设置里显示当前发音方式并可点「测试发音」；③ 新增「场景专项」：旅行出行、职场商务、日常口语、学术写作、健康医疗、科技网络、环境社会、情感沟通 8 个主题，每轮 20 题、优先抽没练过的词条。v24 更新：① 今日任务新增「学新词」闪卡：每次 10 个，先回忆再看释义 / 例句 / 发音，按认识 / 模糊 / 不认识安排 1 → 3 → 7 → 15 → 30 天回顾，不认识的自动进错题本；② 答题即时反馈：选完直接显示对错、正确答案与例句，底部固定「下一题 / 提交答卷」按钮，手机上不用再滚动；自动跳题改为「答对自动下一题」，答错或不认识会停下来等你看反馈；③ 错题本和收藏夹支持搜索、按等级 / 类型筛选、只看到期、复选批量管理：错题可批量标为已掌握，收藏可批量移除或一键加入今日任务。v23 更新：① 词库压缩内嵌，首次打开更快；② 学习计划：本周打卡、最长连续天数、今天该复习的词预览；③ 弱项报告新增单词 / 短语拆分、词性弱项和最该先背的 50 条清单；④ 备份增强：记录上次导出时间，导入前自动保留一份可恢复快照；⑤ PWA 快捷入口（每日一练 / 错题复习 / 弱项报告），检测到更新只在顶部提示，不再自动刷新打断答题，增加离线可用状态与安装入口，安装后自动隐藏；⑥ 弱项强化支持 50 词冲刺。v22：修复 PWA 安装清单（改用绝对地址和内嵌图标），在 Chrome 里可以正常安装成独立应用。v21：答题、复习、拼写、听音、短语填空和结果页都加了「← 返回」按钮，手机返回手势也能回到首页；自测与错题复习进度会自动保存，可随时点「继续答题」。v20：① 新增「弱项报告」：按等级看累计正确率、近 7 / 30 天正确率，自动列出最需要巩固的 20 条并可一键强化。② 词库新增「已练过」筛选。③ 发布新版本时页面会提示刷新，减少旧缓存带来的问题。v19：修复整句朗读被在线接口拦截的问题（页面不再携带来源地址，朗读音频可正常加载）。v18：修复短语填空「听整句」没有声音的问题（在线阅读接口的美音参数改用 en，英音仍用 uk）。v17：① 新增「短语填空」：从例句里挖掉短语骨架，给出中文释义和首字母提示，练习把短语写进具体语境；答错的短语自动进入错题本。② 错题本间隔升级为 1 → 3 → 7 → 15 天，连续答对 5 次毕业。③ 词库与结果页的例句译文默认遮住，点「显示译文」再看，避免一眼看到答案。v16：牛津官网 Oxford Phrase List 的 <b>750 个常用短语（A1–C1）</b>全部收录：每条都配中文释义、精选日常 / 写作例句与翻译、同等级干扰项，可像单词一样参与自测、专项强化、每日一练、错题本、收藏夹和朗读；词库新增「单词 / 短语」筛选。v15：① 干扰项改为同词性、同等级，优先近义 / 形近；② A1–A2 的 1,602 个常用词补齐日常例句，全库 5,259 词均有例句与翻译；③ 首页新增「今日任务」——每日目标 10/20/30/50 题、到期错题一键复习、每日一练；④ 设置里新增美音 / 英音与 0.8× / 1.0× / 1.2× 语速，听过的发音会缓存复用。v14：在线发音修复；v13：B1–C1 全量例句。</p>
       <ul class="rules">
+        <li><b>v25 学习报告 / 离线发音 / 场景专项：</b>首页点「学习报告」可看学习趋势：选 7 / 14 / 30 天，柱状图蓝色是答题量、绿色是学新词量，上方汇总学习天数、答题数、正确率与较前一段的变化；下方还列出最近 5 次标准自测成绩和涨跌。设置里点「测试发音」可检查当前发音方式：在线优先用单词 / 例句音频，断网或在线加载失败时自动改用设备自带的系统英语朗读，并显示离线状态。首页工具区点「场景专项 · 按目标练习」，可按旅行出行、职场商务、日常口语、学术写作、健康医疗、科技网络、环境社会、情感沟通 8 个主题各练 20 题，优先抽没练过的词条，答错自动进错题本。</li>
         <li><b>v24 新词闪卡与答题体验：</b>首页「今日任务」里点「学新词（10）」，每次学 10 个没学过的新词或到期闪卡；点「显示释义与例句」后按认识 / 模糊 / 不认识评分，认识的按 1 → 3 → 7 → 15 → 30 天回顾，模糊和不认识的 1 天后再次出现，不认识的会同步加入错题本。答题页现在选完立刻看到对错、正确答案和例句；已答题目底部固定「下一题 / 提交答卷」，在手机上不用滚动就能继续；「答对自动下一题」默认开启，答错或不认识不会自动跳题，方便把反馈看完。错题本和收藏夹列表增加搜索、等级 / 类型筛选（错题本还可只看到期）与复选批量管理：错题可批量标为已掌握移出错题本；收藏可批量移除，或一键加入今日任务（当天的每日一练会优先出现这些词）。</li>
         <li><b>v23 学习计划与 PWA：</b>今日任务下新增本周打卡进度与「今天该复习」预览；弱项报告可按单词 / 短语和词性查看正确率，并列出最该先背的 50 条（可做 50 词冲刺）。更新改为顶部提示，不再自动刷新；设置里可检查更新、查看离线缓存状态和安装到桌面。长按桌面图标的 3 个快捷入口需要 Chrome 通过「安装应用」生成 PWA 图标；如果旧图标是在旧版本安装的，卸载后重新安装一次即可出现。manifest 改为网络优先读取，保证快捷入口能随版本刷新；应用已打开时也会响应快捷入口。</li>
         <li><b>v22 PWA 安装修复：</b>修正 iOS / Android 主屏幕安装所用的应用清单地址与图标，安装后从桌面图标打开为全屏独立窗口。</li>
@@ -791,7 +842,7 @@
   <!-- ===== 视图：弱项报告 ===== -->
   <section id="report-card" class="card tool-card" hidden>
     <div class="panel-head">
-      <span class="eyebrow" style="margin-bottom:0;">弱项报告 · 学习分析</span>
+      <span class="eyebrow" style="margin-bottom:0;">学习报告 · 掌握趋势</span>
       <button id="btn-report-close" class="ghost sm" type="button">收起</button>
     </div>
     <div class="book-stats">
@@ -800,6 +851,20 @@
       <div class="fact"><b id="rep-total">0</b><span>累计练习</span></div>
       <div class="fact"><b id="rep-weak">—</b><span>最弱等级</span></div>
     </div>
+    <div class="rep-trend-head">
+      <span class="rep-sub">学习趋势 · 每日练习量</span>
+      <div class="rep-range" role="group" aria-label="趋势时间范围">
+        <button id="rep-range-7" class="blv-btn" type="button" data-range="7">7 天</button>
+        <button id="rep-range-14" class="blv-btn on" type="button" data-range="14" aria-pressed="true">14 天</button>
+        <button id="rep-range-30" class="blv-btn" type="button" data-range="30">30 天</button>
+      </div>
+    </div>
+    <p id="rep-summary" class="rep-summary"></p>
+    <div id="rep-trend" class="trend-chart" role="img" aria-label="每日学习量趋势"></div>
+    <div class="rep-legend"><span><i class="lg-ans"></i>答题</span><span><i class="lg-learn"></i>学新词</span></div>
+    <div class="rep-sub">历次自测成绩</div>
+    <div id="rep-tests" class="rep-tests"></div>
+    <div class="rep-sub">等级正确率</div>
     <div id="rep-levels" class="rep-levels"></div>
     <div class="rep-sub">单词 / 短语</div>
     <div id="rep-types" class="rep-split"></div>
@@ -814,6 +879,16 @@
     </div>
     <p id="rep-weak-hint" class="tiny" style="margin:0 0 6px;"></p>
     <div id="rep-weak-list"></div>
+  </section>
+
+  <!-- ===== 视图：场景专项 ===== -->
+  <section id="scene-card" class="card tool-card" hidden>
+    <div class="panel-head">
+      <span class="eyebrow" style="margin-bottom:0;">场景专项 · 按目标练习</span>
+      <button id="btn-scene-close" class="ghost sm" type="button">收起</button>
+    </div>
+    <p class="lead compact-lead">选一个目标场景，每轮 20 题；优先抽没练过的词和短语，答错的自动进入错题本。</p>
+    <div id="scene-list" class="scene-grid"></div>
   </section>
 
   <!-- ===== 视图：错题本 ===== -->
@@ -3590,12 +3665,56 @@ QUESTIONS.forEach((q,i)=>q.id = i);
 const POOL = {};
 LEVELS.forEach(l => POOL[l] = QUESTIONS.filter(q=>q.l===l).map(q=>q.id));
 
+/* v25：按目标 / 场景专项练习（用主释义关键词 + 英文词形匹配，纯本地生成词池） */
+const SCENES = [
+  {id:'travel', name:'旅行出行', desc:'机场 · 酒店 · 交通 · 观光',
+   re:/旅行|旅游|机场|航班|飞机|航空|酒店|旅馆|住宿|行李|护照|签证|车站|地铁|出租|迷路|景点|观光|度假|预订|行程|目的地|乘客|车票|起飞|降落|海关|导游|游览|露营|海滩|路线/,
+   wre:/\b(airport|flight|fly|plane|travel|trip|tour|tourist|tourism|hotel|hostel|accommodation|passport|visa|luggage|baggage|journey|station|railway|train|subway|underground|taxi|ticket|map|beach|holiday|vacation|camp|guide|route|destination|abroad|foreign|border|customs|depart|arrive|delay|reserve|sightseeing|backpack|ferry|highway|motel)\b/i,
+   ex:/^(fall)$/i},
+  {id:'work', name:'职场商务', desc:'会议 · 邮件 · 合同 · 面试',
+   re:/工作|职业|职位|公司|会议|合同|客户|顾客|老板|上司|同事|经理|商务|谈判|雇佣|雇员|辞职|加班|项目|招聘|面试|办公|邮件|报告|任务|职责|薪资|工资|团队|部门|企业|商业|生意|交易|合作伙伴|预算|销售|市场|晋升|简历|实习|业务|经营|管理/,
+   wre:/\b(work|job|career|company|business|meeting|interview|manager|boss|colleague|customer|client|contract|salary|wage|office|project|team|department|employ|employee|employer|hire|resign|staff|deadline|promotion|budget|sale|sales|market|trade|negotiate|report|email|presentation|headquarter|cooperate|committee|secretary)\b/i,
+   ex:/^(police)$/i},
+  {id:'daily', name:'日常口语', desc:'问候 · 购物 · 点餐 · 邀约',
+   re:/问候|招呼|邀请|购物|商店|超市|餐馆|餐厅|点餐|菜单|食物|做饭|客人|邻居|朋友|聊天|电话|约定|迟到|抱歉|感谢|礼貌|习惯|家务|房租|零钱|付款|试穿|退货|外卖|排队|聚会|生日|礼物|周末|咖啡|早餐|午餐|晚餐|面包|水果|衣服|鞋|颜色/,
+   wre:/\b(hello|hi|hey|please|thanks|thank|sorry|excuse|friend|neighbour|neighbor|party|birthday|cafe|restaurant|menu|meal|breakfast|lunch|dinner|snack|coffee|tea|bread|fruit|clothes|shirt|shoes|shopping|shop|store|supermarket|invite|invitation|gift|weekend|chat|phone|weather|hobby|holiday|homework|housework|delicious|hungry|thirsty)\b/i,
+   ex:/^(bill|ball|bird|call)$/i},
+  {id:'academic', name:'学术写作', desc:'论证 · 研究 · 数据 · 表达',
+   re:/学术|论文|理论|假设|论证|证据|结论|分析|研究|调查|实验|统计|数据|引用|文献|观点|论述|逻辑|推理|概念|定义|方法|样本|变量|趋势|对比|比较|表明|证明|阐释|解释|批评|评价|综述|学科|知识|考试|学习/,
+   wre:/\b(essay|thesis|academic|argument|evidence|research|theory|hypothesis|conclusion|survey|experiment|statistics|statistic|cite|source|reference|concept|define|definition|method|sample|variable|trend|compare|contrast|demonstrate|prove|interpret|evaluate|literature|discipline|scholar|journal|analyse|analyze|analysis|claim|assumption|framework|methodology|paragraph|sentence|grammar|vocabulary|study|point)\b/i},
+  {id:'health', name:'健康医疗', desc:'症状 · 就医 · 运动 · 饮食',
+   re:/健康|疾病|生病|医院|医生|护士|病人|患者|药物|吃药|疼痛|症状|治疗|诊治|手术|受伤|伤口|急救|锻炼|健身|饮食|营养|睡眠|休息|疲劳|压力|心理|吸烟|减肥|体重|免疫|感染|病毒|疫苗|体温|处方|体检/,
+   wre:/\b(health|healthy|doctor|nurse|hospital|patient|medicine|medical|drug|pain|ache|symptom|treat|treatment|therapy|surgery|injur|wound|exercise|diet|nutrition|sleep|rest|stress|mental|smok|weight|immune|infect|virus|vaccine|temperature|prescription|ill|illness|sick|disease|fever|cough|headache)\b/i,
+   ex:/^(football|basketball|volleyball|tennis|badminton|baseball|player|match|sport)$/i},
+  {id:'tech', name:'科技网络', desc:'设备 · 数据 · 隐私 · 网络',
+   re:/科技|技术|电脑|计算机|网络|互联网|软件|硬件|数据|手机|应用程序|程序|人工智能|设备|系统|数字|线上|网站|密码|隐私|安全|芯片|机器人|自动|电子|屏幕|电池|充电|下载|上传|社交媒体|算法|平台|服务器|无线|智能/,
+   wre:/\b(technology|technological|computer|internet|online|website|web|app|software|hardware|data|digital|device|system|network|password|privacy|security|robot|automatic|automated|electronic|screen|battery|charg|download|upload|algorithm|platform|server|wireless|virtual|cyber|artificial|intelligence|machine|smartphone|laptop|email|blog)\b/i,
+   ex:/^(one|two|three|four|five|six|seven|eight|nine|ten|zero|hundred|thousand|million|number|email)$/i},
+  {id:'society', name:'环境社会', desc:'气候 · 能源 · 政策 · 公益',
+   re:/环境|气候|污染|能源|社会|政府|政策|文化|人口|贫困|公益|社区|公民|法律|权利|责任|公平|平等|媒体|新闻|舆论|城市|农村|资源|垃圾|回收|保护|自然|生态|森林|海洋|物种|碳排放|可持续|福利|税收|治安|犯罪|选举/,
+   wre:/\b(environment|environmental|climate|pollution|pollute|energy|society|social|government|policy|politics|political|culture|cultural|population|poverty|poor|community|citizen|law|legal|responsib|equal|equality|media|news|public|urban|rural|resource|waste|recycl|protect|protection|nature|natural|ecology|forest|ocean|species|sustainab|election|welfare|tax|crime|criminal|global|planet)\b/i,
+   ex:/^(supermarket|context|right)$/i},
+  {id:'emotion', name:'情感沟通', desc:'态度 · 情绪 · 关系 · 品格',
+   re:/情感|情绪|高兴|快乐|开心|生气|愤怒|害怕|恐惧|难过|悲伤|喜欢|讨厌|希望|失望|惊讶|焦虑|紧张|担心|关心|关爱|友谊|关系|性格|态度|勇敢|诚实|善良|耐心|礼貌|尊重|信任|沟通|交流|表达|争吵|道歉|原谅|孤独|幸福|热爱|爱好/,
+   wre:/\b(emotion|emotional|feeling|feel|happy|happiness|angry|anger|afraid|scared|fear|sad|sadness|favourite|favorite|hate|hope|love|disappoint|surprise|anxious|nervous|worry|worried|care|friendly|friendship|relationship|personality|attitude|brave|honest|kind|kindness|patient|polite|respect|trust|communicat|argue|apolog|forgiv|lonely|loneliness|shy|proud|jealous|confident|confidence)\b/i,
+   ex:/^(popular|interested|like|kind)$/i}
+];
+const SCENE_POOLS = {};
+SCENES.forEach(sc=>{
+  SCENE_POOLS[sc.id] = QUESTIONS.filter(q=>{
+    const w = q.w.toLowerCase();
+    if(sc.ex && sc.ex.test(w)) return false;
+    return sc.re.test(q.a[0] || '') || sc.wre.test(w);
+  }).map(q=>q.id);
+});
 const $ = id => document.getElementById(id);
 let deck = [];          // [{qid, opts:[原选项下标...]}]
 let answers = [];       // null | 0..3 | 'unsure'
 let cur = 0;
-let mode = 'test';      // 'test' | 'review'
+let mode = 'test';      // 'test' | 'review' | 'drill' | 'fav' | 'weak' | 'daily' | 'scene'
 let startTs = 0, elapsedBase = 0, newCount = 0;
+let sceneId = null;     // v25：当前场景专项 id
+let reportRange = 14;   // v25：学习报告趋势范围 7 / 14 / 30 天
 let finished = false;
 let timerId = null;
 let autoTimer = null;
@@ -4033,10 +4152,34 @@ function pickVoice(){
     return en.slice().sort((a,b)=>score(b)-score(a))[0];
   }catch(e){ return null; }
 }
-/* v14 语音：优先在线 mp3（不依赖系统 TTS，手机内置浏览器也能播）；
+/* v25 语音：在线 mp3 优先；离线 / 播放失败自动用设备系统朗读兜底，并给出可检测状态。
    单词用有道发音，句子用百度朗读，全部失败再退回 speechSynthesis。 */
 let curTtsAudio = null;
 const ttsCache = new Map(); // v15：复用已加载的音频，听过一次再点直接播
+let ttsLastMode = '';
+function ttsSystemAvailable(){
+  try{ return ('speechSynthesis' in window) && typeof SpeechSynthesisUtterance !== 'undefined'; }catch(e){ return false; }
+}
+function ttsOnlineNow(){
+  try{ return navigator.onLine !== false; }catch(e){ return true; }
+}
+function setTtsStatusText(text, cls){
+  const el = $('tts-status'); if(!el) return;
+  el.textContent = text; el.className = 'tts-status' + (cls ? ' ' + cls : '');
+}
+function refreshTtsStatus(){
+  if(!$('tts-status')) return;
+  const online = ttsOnlineNow(), sys = ttsSystemAvailable();
+  if(!online && !sys) setTtsStatusText('当前离线且设备没有可用的系统朗读语音，联网后才能听发音。', 'warn');
+  else if(!online) setTtsStatusText('当前离线 · 正在使用设备系统朗读，联网后自动恢复在线发音。', 'ok');
+  else if(sys) setTtsStatusText('在线发音优先；断网或加载失败时自动改用设备系统朗读。');
+  else setTtsStatusText('在线发音可用；当前设备没有系统朗读语音，断网时可能无法发音。', 'warn');
+}
+function setTtsLastMode(m){
+  ttsLastMode = m;
+  try{ window.__ttsLast = m; document.documentElement.setAttribute('data-tts-last', m); }catch(e){}
+  if(m === 'online' && $('tts-status') && /未成功|没有可用|失败/.test($('tts-status').textContent || '')) refreshTtsStatus();
+}
 function isSentenceForTts(s){
   const t = String(s || '').trim();
   return /[.!?;:]/.test(t) || t.split(/\s+/).length > 3;
@@ -4053,16 +4196,20 @@ function ttsUrls(text){
   ];
 }
 function systemSpeak(text){
+  if(!ttsSystemAvailable()) return false;
   try{
-    if(!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return;
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = ttsAccent === 'uk' ? 'en-GB' : 'en-US';
     u.rate = ttsRate === 0.8 ? 0.8 : (ttsRate === 1.2 ? 1.12 : 0.92);
     const v = pickVoice();
     if(v){ u.voice = v; if(v.lang) u.lang = v.lang; }
+    u.onerror = ()=>{
+      if(!ttsOnlineNow()) setTtsStatusText('当前离线，设备系统朗读不可用；联网后可听在线发音。', 'warn');
+    };
     window.speechSynthesis.speak(u);
-  }catch(e){}
+    return true;
+  }catch(e){ return false; }
 }
 function ttsSpeakable(text){
   return String(text || '').replace(/…/g,' ').replace(/\bA\/an\b/g,'a or an').replace(/\bX\b/g,'some')
@@ -4074,11 +4221,13 @@ function speak(text){
   if(!text) return;
   try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
   try{ if(curTtsAudio){ curTtsAudio.pause(); curTtsAudio = null; } }catch(e){}
-  if(typeof Audio === 'undefined'){ systemSpeak(text); return; }
+  const fallback = ()=>{ curTtsAudio = null; const ok = systemSpeak(text); setTtsLastMode(ok ? 'system' : 'none'); if(!ttsOnlineNow()) refreshTtsStatus(); else if(ok) setTtsStatusText('在线发音未成功，已切换到设备系统朗读。', 'warn'); else setTtsStatusText('在线发音未成功，且当前设备没有系统朗读语音。', 'warn'); };
+  // v25：离线时不等在线音频超时，直接用系统朗读兜底
+  if(typeof Audio === 'undefined' || !ttsOnlineNow()){ fallback(); return; }
   const urls = ttsUrls(text);
   let idx = 0;
   const tryNext = ()=>{
-    if(idx >= urls.length){ curTtsAudio = null; systemSpeak(text); return; }
+    if(idx >= urls.length){ fallback(); return; }
     const url = urls[idx++];
     let a = ttsCache.get(url);
     if(a && a.error){ try{ a.pause(); }catch(e){} ttsCache.delete(url); a = null; }
@@ -4110,7 +4259,11 @@ function speak(text){
     a.onended = ()=>{ if(curTtsAudio === a) curTtsAudio = null; };
     try{
       const p = a.play();
-      if(p && p.catch) p.catch(next);
+      if(p && p.then){
+        p.then(()=>{ if(!advanced) setTtsLastMode('online'); }).catch(next);
+      }else{
+        setTtsLastMode('online');
+      }
     }catch(e){ next(); }
   };
   tryNext();
@@ -4123,6 +4276,7 @@ function refreshTtsUI(){
     const b = $('tts-rate-' + id);
     if(b){ b.classList.toggle('on', Number(ttsRate) === r); b.setAttribute('aria-pressed', Number(ttsRate) === r ? 'true' : 'false'); }
   });
+  refreshTtsStatus();
 }
 function setTtsAccent(a){
   if(a !== 'us' && a !== 'uk') return;
@@ -4272,8 +4426,8 @@ function startReview(){
 }
 
 function hideToolPanels(){
-  ['book-card','fav-card','sync-card','browse-card','report-card'].forEach(id=>{ const c = $(id); if(c) c.hidden = true; });
-  ['btn-open-book','btn-open-fav','btn-open-sync','btn-browse','btn-open-report'].forEach(id=>{ const b = $(id); if(b && b.setAttribute) b.setAttribute('aria-expanded','false'); });
+  ['book-card','fav-card','sync-card','browse-card','report-card','scene-card'].forEach(id=>{ const c = $(id); if(c) c.hidden = true; });
+  ['btn-open-book','btn-open-fav','btn-open-sync','btn-browse','btn-open-report','btn-open-scene'].forEach(id=>{ const b = $(id); if(b && b.setAttribute) b.setAttribute('aria-expanded','false'); });
 }
 function startWeakQuiz(ids, limit){
   ids = (ids || []).filter(id => QUESTIONS[id]);
@@ -4306,6 +4460,46 @@ function startFavQuiz(){
   cur = 0; elapsedBase = 0; startTs = Date.now(); finished = false;
   saveProgress();
   showQuiz();
+}
+
+/* ---------- v25：场景专项（按目标 / 场景抽 20 题） ---------- */
+function getScene(id){ return SCENES.find(s => s.id === id) || null; }
+function drawScene(id, n){
+  const ids = SCENE_POOLS[id] || [];
+  const seen = new Set(getSeen());
+  const unseen = shuffle(ids.filter(i => !seen.has(i)));
+  const seenL = shuffle(ids.filter(i => seen.has(i)));
+  const picks = unseen.concat(seenL).slice(0, n || 20);
+  shuffle(picks);
+  return picks.map(qid => ({qid, opts: shuffle([0,1,2,3])}));
+}
+function startScene(id){
+  const sc = getScene(id);
+  if(!sc) return;
+  if(loadSaved() && !confirm(`开始「${sc.name}」场景专项会丢弃上次未完成的进度，确定继续？`)) return;
+  lsDel(KEYS.progress);
+  mode = 'scene'; sceneId = id;
+  deck = drawScene(id, 20);
+  if(!deck.length){ alert('这个场景暂时没有可练的词条。'); return; }
+  const seen = new Set(getSeen());
+  newCount = deck.filter(d => !seen.has(d.qid)).length;
+  answers = new Array(deck.length).fill(null);
+  cur = 0; elapsedBase = 0; startTs = Date.now(); finished = false;
+  saveProgress();
+  showQuiz();
+}
+function refreshSceneList(){
+  const box = $('scene-list'); if(!box) return;
+  const seen = new Set(getSeen());
+  box.innerHTML = SCENES.map(sc=>{
+    const ids = SCENE_POOLS[sc.id] || [];
+    const done = ids.filter(id => seen.has(id)).length;
+    return `<button type="button" class="scene-btn" data-scene="${sc.id}"${ids.length ? '' : ' disabled'}>
+      <span class="scene-name">${esc(sc.name)}</span>
+      <span class="scene-desc">${esc(sc.desc)}</span>
+      <span class="scene-meta">${ids.length} 个词条${done ? ` · 已练 ${done}` : ''} · 20 题/轮</span>
+    </button>`;
+  }).join('');
 }
 
 /* ---------- v24：新词学习（闪卡） ---------- */
@@ -4461,6 +4655,7 @@ function returnHome(){
   const cz = $('cloze'); if(cz) cz.classList.remove('sticky-on');
   hideToolPanels();
   if($('intro')) $('intro').hidden = false;
+  sceneId = null;
   try{ document.body.classList.remove('quiz-mode'); }catch(e){}
   refreshIntro(); refreshBookUI(); refreshFavUI();
   window.scrollTo({top:0});
@@ -4507,7 +4702,7 @@ function saveProgress(){
   const now = Date.now();
   const effNow = (hiddenAt && hiddenAt > startTs) ? hiddenAt : now; // 页面在后台时不把后台时间算进用时
   lsSet(KEYS.progress, {
-    v: 6, mode, drillLevel, deck, answers, cur, newCount,
+    v: 6, mode, drillLevel, sceneId, deck, answers, cur, newCount,
     elapsedSec: elapsedBase + Math.max(0, effNow - startTs)/1000,
     savedAt: now
   });
@@ -4523,6 +4718,7 @@ function loadSaved(){
   if(s.mode === 'fav' && s.deck.length > 20) return null;
   if(s.mode === 'weak' && s.deck.length > 50) return null;
   if(s.mode === 'daily' && (s.deck.length < 3 || s.deck.length > 50)) return null;
+  if(s.mode === 'scene' && (!getScene(s.sceneId) || s.deck.length < 3 || s.deck.length > 50)) return null;
   return s;
 }
 function resumeSaved(s){
@@ -4530,8 +4726,9 @@ function resumeSaved(s){
   answers = s.answers.map(a => (a==='unsure' || (Number.isInteger(a) && a>=0 && a<=3)) ? a : null);
   cur = Math.min(Math.max(parseInt(s.cur,10) || 0, 0), deck.length-1);
   newCount = s.newCount || 0;
-  mode = s.mode === 'review' ? 'review' : (s.mode === 'drill' ? 'drill' : (s.mode === 'fav' ? 'fav' : (s.mode === 'weak' ? 'weak' : (s.mode === 'daily' ? 'daily' : 'test'))));
+  mode = ['review','drill','fav','weak','daily','scene'].indexOf(s.mode) !== -1 ? s.mode : 'test';
   drillLevel = mode === 'drill' ? (s.drillLevel || (deck[0] ? QUESTIONS[deck[0].qid].l : 'B1')) : null;
+  sceneId = mode === 'scene' ? s.sceneId : null;
   elapsedBase = Number(s.elapsedSec) || 0;
   startTs = Date.now(); hiddenAt = 0; finished = false;
   showQuiz();
@@ -4550,9 +4747,9 @@ function renderQuestion(){
   const d = deck[cur];
   const q = QUESTIONS[d.qid];
   const _qz = $('quiz'); if(_qz && _qz.classList) _qz.classList.toggle('phrase-mode', q.p === '短语');
-  if($('q-view-title')) $('q-view-title').textContent = mode==='review' ? '错题复习' : (mode==='drill' ? (drillLevel||'') + ' 专项强化' : (mode==='daily' ? '每日一练' : (mode==='weak' ? '弱项强化' : (mode==='fav' ? '收藏夹测试' : '标准自测'))));
+  if($('q-view-title')) $('q-view-title').textContent = mode==='review' ? '错题复习' : (mode==='drill' ? (drillLevel||'') + ' 专项强化' : (mode==='daily' ? '每日一练' : (mode==='weak' ? '弱项强化' : (mode==='fav' ? '收藏夹测试' : (mode==='scene' ? ((getScene(sceneId) || {}).name || '场景') + '专项' : '标准自测')))));
   const answeredCount = answers.filter(x=>x!==null).length;
-  $('q-progress-text').textContent = (mode==='review' ? '错题复习 · ' : (mode==='drill' ? '专项强化 · ' : (mode==='daily' ? '每日一练 · ' : (mode==='weak' ? '弱项强化 · ' : '')))) + `第 ${cur+1} / ${deck.length} 题`;
+  $('q-progress-text').textContent = (mode==='review' ? '错题复习 · ' : (mode==='drill' ? '专项强化 · ' : (mode==='daily' ? '每日一练 · ' : (mode==='weak' ? '弱项强化 · ' : (mode==='scene' ? ((getScene(sceneId) || {}).name || '场景') + ' · ' : ''))))) + `第 ${cur+1} / ${deck.length} 题`;
   $('q-answered').textContent = `已答 ${answeredCount}`;
   $('progress-bar').style.width = ((cur+1)/deck.length*100).toFixed(1)+'%';
   const pbar = $('progress-bar').parentElement;
@@ -4800,6 +4997,13 @@ function submit(){
     pct = Math.round(acc * 100);
     loc = {tag:'每日一练', desc:'按每日目标从 A1–C1 各等级优先抽取没见过的词；本轮答题数已计入首页「今日任务」进度，明天继续保持。'};
     entry = {ts:now, mode:'daily', rate:pct, est:0, level:'每日一练', correct:s.totalCorrect, attempted, unsure:s.totalUnsure, total:deck.length, sec:usedSec, newCount, graduated, bookAfter};
+  }else if(mode === 'scene'){
+    const sc = getScene(sceneId) || {id:'scene', name:'场景'};
+    const attempted = s.totalAttempted;
+    const acc = attempted ? s.totalCorrect / attempted : 0;
+    pct = Math.round(acc * 100);
+    loc = {tag:`${sc.name}专项`, desc:`本轮只练「${sc.name}」场景的词与短语（优先抽没练过的词条）：答错或不认识的会自动进入错题本，按间隔继续复习；想换主题可以回到首页点「场景专项」。`};
+    entry = {ts:now, mode:'scene', scene:sc.id, rate:pct, est:0, level:`${sc.name}专项`, correct:s.totalCorrect, attempted, unsure:s.totalUnsure, total:deck.length, sec:usedSec, newCount, graduated, bookAfter};
   }else{
     pct = Math.round(s.rate * 100);
     loc = locate(s.per);
@@ -4831,8 +5035,9 @@ function renderHistTable(){
     const isDr = h.mode === 'drill';
     const isDl = h.mode === 'daily';
     const isWk = h.mode === 'weak';
-    const typeTxt = isRv ? '错题复习' : (isFv ? '收藏测试' : (isWk ? '弱项强化' : (isDr ? '专项强化' : (isDl ? '每日一练' : '自测'))));
-    const denom = (isRv || isFv || isDl || isWk) ? (h.attempted ?? 0) : (h.total || 100);
+    const isSc = h.mode === 'scene';
+    const typeTxt = isRv ? '错题复习' : (isFv ? '收藏测试' : (isWk ? '弱项强化' : (isSc ? '场景专项' : (isDr ? '专项强化' : (isDl ? '每日一练' : '自测')))));
+    const denom = (isRv || isFv || isDl || isWk || isSc) ? (h.attempted ?? 0) : (h.total || 100);
     const act = h.active ? `${h.active.ok}/${h.active.total}` : '—';
     const lis = h.listen ? `${h.listen.ok}/${h.listen.total}` : '—';
     return `<tr><td data-label="时间">${fmtDate(h.ts)}</td><td data-label="类型">${typeTxt}</td><td data-label="成绩">${h.rate}% · ${h.correct}/${denom}</td><td data-label="定位">${(isRv || isWk) ? '—' : h.level}</td><td data-label="用时">${fmtTime(h.sec||0)}</td><td data-label="主动">${act}</td><td data-label="听力">${lis}</td></tr>`;
@@ -5363,6 +5568,8 @@ function renderResult(s, loc, usedSec, pct){
   const isDrill = mode === 'drill';
   const isDaily = mode === 'daily';
   const isWeak = mode === 'weak';
+  const isScene = mode === 'scene';
+  const scNow = isScene ? (getScene(sceneId) || {name:'场景'}) : null;
   const dLevel = isDrill ? (drillLevel || (deck[0] ? QUESTIONS[deck[0].qid].l : 'B1')) : null;
   const est = Math.round(s.est);
   const bookAfter = Object.keys(getBook()).length;
@@ -5384,20 +5591,23 @@ function renderResult(s, loc, usedSec, pct){
   }else if(isDaily){
     $('r-est').innerHTML = `共答对 <b>${s.totalCorrect}</b> / 作答 ${s.totalAttempted} 题 · 本轮每日一练 ${deck.length} 题 · 凭猜 ${s.totalUnsure} 题`;
     $('r-meta').textContent = `用时 ${fmtTime(usedSec)} · 今日已练 ${todayStudyAnswers()} / ${dailyGoal} 题 · 错题本 ${bookAfter} 个词`;
+  }else if(isScene){
+    $('r-est').innerHTML = `场景「${esc(scNow.name)}」· 答对 <b>${s.totalCorrect}</b> / ${deck.length} 题 · 凭猜 ${s.totalUnsure} 题`;
+    $('r-meta').textContent = `用时 ${fmtTime(usedSec)} · 新题 ${newCount} 个 · 错题本现有 ${bookAfter} 个词`;
   }else{
     $('r-est').innerHTML = `共答对 <b>${s.totalCorrect}</b> / ${deck.length} 题 · 估算认识约 <b>${est.toLocaleString()}</b> / ${TOTAL.toLocaleString()} 个词条（掌握率 ${pct}%，95% 置信区间 ${Math.round(s.ciLo*100)}%–${Math.round(s.ciHi*100)}%）`;
     $('r-meta').textContent = `用时 ${fmtTime(usedSec)} · 新题 ${newCount} 个 · 不认识/凭猜 ${s.totalUnsure} 题 · 错题本 ${bookAfter} 个词`;
   }
   $('r-level').textContent = loc.tag;
-  if($('r-eyebrow')) $('r-eyebrow').textContent = isWeak ? '强化结果' : (isReview ? '复习结果' : (isDaily ? '每日一练结果' : (isFav || isDrill ? '专项测试结果' : '自测结果')));
+  if($('r-eyebrow')) $('r-eyebrow').textContent = isWeak ? '强化结果' : (isReview ? '复习结果' : (isDaily ? '每日一练结果' : (isScene ? '场景练习结果' : (isFav || isDrill ? '专项测试结果' : '自测结果'))));
   $('r-desc').textContent = loc.desc;
-  if($('btn-again')) $('btn-again').textContent = isWeak ? '再测一轮弱项 20 条' : (isFav ? '再测一轮收藏夹' : (isDaily ? '继续每日一练' : '再测一次（优先抽新题）'));
+  if($('btn-again')) $('btn-again').textContent = isWeak ? '再测一轮弱项 20 条' : (isFav ? '再测一轮收藏夹' : (isDaily ? '继续每日一练' : (isScene ? `再练一轮「${scNow.name}」` : '再测一次（优先抽新题）')));
 
-  // 各等级明细（错题复习 / 收藏测试不做分层估计，隐藏）
-  $('card-levels').hidden = isReview || isFav || isDaily || isWeak;
+  // 各等级明细（错题复习 / 收藏测试 / 场景专项不做分层估计，隐藏）
+  $('card-levels').hidden = isReview || isFav || isDaily || isWeak || isScene;
   const bars = $('r-bars'); bars.innerHTML = '';
   const tbody = $('r-tbody'); tbody.innerHTML = '';
-  if(!isReview && !isFav && !isDaily && !isWeak){
+  if(!isReview && !isFav && !isDaily && !isWeak && !isScene){
     const rowLevels = isDrill ? [dLevel] : LEVELS;
     rowLevels.forEach(l=>{
       const r = s.per[l];
@@ -5455,7 +5665,7 @@ function renderResult(s, loc, usedSec, pct){
   $('r-wrong-n').textContent = review.length;
   const wbox = $('r-wrong');
   if(!review.length){
-    wbox.innerHTML = `<p class="all-right">${isReview ? '本轮复习全部答对，没有遗留错题。' : (isWeak ? '弱项强化本轮全部答对，这 20 条都答对了。' : (isFav ? '收藏夹本轮全部答对，没有错题。' : deck.length + ' 题全部答对，没有错题。'))}</p>`;
+    wbox.innerHTML = `<p class="all-right">${isReview ? '本轮复习全部答对，没有遗留错题。' : (isWeak ? '弱项强化本轮全部答对，这 20 条都答对了。' : (isFav ? '收藏夹本轮全部答对，没有错题。' : (isScene ? `「${esc(scNow.name)}」场景本轮全部答对，没有错题。` : deck.length + ' 题全部答对，没有错题。')))}</p>`;
   }else{
     wbox.innerHTML = review
       .sort((a,b)=>LEVELS.indexOf(b.q.l)-LEVELS.indexOf(a.q.l))
@@ -5498,7 +5708,7 @@ function renderResult(s, loc, usedSec, pct){
   renderTrend();
 
   // 主动加测卡片：仅正常自测可用
-  if(!isReview && !isFav && !isDaily && !isWeak){
+  if(!isReview && !isFav && !isDaily && !isWeak && !isScene){
     const plan = buildActivePlan();
     window.__activePlan = plan;
     if(plan.length){
@@ -5516,7 +5726,7 @@ function renderResult(s, loc, usedSec, pct){
   }
 
   // 听音加测卡片：仅正常自测可用
-  if(!isReview && !isFav && !isDaily && !isWeak){
+  if(!isReview && !isFav && !isDaily && !isWeak && !isScene){
     const lplan = buildListenPlan();
     window.__listenPlan = lplan;
     if(lplan.length){
@@ -5570,6 +5780,14 @@ function renderResult(s, loc, usedSec, pct){
     if(acc < 0.7) tips.push('本轮正确率偏低：先看下面的错题例句、点朗读，再回到首页用"复习到期错题"及时巩固。');
     else tips.push('每日一练只用于保持节奏；想测完整掌握率，回到首页做 50 / 100 题标准自测。');
     if(bookAfter > 0) tips.push(`错题本现有 <b>${bookAfter}</b> 个词，首页「今日任务」可查看待复习数量并一键复习。`);
+  }else if(isScene){
+    const attempted = s.totalAttempted;
+    const acc = attempted ? s.totalCorrect / attempted : 0;
+    if(acc >= 0.9) tips.push(`「${esc(scNow.name)}」场景掌握得很稳：这一轮基本都答对了，可以换一个场景继续，或回到首页做标准自测看整体掌握率。`);
+    else if(acc >= 0.6) tips.push(`「${esc(scNow.name)}」场景已经过半：先看下面错题的例句和朗读，再点"再练一轮"把没记住的词补上。`);
+    else tips.push(`「${esc(scNow.name)}」这一轮错得较多：答错或不认识的词已进入错题本，建议先看例句、听发音，按间隔复习后再来一轮。`);
+    tips.push('场景专项按“主释义关键词”归类，适合在具体主题里集中积累；错题本和每日一练仍会覆盖全部 A1–C1 词条。');
+    if(bookAfter > 0) tips.push(`错题本现有 <b>${bookAfter}</b> 个词，可在首页「今日任务」或「学习报告」里继续巩固。`);
   }else{
     const weakLevels = LEVELS.filter(l => s.per[l].corr < 0.70);
     if(weakLevels.length){
@@ -5599,7 +5817,7 @@ function renderResult(s, loc, usedSec, pct){
   // 专项强化按钮：非复习模式都可用
   const btnDrill = $('btn-drill');
   if(btnDrill){
-    if(!isReview && !isFav && !isDaily && !isWeak){
+    if(!isReview && !isFav && !isDaily && !isWeak && !isScene){
       const weak = isDrill ? dLevel : weakestLevel(s.per);
       window.__weakestLevel = weak;
       btnDrill.hidden = false;
@@ -5613,7 +5831,7 @@ function renderResult(s, loc, usedSec, pct){
   window.__lastResult = {
     mode, pct, est, loc, usedSec, s, bookAfter,
     drill: isDrill ? dLevel : null,
-    ci: (isReview || isFav || isDaily || isWeak) ? null : (isDrill ? [Math.round(s.per[dLevel].lo*100), Math.round(s.per[dLevel].hi*100)] : [Math.round(s.ciLo*100), Math.round(s.ciHi*100)]),
+    ci: (isReview || isFav || isDaily || isWeak || isScene) ? null : (isDrill ? [Math.round(s.per[dLevel].lo*100), Math.round(s.per[dLevel].hi*100)] : [Math.round(s.ciLo*100), Math.round(s.ciHi*100)]),
     review: review.map(it=>({level:it.q.l, word:it.q.w, pos:it.q.p, picked:it.picked, correct:it.q.a[0], en:it.q.en, zh:it.q.zh, unsure:it.unsure}))
   };
 }
@@ -5650,7 +5868,7 @@ function drawShareCard(){
     ctx.fillText('OXFORD 3000 + 5000 · 词汇自测', 450, 235);
     ctx.fillStyle = dark ? '#94a3b8' : '#64748b';
     ctx.font = '500 26px ' + FF;
-    ctx.fillText(r.mode === 'review' ? '错题复习成绩' : (r.mode === 'weak' ? '弱项强化成绩' : (r.mode === 'fav' ? '收藏夹专项测试' : (r.mode === 'drill' ? (r.drill + ' 级专项强化') : (r.mode === 'daily' ? '每日一练成绩' : '我的 5000 词掌握率')))), 450, 285);
+    ctx.fillText(r.mode === 'review' ? '错题复习成绩' : (r.mode === 'weak' ? '弱项强化成绩' : (r.mode === 'fav' ? '收藏夹专项测试' : (r.mode === 'drill' ? (r.drill + ' 级专项强化') : (r.mode === 'scene' ? (r.loc.tag + '成绩') : (r.mode === 'daily' ? '每日一练成绩' : '我的 5000 词掌握率'))))), 450, 285);
     const g2 = ctx.createLinearGradient(260, 0, 640, 0);
     g2.addColorStop(0, '#4f46e5'); g2.addColorStop(1, '#0ea5e9');
     ctx.fillStyle = g2;
@@ -5658,7 +5876,7 @@ function drawShareCard(){
     ctx.fillText(r.pct + '%', 450, 480);
     ctx.fillStyle = dark ? '#cbd5e1' : '#475569';
     ctx.font = '500 28px ' + FF;
-    if(r.mode === 'review' || r.mode === 'fav' || r.mode === 'daily' || r.mode === 'weak'){
+    if(r.mode === 'review' || r.mode === 'fav' || r.mode === 'daily' || r.mode === 'weak' || r.mode === 'scene'){
       ctx.fillText(`答对 ${r.s.totalCorrect} / 作答 ${r.s.totalAttempted} 题`, 450, 540);
     }else if(r.mode === 'drill'){
       ctx.fillText(`专项强化 · ${r.drill} 级 · 答对 ${r.s.totalCorrect} / ${r.s.totalAttempted} 题`, 450, 540);
@@ -5710,7 +5928,7 @@ function drawShareCard(){
     ctx.fillText(`答题用时 ${fmtTime(r.usedSec)} · ${fmtDate(Date.now())}`, 450, 1000);
     ctx.fillStyle = 'rgba(255,255,255,.92)';
     ctx.font = '600 26px ' + FF;
-    ctx.fillText('牛津 5000 词汇自测卷 · v24', 450, 1125);
+    ctx.fillText('牛津 5000 词汇自测卷 · v25', 450, 1125);
   }catch(err){
     alert('绘制分享图失败：' + err.message);
     return;
@@ -5765,6 +5983,15 @@ function buildSummary(){
   if(r.mode === 'daily'){
     return [
       '牛津 5000 · 每日一练摘要',
+      `时间：${fmtDate(Date.now())}`,
+      `正确率：${r.pct}%（答对 ${r.s.totalCorrect} / 作答 ${r.s.totalAttempted}）`,
+      `凭猜：${r.s.totalUnsure} 题　错题本现有：${r.bookAfter} 个词`,
+      `用时：${fmtTime(r.usedSec)}`
+    ].join('\n');
+  }
+  if(r.mode === 'scene'){
+    return [
+      `牛津 5000 · ${r.loc.tag}练习摘要`,
       `时间：${fmtDate(Date.now())}`,
       `正确率：${r.pct}%（答对 ${r.s.totalCorrect} / 作答 ${r.s.totalAttempted}）`,
       `凭猜：${r.s.totalUnsure} 题　错题本现有：${r.bookAfter} 个词`,
@@ -6010,8 +6237,9 @@ function refreshIntro(){
       const isDr = h.mode === 'drill';
       const isDl = h.mode === 'daily';
       const isWk = h.mode === 'weak';
-      const denom = (isRv || isFv || isDl || isWk) ? (h.attempted ?? 0) : (h.total || 100);
-      return `<div class="hist-line"><span>${fmtDate(h.ts)} · ${isRv ? '错题复习' : (isFv ? '收藏测试' : (isWk ? '弱项强化' : (isDr ? h.level : (isDl ? '每日一练' : '自测 · ' + h.level))))}</span><span>${h.rate}% · 答对 ${h.correct}/${denom}</span></div>`;
+      const isSc = h.mode === 'scene';
+      const denom = (isRv || isFv || isDl || isWk || isSc) ? (h.attempted ?? 0) : (h.total || 100);
+      return `<div class="hist-line"><span>${fmtDate(h.ts)} · ${isRv ? '错题复习' : (isFv ? '收藏测试' : (isWk ? '弱项强化' : (isSc ? (h.level || '场景专项') : (isDr ? h.level : (isDl ? '每日一练' : '自测 · ' + h.level)))))}</span><span>${h.rate}% · 答对 ${h.correct}/${denom}</span></div>`;
     }).join('');
   }else{
     $('intro-history').hidden = true;
@@ -6047,7 +6275,7 @@ $('learn-say').addEventListener('click', ()=>{ if(learnDeck[learnIdx] !== undefi
 $('learn-say-ex').addEventListener('click', ()=>{ const q = QUESTIONS[learnDeck[learnIdx]]; if(q && q.en) speak(q.en); });
 $('btn-learn-more').addEventListener('click', startLearn);
 $('btn-learn-done').addEventListener('click', exitToHome);
-$('btn-again').addEventListener('click', ()=>{ if(mode === 'weak') startWeakQuiz(window.__weakIds || []); else if(mode === 'fav') startFavQuiz(); else if(mode === 'daily') startDaily(); else startNew(); });
+$('btn-again').addEventListener('click', ()=>{ if(mode === 'weak') startWeakQuiz(window.__weakIds || []); else if(mode === 'fav') startFavQuiz(); else if(mode === 'daily') startDaily(); else if(mode === 'scene') startScene(sceneId || 'daily'); else startNew(); });
 $('btn-copy').addEventListener('click', copySummary);
 $('btn-csv').addEventListener('click', exportCSV);
 $('btn-print').addEventListener('click', ()=>window.print());
@@ -6282,6 +6510,27 @@ function studyRangeStats(days){
   });
   return {a, c, pct: a ? Math.round(c / a * 100) : null};
 }
+/* v25：按窗口统计（offset=0 当前窗口，offset=days 为前一段同样长度窗口） */
+function studyWindowStats(days, offset){
+  const st = ensureStudyLog();
+  const base = new Date(); base.setHours(0,0,0,0);
+  if(offset) base.setDate(base.getDate() - offset);
+  let a = 0, c = 0, learn = 0, activeDays = 0;
+  for(let i = 0; i < days; i++){
+    const dt = new Date(base); dt.setDate(dt.getDate() - i);
+    const dd = st.days[dayKey(dt.getTime())];
+    if(!dd) continue;
+    a += dd.answers || 0; c += dd.correct || 0; learn += dd.learn || 0;
+    if(hasStudyActivity(dd)) activeDays++;
+  }
+  return {a, c, learn, activeDays, pct: a ? Math.round(c / a * 100) : null};
+}
+function refreshRepRange(){
+  document.querySelectorAll('#report-card .rep-range .blv-btn').forEach(b=>{
+    const on = Number(b.getAttribute('data-range')) === reportRange;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
 function renderReport(){
   if(!$('report-card')) return;
   const s7 = studyRangeStats(7), s30 = studyRangeStats(30), st = ensureStudyLog();
@@ -6298,6 +6547,61 @@ function renderReport(){
   if($('rep-30d')) $('rep-30d').textContent = s30.pct === null ? '—' : s30.pct + '%';
   if($('rep-total')) $('rep-total').textContent = (st.totals.answers || 0).toLocaleString();
   if($('rep-weak')) $('rep-weak').textContent = weak || '—';
+  // v25：学习趋势（每日答题 + 学新词）与阶段对比
+  refreshRepRange();
+  const win = studyWindowStats(reportRange, 0), prevWin = studyWindowStats(reportRange, reportRange);
+  if($('rep-summary')){
+    const parts = [`近 ${reportRange} 天学习 <b>${win.activeDays}</b> 天`, `答题 <b>${win.a}</b> 题`];
+    if(win.learn) parts.push(`学新词 <b>${win.learn}</b> 个`);
+    parts.push(`正确率 <b>${win.pct === null ? '—' : win.pct + '%'}</b>`);
+    if(win.pct !== null && prevWin.pct !== null){
+      const d = win.pct - prevWin.pct;
+      parts.push(d === 0 ? '与前一段持平' : `较前 ${reportRange} 天 <b>${d > 0 ? '+' : ''}${d}%</b>`);
+    }
+    $('rep-summary').innerHTML = parts.join(' · ');
+  }
+  if($('rep-trend')){
+    const days = [];
+    const base = new Date(); base.setHours(0,0,0,0);
+    for(let i = reportRange - 1; i >= 0; i--){
+      const dt = new Date(base); dt.setDate(dt.getDate() - i);
+      const key = dayKey(dt.getTime()), dd = st.days[key] || {};
+      days.push({
+        key, i,
+        label: i === 0 ? '今天' : `${dt.getMonth()+1}/${dt.getDate()}`,
+        ans: dd.answers || 0, learn: dd.learn || 0,
+        correct: dd.correct || 0,
+        pct: dd.answers ? Math.round((dd.correct || 0) / dd.answers * 100) : null
+      });
+    }
+    const maxN = Math.max(1, ...days.map(d => d.ans + d.learn));
+    const labFn = reportRange === 7 ? (()=>true) : (reportRange === 14 ? (i => i % 3 === 0 || i === 0) : (i => i % 7 === 0 || i === 0));
+    $('rep-trend').innerHTML = days.map(d=>{
+      const total = d.ans + d.learn;
+      let ah = d.ans ? Math.max(2, Math.round(d.ans / maxN * 78)) : 0;
+      let lh = d.learn ? Math.max(2, Math.round(d.learn / maxN * 78)) : 0;
+      if(ah + lh > 78){ const k = 78 / (ah + lh); ah = Math.floor(ah * k); lh = Math.floor(lh * k); }
+      const tip = `${d.label} · 答题 ${d.ans} 题${d.learn ? ` · 学新词 ${d.learn} 个` : ''}${d.pct === null ? '' : ` · 正确率 ${d.pct}%`}`;
+      return `<div class="tr-col${d.i === 0 ? ' today' : ''}" title="${esc(tip)}" aria-label="${esc(tip)}">
+        <div class="tr-track">${total ? `${d.ans ? `<div class="tr-seg tr-ans" style="height:${ah}px"></div>` : ''}${d.learn ? `<div class="tr-seg tr-learn" style="height:${lh}px"></div>` : ''}` : ''}</div>
+        <span class="tr-x">${labFn(d.i) ? d.label : ''}</span>
+      </div>`;
+    }).join('');
+    $('rep-trend').setAttribute('aria-label', `近 ${reportRange} 天学习趋势，学习 ${win.activeDays} 天，答题 ${win.a} 题，学新词 ${win.learn} 个`);
+  }
+  if($('rep-tests')){
+    const tests = getHistory().filter(h => h.mode === 'test').slice(0, 5);
+    if(!tests.length){
+      $('rep-tests').innerHTML = '<p class="tiny" style="margin:0;">完成一次 50 / 100 题标准自测后，这里会记录掌握率变化。</p>';
+    }else{
+      $('rep-tests').innerHTML = tests.map((h, idx)=>{
+        const older = tests[idx + 1];
+        const d = older ? (h.rate || 0) - (older.rate || 0) : null;
+        const delta = d === null ? '' : (d === 0 ? ' · 持平' : (d > 0 ? ` · <span class="up">↑${d}%</span>` : ` · <span class="down">↓${Math.abs(d)}%</span>`));
+        return `<div class="rep-test-line"><span>${fmtDate(h.ts)} · ${h.level || '标准自测'}</span><span><b>${h.rate || 0}%</b>${delta}</span></div>`;
+      }).join('');
+    }
+  }
   if($('rep-levels')){
     const rows = LEVELS.map(l=>{
       const x = lv.levels[l] || {a:0,c:0};
@@ -6382,6 +6686,7 @@ function openTool(id, btnId){
     if(id === 'book-card'){ if($('book-list')) $('book-list').hidden = true; if($('book-mgmt')) $('book-mgmt').hidden = true; }
     if(id === 'fav-card'){ if($('fav-list')) $('fav-list').hidden = true; if($('fav-mgmt')) $('fav-mgmt').hidden = true; }
     if(id === 'report-card') renderReport();
+    if(id === 'scene-card') refreshSceneList();
     try{ if(card.scrollIntoView) card.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){}
   }
 }
@@ -6550,6 +6855,7 @@ function buildSyncPayload(){
     if(h.attempted !== undefined) o.attempted = h.attempted;
     if(h.ci) o.ci = h.ci;
     if(h.drill) o.drill = h.drill;
+    if(h.scene) o.scene = h.scene;
     if(h.active) o.active = h.active;
     if(h.listen) o.listen = h.listen;
     if(h.est) o.est = h.est;
@@ -6614,6 +6920,7 @@ function applySyncPayload(d, skipConfirm){
   syncAutoChk(); refreshLenUI(); refreshIntro(); refreshBookUI(); refreshFavUI();
   if(typeof refreshBackupUI === 'function') refreshBackupUI();
   if($('report-card') && !$('report-card').hidden) renderReport();
+  if($('scene-card') && !$('scene-card').hidden) refreshSceneList();
   if($('resume-box')) $('resume-box').hidden = true;
   return true;
 }
@@ -6920,8 +7227,9 @@ function wipeAll(){
   if(!confirm('再次确认：真的要全部清空吗？')) return;
   ['progress','seen','history','autonext','notebook','theme','len','fav','sync','relay','study','goal','accent','rate','levelstat','lastbackup','lastexport','learn','dailypin'].forEach(k=>{ try{ lsDel(KEYS[k]); }catch(e){} });
   testLen = 100; dailyGoal = 20; ttsAccent = 'us'; ttsRate = 1;
-  hiddenAt = 0; finished = true;
+  hiddenAt = 0; finished = true; sceneId = null; reportRange = 14;
   ['quiz','result','active','listen','cloze','learn'].forEach(id=>{ const el = $(id); if(el) el.hidden = true; });
+  hideToolPanels();
   if($('quiz-sticky')) $('quiz-sticky').hidden = true;
   if($('cloze-sticky')) $('cloze-sticky').hidden = true;
   bookSel.clear(); favSel.clear(); learnDeck = []; learnIdx = 0; learnSummary = null;
@@ -7001,8 +7309,8 @@ if($('btn-check-update')) $('btn-check-update').addEventListener('click', async 
 });
 window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); window.__deferredInstall = e; refreshPwaUI(); });
 window.addEventListener('appinstalled', ()=>{ window.__deferredInstall = null; setUpdateStatus('已安装到桌面。'); refreshPwaUI(); });
-window.addEventListener('online', refreshPwaUI);
-window.addEventListener('offline', refreshPwaUI);
+window.addEventListener('online', ()=>{ refreshTtsStatus(); refreshPwaUI(); });
+window.addEventListener('offline', ()=>{ refreshTtsStatus(); refreshPwaUI(); });
 $('file-import').addEventListener('change', e=>{ const f = e.target.files && e.target.files[0]; if(f) importBackup(f); });
 $('btn-reset-seen').addEventListener('click', resetSeen);
 /* v8：工具面板展开 / 收起 */
@@ -7010,10 +7318,40 @@ $('btn-open-book').addEventListener('click', ()=>openTool('book-card','btn-open-
 $('btn-open-fav').addEventListener('click', ()=>openTool('fav-card','btn-open-fav'));
 $('btn-open-sync').addEventListener('click', ()=>openTool('sync-card','btn-open-sync'));
 $('btn-open-report').addEventListener('click', ()=>openTool('report-card','btn-open-report'));
+$('btn-open-scene').addEventListener('click', ()=>openTool('scene-card','btn-open-scene'));
 $('btn-book-close').addEventListener('click', ()=>closeTool('book-card','btn-open-book'));
 $('btn-fav-close').addEventListener('click', ()=>closeTool('fav-card','btn-open-fav'));
 $('btn-sync-close').addEventListener('click', ()=>closeTool('sync-card','btn-open-sync'));
 $('btn-report-close').addEventListener('click', ()=>closeTool('report-card','btn-open-report'));
+$('btn-scene-close').addEventListener('click', ()=>closeTool('scene-card','btn-open-scene'));
+/* v25：场景专项与报告时间范围 */
+if($('scene-list')) $('scene-list').addEventListener('click', e=>{
+  const b = e.target && e.target.closest ? e.target.closest('.scene-btn') : null;
+  if(!b || b.disabled) return;
+  const id = b.getAttribute('data-scene');
+  if(id) startScene(id);
+});
+document.querySelectorAll('#report-card .rep-range .blv-btn').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    const r = Number(b.getAttribute('data-range'));
+    if([7,14,30].indexOf(r) === -1) return;
+    reportRange = r; renderReport();
+  });
+});
+/* v25：发音状态 / 试听 */
+if($('btn-tts-test')) $('btn-tts-test').addEventListener('click', ()=>{
+  const el = $('tts-status');
+  if(el){ el.textContent = '正在测试发音…'; el.className = 'tts-status'; }
+  speak('example');
+  setTimeout(()=>{
+    if(!$('tts-status')) return;
+    const m = window.__ttsLast;
+    if(m === 'online') setTtsStatusText('测试完成 · 在线发音可用。', 'ok');
+    else if(m === 'system') setTtsStatusText(ttsOnlineNow() ? '测试完成 · 在线发音失败，已用系统朗读兜底。' : '测试完成 · 当前离线，已使用系统朗读。', 'ok');
+    else setTtsStatusText('测试失败 · 当前设备没有可用的发音方式。', 'warn');
+  }, 1000);
+});
+try{ if(window.speechSynthesis && window.speechSynthesis.addEventListener){ window.speechSynthesis.addEventListener('voiceschanged', refreshTtsStatus); } }catch(e){}
 /* v6：专项强化 / 收藏夹 / 云同步 */
 $('btn-drill').addEventListener('click', ()=>{ const lv = window.__weakestLevel || drillLevel; if(lv) startDrill(lv); });
 $('btn-fav-list').addEventListener('click', ()=>{

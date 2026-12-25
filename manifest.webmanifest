@@ -1,7 +1,7 @@
 {
   "name": "牛津 5000 词汇自测",
   "short_name": "牛津5000",
-  "description": "Oxford 3000 + 5000 全量 5,259 词 + 750 短语：分级掌握率自测、错题本间隔复习、收藏夹专项 / 拼写 / 听音测试，可安装到桌面离线使用。",
+  "description": "Oxford 3000 + 5000 全量 5,259 词 + 750 短语：分级掌握率自测、学习报告与趋势、场景专项、新词闪卡、错题本间隔复习、收藏夹专项，可安装到桌面离线使用。",
   "lang": "zh-CN",
   "start_url": "./",
   "scope": "./",
@@ -47,9 +47,9 @@
       "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
-      "name": "弱项报告",
-      "short_name": "弱项报告",
-      "description": "查看各等级、词性与最该先背的 50 条",
+      "name": "学习报告",
+      "short_name": "学习报告",
+      "description": "查看学习趋势、各等级正确率与最该先背的 50 条",
       "url": "./?action=report",
       "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
