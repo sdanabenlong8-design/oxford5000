@@ -2,7 +2,7 @@
 (function(){
   var isSW = (typeof window === 'undefined') && (typeof self !== 'undefined') && (typeof importScripts === 'function');
   if(isSW){
-    var CACHE = 'ox5000-selfhost-v7';
+    var CACHE = 'ox5000-selfhost-v8';
     var CORE = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
     var abs = function(u){ try{ return new URL(u, self.registration.scope).href; }catch(e){ return u; } };
 
@@ -123,22 +123,51 @@
   };
   try{ navigator.serviceWorker.addEventListener('controllerchange', onControllerChange); }catch(e){}
 
+  var appVersion = (function(){
+    try{
+      var m = document.querySelector('meta[name="app-version"]');
+      return (window.APP_VERSION || (m && m.getAttribute('content')) || '').replace(/^v/i, '');
+    }catch(e){ return ''; }
+  })();
+  var cacheVersion = function(){
+    if(!(window.caches && caches.keys)) return Promise.resolve('未建立');
+    return caches.keys().then(function(keys){
+      var arr = keys.filter(function(k){ return String(k).indexOf('ox5000-') === 0; });
+      if(!arr.length) return '未建立';
+      arr.sort(function(a, b){
+        var na = parseInt((a.match(/v(\d+)/) || [0,0])[1], 10) || 0;
+        var nb = parseInt((b.match(/v(\d+)/) || [0,0])[1], 10) || 0;
+        return nb - na;
+      });
+      return arr[0];
+    }).catch(function(){ return '未建立'; });
+  };
   window.oxCheckForUpdate = function(){
     return new Promise(function(resolve){
       if(!('serviceWorker' in navigator)){ resolve({ok:false, msg:'当前浏览器不支持离线缓存'}); return; }
       navigator.serviceWorker.getRegistration().then(function(reg){
         if(!reg){ resolve({ok:false, msg:'离线缓存尚未就绪，请刷新页面后再试'}); return; }
         var done = false, found = false;
-        var finish = function(msg){ if(done) return; done = true; resolve({ok:true, updated:found, msg:msg}); };
-        var onCC = function(){ found = true; finish('发现新版本，已更新缓存；点击顶部「立即刷新」即可生效。'); };
+        var finish = function(msg, updated){
+          if(done) return; done = true; found = !!updated;
+          cacheVersion().then(function(cache){
+            var parts = [msg];
+            if(appVersion) parts.push('当前页面 v' + appVersion);
+            parts.push('离线缓存 ' + cache);
+            resolve({ok:true, updated:found, msg:parts.join(' · '), version: appVersion ? ('v' + appVersion) : '', cache: cache});
+          }).catch(function(){
+            resolve({ok:true, updated:found, msg:msg});
+          });
+        };
+        var onCC = function(){ finish('发现新版本，已更新缓存；点击顶部「立即刷新」即可生效。', true); };
         try{ navigator.serviceWorker.addEventListener('controllerchange', onCC, {once:true}); }catch(e){}
         reg.update().then(function(){
           setTimeout(function(){
-            if(reg.installing || reg.waiting){ found = true; finish('发现新版本，正在安装更新…'); }
-            else if(!found){ finish('当前已是最新版本'); }
+            if(reg.installing || reg.waiting){ finish('发现新版本，正在安装更新…', true); }
+            else if(!found){ finish('当前已是最新版本', false); }
           }, 1200);
-        }).catch(function(){ finish('检查更新失败，请检查网络后重试'); });
-        setTimeout(function(){ if(!done) finish(found ? '发现新版本，正在更新…' : '当前已是最新版本'); }, 3500);
+        }).catch(function(){ finish('检查更新失败，请检查网络后重试', false); });
+        setTimeout(function(){ if(!done) finish(found ? '发现新版本，正在更新…' : '当前已是最新版本', found); }, 3500);
       }).catch(function(){ resolve({ok:false, msg:'检查更新失败，请稍后再试'}); });
     });
   };
