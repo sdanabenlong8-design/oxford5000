@@ -1,0 +1,33 @@
+# Node / Capacitor
+node_modules/
+npm-debug.log*
+
+# 环境与签名密钥（绝不提交）
+android/local.properties
+android/keystore.properties
+*.keystore
+*.jks
+
+# Android / Gradle 构建产物
+android/.gradle/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/
+android/.cxx/
+android/captures/
+android/lint/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.iml
+
+# Android Studio 本地配置
+.idea/
+android/.idea/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+*.log
