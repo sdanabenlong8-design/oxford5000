@@ -28,6 +28,7 @@
     --ok:#1a8a4b; --ok-bg:#eaf6ee; --bad:#d70015; --bad-bg:#fdecee; --warn:#b25000; --warn-bg:#fff3e5;
     --a1:#248a3d; --a2:#0071e3; --b1:#5856d6; --b2:#c76a00; --c1:#d70015;
     --shadow:0 1px 2px rgba(0,0,0,.04);
+    --bar-bg:rgba(255,255,255,.86); --bar-line:rgba(0,0,0,.09);
     color-scheme:light;
   }
   html[data-theme="dark"]{
@@ -38,6 +39,7 @@
     --ok:#30d158; --ok-bg:rgba(48,209,88,.16); --bad:#ff453a; --bad-bg:rgba(255,69,58,.16); --warn:#ff9f0a; --warn-bg:rgba(255,159,10,.16);
     --a1:#30d158; --a2:#40c8e0; --b1:#a78bfa; --b2:#ffb340; --c1:#ff6961;
     --shadow:none;
+    --bar-bg:rgba(29,29,31,.86); --bar-line:rgba(255,255,255,.13);
     color-scheme:dark;
   }
   *,*::before,*::after{box-sizing:border-box;}
@@ -1014,9 +1016,76 @@
     .ox-enter-fwd,.ox-enter-back{animation:none !important;}
     .ox-swipe-cancel{transition:none !important;}
   }
+  /* v35：全页面固定顶部导航栏（首页品牌栏 + 内页返回/标题） */
+  .app-topbar{
+    position:fixed;left:0;right:0;top:0;z-index:100;
+    padding-top:env(safe-area-inset-top,0px);
+    background:var(--bar-bg);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);
+    backdrop-filter:saturate(180%) blur(20px);
+    border-bottom:1px solid transparent;
+    transition:border-color .18s ease,background .18s ease;
+  }
+  .app-topbar.scrolled{border-bottom-color:var(--bar-line);}
+  @supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+    .app-topbar{background:var(--bg);}
+  }
+  .app-topbar-in{
+    max-width:760px;margin:0 auto;height:44px;padding:0 10px;
+    display:grid;grid-template-columns:80px minmax(0,1fr) 80px;align-items:center;
+  }
+  .app-topbar-side{display:flex;align-items:center;height:100%;min-width:0;}
+  .app-topbar-side.right{justify-content:flex-end;}
+  .app-topbar-title{
+    font-size:15px;font-weight:600;letter-spacing:-.01em;text-align:center;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);
+  }
+  .app-topbar-mark{
+    width:28px;height:28px;border-radius:8px;background:var(--accent);color:#fff;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:11px;font-weight:700;letter-spacing:-.02em;line-height:1;
+  }
+  .app-topbar-back{
+    display:inline-flex;align-items:center;gap:1px;height:36px;min-width:44px;
+    margin-left:-8px;padding:0 8px;border:0;border-radius:10px;background:transparent;
+    color:var(--accent);font-family:inherit;font-size:15px;font-weight:500;line-height:1;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .app-topbar-back:active{opacity:.55;}
+  .app-topbar-back .chev{font-size:24px;font-weight:400;line-height:1;margin-top:-2px;}
+  .app-topbar-top{
+    width:30px;height:30px;border-radius:50%;border:0;background:var(--field);color:var(--sub);
+    display:inline-flex;align-items:center;justify-content:center;
+    font-family:inherit;font-size:15px;font-weight:600;line-height:1;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .app-topbar-top:active{opacity:.6;}
+  body.has-appbar .wrap{padding-top:calc(58px + env(safe-area-inset-top,0px));}
+  body.has-appbar .view-head{display:none !important;}
+  @media (max-width:560px){
+    body.has-appbar .wrap{padding-top:calc(52px + env(safe-area-inset-top,0px));}
+    body.quiz-mode.has-appbar .wrap{padding-top:calc(50px + env(safe-area-inset-top,0px));}
+    .app-topbar-in{height:44px;padding:0 12px;grid-template-columns:78px minmax(0,1fr) 78px;}
+  }
+  @media print{
+    .app-topbar{display:none !important;}
+    body.has-appbar .wrap{padding-top:0 !important;}
+  }
 </style>
 </head>
-<body>
+<body class="has-appbar">
+<header id="app-topbar" class="app-topbar no-print" aria-label="顶部导航">
+  <div class="app-topbar-in">
+    <div class="app-topbar-side left">
+      <button id="app-topbar-back" class="app-topbar-back" type="button" aria-label="返回" hidden><span class="chev" aria-hidden="true">‹</span>返回</button>
+      <span id="app-topbar-mark" class="app-topbar-mark" aria-hidden="true">5K</span>
+    </div>
+    <div id="app-topbar-title" class="app-topbar-title" aria-live="polite">牛津 5000</div>
+    <div class="app-topbar-side right">
+      <button id="app-topbar-top" class="app-topbar-top" type="button" aria-label="回到顶部" title="回到顶部" hidden>↑</button>
+    </div>
+  </div>
+</header>
 <div id="ox-swipe-ind" aria-hidden="true">‹</div>
 <div class="wrap">
 
@@ -5758,14 +5827,79 @@ function visibleInnerView(){
   return visibleToolView();
 }
 function isInnerView(){ return !!visibleInnerView(); }
+function oxVisibleViewTitle(){
+  const v = visibleInnerView();
+  if(!v) return '牛津 5000';
+  if(v === 'quiz') return (($('q-view-title') && $('q-view-title').textContent) || '').trim() || '答题';
+  if(v === 'active') return (($('a-view-title') && $('a-view-title').textContent) || '').trim() || '拼写';
+  if(v === 'listen') return '听音选义';
+  if(v === 'cloze') return '短语填空';
+  if(v === 'learn') return '新词学习';
+  if(v === 'wquiz'){
+    if($('wquiz-summary') && !$('wquiz-summary').hidden) return '写作结果';
+    return (($('w-title') && $('w-title').textContent) || '').trim() || '写作表达';
+  }
+  if(v === 'result') return (($('result-view-title') && $('result-view-title').textContent) || '').trim() || '测试结果';
+  const el = $(v);
+  const t = el && el.querySelector('.view-head .view-title');
+  return (t && t.textContent.trim()) || '牛津 5000';
+}
+function oxSyncAppTopbar(){
+  const bar = $('app-topbar'); if(!bar) return;
+  const inner = !!visibleInnerView();
+  bar.classList.toggle('is-inner', inner);
+  document.body.classList.toggle('ox-inner', inner);
+  const back = $('app-topbar-back'), mark = $('app-topbar-mark'), title = $('app-topbar-title'), top = $('app-topbar-top');
+  if(back) back.hidden = !inner;
+  if(mark) mark.hidden = inner;
+  if(title){
+    const next = oxVisibleViewTitle();
+    if(title.textContent !== next) title.textContent = next;
+  }
+  const y = window.scrollY || window.pageYOffset || 0;
+  bar.classList.toggle('scrolled', y > 8);
+  if(top) top.hidden = y < 120;
+}
 function oxSyncNativeBack(){
   try{
     if(window.OxNav && typeof window.OxNav.setCanGoBack === 'function'){
       window.OxNav.setCanGoBack(isInnerView());
     }
   }catch(e){}
+  try{ oxSyncAppTopbar(); }catch(e){}
 }
 window.oxSyncNativeBack = oxSyncNativeBack;
+(function initAppTopbar(){
+  const bar = $('app-topbar'); if(!bar) return;
+  const back = $('app-topbar-back');
+  if(back) back.addEventListener('click', ()=>{
+    if(typeof window.oxGoBack === 'function') window.oxGoBack(false);
+    else try{ history.back(); }catch(e){}
+  });
+  const top = $('app-topbar-top');
+  if(top) top.addEventListener('click', ()=>{
+    try{
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'});
+    }catch(e){ try{ window.scrollTo(0,0); }catch(_e){} }
+  });
+  let ticking = false;
+  window.addEventListener('scroll', ()=>{
+    if(ticking) return;
+    ticking = true;
+    requestAnimationFrame(()=>{ ticking = false; try{ oxSyncAppTopbar(); }catch(e){} });
+  }, {passive:true});
+  if(window.MutationObserver){
+    const mo = new MutationObserver(()=>{ try{ oxSyncAppTopbar(); }catch(e){} });
+    ['q-view-title','a-view-title','w-title','result-view-title'].forEach(id=>{
+      const el = $(id); if(el) mo.observe(el, {childList:true, characterData:true, subtree:true});
+    });
+    ['wquiz-summary','wquiz-main'].forEach(id=>{
+      const el = $(id); if(el) mo.observe(el, {attributes:true, attributeFilter:['hidden']});
+    });
+  }
+  oxSyncAppTopbar();
+})();
 function oxAnimateEnter(el, dir){
   if(!el) return;
   try{
