@@ -991,9 +991,33 @@
     .facts::-webkit-scrollbar{display:none;}
     .tool-bar{padding-bottom:4px;}
   }
+  /* v34：App 化独立页面切换动画、统一返回栏、设置入口行与侧滑返回指示器 */
+  body{overflow-x:clip;}
+  html.ox-swiping-root,html.ox-swiping-root *{user-select:none !important;-webkit-user-select:none !important;}
+  .view-head{top:env(safe-area-inset-top,0px);padding-top:6px;}
+  .view-head .view-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .tool-card .view-head{margin-bottom:8px;border-bottom:1px solid var(--line-soft);padding-bottom:10px;}
+  #browse-card .view-head{margin-bottom:8px;border-bottom:1px solid var(--line-soft);padding-bottom:10px;}
+  .settings-entry{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding:12px 2px 6px;border:0;border-top:1px solid var(--line-soft);border-radius:0;background:transparent;color:var(--sub);font-family:inherit;font-size:13.5px;font-weight:500;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent;}
+  .settings-entry:active{color:var(--ink);opacity:.72;}
+  .settings-entry .chev{color:var(--mute);font-size:16px;line-height:1;}
+  .ox-page-sub{margin:0 0 8px;}
+  @keyframes oxSlideInRight{from{opacity:.68;transform:translate3d(24px,0,0);}to{opacity:1;transform:translate3d(0,0,0);}}
+  @keyframes oxSlideInLeft{from{opacity:.76;transform:translate3d(-18px,0,0);}to{opacity:1;transform:translate3d(0,0,0);}}
+  .ox-enter-fwd{animation:oxSlideInRight .22s cubic-bezier(.22,.61,.36,1);}
+  .ox-enter-back{animation:oxSlideInLeft .18s cubic-bezier(.22,.61,.36,1);}
+  .ox-swiping{transition:none !important;will-change:transform;}
+  .ox-swipe-cancel{transition:transform .2s cubic-bezier(.22,.61,.36,1);}
+  #ox-swipe-ind{position:fixed;left:0;top:50%;transform:translate3d(-52px,-50%,0);z-index:999;width:36px;height:52px;border-radius:0 26px 26px 0;background:var(--card);border:1px solid var(--line);border-left:0;box-shadow:0 4px 16px rgba(0,0,0,.14);color:var(--sub);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:600;line-height:1;pointer-events:none;opacity:0;transition:color .12s,background .12s;}
+  #ox-swipe-ind.ready{color:#fff;background:var(--accent,#0071e3);border-color:var(--accent,#0071e3);}
+  @media (prefers-reduced-motion:reduce){
+    .ox-enter-fwd,.ox-enter-back{animation:none !important;}
+    .ox-swipe-cancel{transition:none !important;}
+  }
 </style>
 </head>
 <body>
+<div id="ox-swipe-ind" aria-hidden="true">‹</div>
 <div class="wrap">
 
   <div id="desktop-mode-hint" class="mode-hint no-print" hidden role="status">
@@ -1086,68 +1110,7 @@
       </div>
     </div>
 
-    <details id="more-box" class="more-box no-print">
-      <summary>设置 · 备份与重置</summary>
-      <div class="btn-row" style="margin-top:12px;margin-bottom:0;">
-        <button id="btn-export" class="ghost sm" type="button">导出数据备份</button>
-        <button id="btn-copy-backup" class="ghost sm" type="button">复制备份文本</button>
-        <button id="btn-import" class="ghost sm" type="button">导入备份</button>
-        <button id="btn-restore-last" class="ghost sm" type="button" hidden>恢复导入前备份</button>
-        <button id="btn-reset-seen" class="ghost sm" type="button">重置已做过的题</button>
-        <button id="btn-wipe" class="ghost sm danger" type="button">清空全部数据</button>
-      </div>
-      <input id="file-import" type="file" accept=".json,application/json" hidden>
-      <p id="backup-status" class="tiny" style="margin:8px 0 0;">备份状态：还没有导出过备份。建议每周导出一次，换手机或清理浏览器后可随时恢复。</p>
-      <label class="auto-backup-row no-print"><input id="chk-auto-backup" type="checkbox"> 每天首次打开自动导出一份备份</label>
-      <p id="backup-copy-status" class="tiny" role="status" aria-live="polite" style="margin:4px 0 0;"></p>
-      <div id="goal-settings" class="goal-settings no-print">
-        <div class="goal-settings-head"><span class="len-label">学习目标</span><span id="goal-settings-hint" class="tiny"></span></div>
-        <div class="goal-settings-row">
-          <label class="goal-field"><span>目标等级</span>
-            <select id="goal-level" class="browse-select" aria-label="目标等级">
-              <option value="">未设置</option>
-              <option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option><option value="B2">B2</option><option value="C1">C1</option>
-              <option value="ALL">全部 A1–C1</option>
-            </select>
-          </label>
-          <label class="goal-field"><span>考试日期</span>
-            <input id="goal-date" class="browse-input" type="date" aria-label="考试日期">
-          </label>
-        </div>
-      </div>
-      <div class="pwa-row no-print">
-        <span class="len-label">应用</span>
-        <button id="btn-install" class="ghost sm" type="button" hidden>安装到桌面</button>
-        <button id="btn-check-update" class="ghost sm" type="button">检查更新</button>
-        <span id="pwa-status" class="pwa-status warn">正在准备离线缓存…</span>
-      </div>
-      <p id="update-status" class="tiny" role="status" aria-live="polite" style="margin:6px 0 0;"></p>
-      <p id="version-info" class="version-info" role="status" aria-live="polite">当前版本 v32</p>
-      <div class="theme-row no-print">
-        <span class="len-label">外观</span>
-        <button id="btn-theme" class="ghost sm" type="button" aria-label="切换深色/浅色模式" aria-pressed="false">🌙 深色</button>
-      </div>
-      <div class="theme-row no-print">
-        <span class="len-label">单词发音</span>
-        <div class="tts-pills" role="group" aria-label="发音口音">
-          <button id="tts-us" class="blv-btn" type="button" data-accent="us">美音</button>
-          <button id="tts-uk" class="blv-btn" type="button" data-accent="uk">英音</button>
-        </div>
-      </div>
-      <div class="theme-row no-print">
-        <span class="len-label">朗读语速</span>
-        <div class="tts-pills" role="group" aria-label="朗读语速">
-          <button id="tts-rate-08" class="blv-btn" type="button" data-rate="0.8">0.8×</button>
-          <button id="tts-rate-10" class="blv-btn" type="button" data-rate="1">1.0×</button>
-          <button id="tts-rate-12" class="blv-btn" type="button" data-rate="1.2">1.2×</button>
-        </div>
-      </div>
-      <p class="tiny" style="margin:8px 0 0;">单词与例句优先使用在线发音；断网或在线音频失败时自动改用设备自带的英语朗读，设置里可查看当前状态并测试。</p>
-      <div class="tts-test-row no-print">
-        <button id="btn-tts-test" class="ghost sm" type="button">测试发音</button>
-        <span id="tts-status" class="tts-status" role="status" aria-live="polite">正在检测发音方式…</span>
-      </div>
-    </details>
+    <button id="btn-open-settings" class="settings-entry no-print" type="button" aria-controls="settings-card"><span>设置 · 备份与重置</span><span class="chev" aria-hidden="true">›</span></button>
 
     <details id="guide" class="more-box">
       <summary>玩法说明与更新日志</summary>
@@ -1191,9 +1154,9 @@
 
   <!-- ===== 视图：使用指南 ===== -->
   <section id="howto-card" class="card tool-card" hidden>
-    <div class="panel-head">
-      <span class="eyebrow" style="margin-bottom:0;">使用指南 · 每天 20–30 分钟</span>
-      <button id="btn-howto-close" class="ghost sm" type="button">收起</button>
+    <div class="view-head no-print">
+      <button id="btn-howto-close" class="back-btn" type="button" aria-label="返回">← 返回</button>
+      <span class="view-title">使用指南</span>
     </div>
     <p class="howto-intro">以「每日一练」为主线：先测基线，每天保持节奏，再用错题本和闪卡复习，最后用写作和短语填空把词用起来。</p>
 
@@ -1243,9 +1206,9 @@
 
   <!-- ===== 视图：弱项报告 ===== -->
   <section id="report-card" class="card tool-card" hidden>
-    <div class="panel-head">
-      <span class="eyebrow" style="margin-bottom:0;">学习报告 · 掌握趋势</span>
-      <button id="btn-report-close" class="ghost sm" type="button">收起</button>
+    <div class="view-head no-print">
+      <button id="btn-report-close" class="back-btn" type="button" aria-label="返回">← 返回</button>
+      <span class="view-title">学习报告 · 掌握趋势</span>
     </div>
     <div class="book-stats">
       <div class="fact"><b id="rep-7d">—</b><span>近 7 天正确率</span></div>
@@ -1300,9 +1263,9 @@
 
   <!-- ===== 视图：场景专项 ===== -->
   <section id="scene-card" class="card tool-card" hidden>
-    <div class="panel-head">
-      <span class="eyebrow" style="margin-bottom:0;">场景专项 · 按目标练习</span>
-      <button id="btn-scene-close" class="ghost sm" type="button">收起</button>
+    <div class="view-head no-print">
+      <button id="btn-scene-close" class="back-btn" type="button" aria-label="返回">← 返回</button>
+      <span class="view-title">场景专项 · 按目标练习</span>
     </div>
     <p class="lead compact-lead">选一个目标场景，每轮 20 题；优先抽没练过的词和短语，答错的自动进入错题本。</p>
     <div id="scene-list" class="scene-grid"></div>
@@ -1310,9 +1273,9 @@
 
   <!-- ===== 视图：拼写 / 听写专项 ===== -->
   <section id="dict-card" class="card tool-card" hidden>
-    <div class="panel-head">
-      <span class="eyebrow" style="margin-bottom:0;">拼写听写 · 全词库专项</span>
-      <button id="btn-dict-close" class="ghost sm" type="button">收起</button>
+    <div class="view-head no-print">
+      <button id="btn-dict-close" class="back-btn" type="button" aria-label="返回">← 返回</button>
+      <span class="view-title">拼写听写 · 全词库专项</span>
     </div>
     <p class="lead compact-lead">从全词库随机抽 10 个单词（不含短语）：看中文拼写，或只听发音写单词。答错的自动进错题本。</p>
     <div class="dict-range-row">
@@ -1336,9 +1299,9 @@
 
   <!-- ===== 视图：写作高分专项 ===== -->
   <section id="writing-card" class="card tool-card" hidden>
-    <div class="panel-head">
-      <span class="eyebrow" style="margin-bottom:0;">写作高分 · 替换词与搭配</span>
-      <button id="btn-writing-close" class="ghost sm" type="button">收起</button>
+    <div class="view-head no-print">
+      <button id="btn-writing-close" class="back-btn" type="button" aria-label="返回">← 返回</button>
+      <span class="view-title">写作高分 · 替换词与搭配</span>
     </div>
     <p class="lead compact-lead">80 个 B1–C1 写作高频替换、动词搭配、连接表达和话题短语；每条配经典例句、译文和发音，可练中→英填空、整句中译英或普通句升级。</p>
     <p id="writing-history" class="writing-history" hidden></p>
@@ -1358,9 +1321,9 @@
 
   <!-- ===== 视图：错题本 ===== -->
   <section id="book-card" class="card tool-card" hidden>
-    <div class="panel-head">
-      <span class="eyebrow" style="margin-bottom:0;">错题本 · 间隔复习</span>
-      <button id="btn-book-close" class="ghost sm" type="button">收起</button>
+    <div class="view-head no-print">
+      <button id="btn-book-close" class="back-btn" type="button" aria-label="返回">← 返回</button>
+      <span class="view-title">错题本 · 间隔复习</span>
     </div>
     <p class="lead compact-lead">答错或不认识的词、短语自动收进来，按 1 → 3 → 7 → 15 天滚动复习。</p>
     <div class="book-stats">
@@ -1403,9 +1366,9 @@
 
   <!-- ===== 视图：单词收藏夹 ===== -->
   <section id="fav-card" class="card tool-card" hidden>
-    <div class="panel-head">
-      <span class="eyebrow" style="margin-bottom:0;">单词收藏夹</span>
-      <button id="btn-fav-close" class="ghost sm" type="button">收起</button>
+    <div class="view-head no-print">
+      <button id="btn-fav-close" class="back-btn" type="button" aria-label="返回">← 返回</button>
+      <span class="view-title">单词收藏夹</span>
     </div>
     <p class="lead compact-lead">在"浏览词库"里点 ☆ 收藏；可直接做四选一、拼写、听音专项测试，并随备份 / 同步一起带走。</p>
     <div class="book-stats">
@@ -1440,9 +1403,9 @@
 
   <!-- ===== 视图：云同步 / 同步到手机 ===== -->
   <section id="sync-card" class="card tool-card" hidden>
-    <div class="panel-head">
-      <span class="eyebrow" style="margin-bottom:0;">同步到手机</span>
-      <button id="btn-sync-close" class="ghost sm" type="button">收起</button>
+    <div class="view-head no-print">
+      <button id="btn-sync-close" class="back-btn" type="button" aria-label="返回">← 返回</button>
+      <span class="view-title">同步到手机</span>
     </div>
     <p class="lead compact-lead">生成离线二维码 / 链接，手机扫码打开即导入，不需要联网。</p>
     <div class="sync-mode-row">
@@ -1474,8 +1437,10 @@
 
   <!-- ===== 视图：词库浏览 ===== -->
   <section id="browse-card" class="card" hidden>
-    <div class="eyebrow">词库速查 · 5,259 词 + 750 短语</div>
-    <h3 style="margin-bottom:8px;">浏览全部词条</h3>
+    <div class="view-head no-print">
+      <button id="btn-browse-close" class="back-btn" type="button" aria-label="返回">← 返回</button>
+      <span class="view-title">词库速查 · 6,009 条</span>
+    </div>
     <p class="tiny" style="margin:0 0 10px;">短语来自 Oxford Phrase List（A1–C1，共 750 条）；sb = 某人，sth = 某事，… 表示可替换内容。</p>
     <div class="browse-head">
       <input id="browse-q" class="browse-input" type="search" placeholder="搜索英文、中文释义或例句…" aria-label="搜索词库">
@@ -1494,9 +1459,75 @@
     </div>
     <div class="browse-meta">
       <span id="browse-count">共 6,009 条</span>
-      <button id="btn-browse-close" class="ghost sm" type="button">收起词库</button>
     </div>
     <div id="browse-list" class="browse-list"></div>
+  </section>
+
+  <!-- ===== 视图：设置 ===== -->
+  <section id="settings-card" class="card tool-card" hidden>
+    <div class="view-head no-print">
+      <button id="btn-settings-close" class="back-btn" type="button" aria-label="返回">← 返回</button>
+      <span class="view-title">设置 · 备份与重置</span>
+    </div>
+    <div class="btn-row" style="margin-top:4px;margin-bottom:0;">
+      <button id="btn-export" class="ghost sm" type="button">导出数据备份</button>
+      <button id="btn-copy-backup" class="ghost sm" type="button">复制备份文本</button>
+      <button id="btn-import" class="ghost sm" type="button">导入备份</button>
+      <button id="btn-restore-last" class="ghost sm" type="button" hidden>恢复导入前备份</button>
+      <button id="btn-reset-seen" class="ghost sm" type="button">重置已做过的题</button>
+      <button id="btn-wipe" class="ghost sm danger" type="button">清空全部数据</button>
+    </div>
+    <input id="file-import" type="file" accept=".json,application/json" hidden>
+    <p id="backup-status" class="tiny" style="margin:8px 0 0;">备份状态：还没有导出过备份。建议每周导出一次，换手机或清理浏览器后可随时恢复。</p>
+    <label class="auto-backup-row no-print"><input id="chk-auto-backup" type="checkbox"> 每天首次打开自动导出一份备份</label>
+    <p id="backup-copy-status" class="tiny" role="status" aria-live="polite" style="margin:4px 0 0;"></p>
+    <div id="goal-settings" class="goal-settings no-print">
+      <div class="goal-settings-head"><span class="len-label">学习目标</span><span id="goal-settings-hint" class="tiny"></span></div>
+      <div class="goal-settings-row">
+        <label class="goal-field"><span>目标等级</span>
+          <select id="goal-level" class="browse-select" aria-label="目标等级">
+            <option value="">未设置</option>
+            <option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option><option value="B2">B2</option><option value="C1">C1</option>
+            <option value="ALL">全部 A1–C1</option>
+          </select>
+        </label>
+        <label class="goal-field"><span>考试日期</span>
+          <input id="goal-date" class="browse-input" type="date" aria-label="考试日期">
+        </label>
+      </div>
+    </div>
+    <div class="pwa-row no-print">
+      <span class="len-label">应用</span>
+      <button id="btn-install" class="ghost sm" type="button" hidden>安装到桌面</button>
+      <button id="btn-check-update" class="ghost sm" type="button">检查更新</button>
+      <span id="pwa-status" class="pwa-status warn">正在准备离线缓存…</span>
+    </div>
+    <p id="update-status" class="tiny" role="status" aria-live="polite" style="margin:6px 0 0;"></p>
+    <p id="version-info" class="version-info" role="status" aria-live="polite">当前版本 v32</p>
+    <div class="theme-row no-print">
+      <span class="len-label">外观</span>
+      <button id="btn-theme" class="ghost sm" type="button" aria-label="切换深色/浅色模式" aria-pressed="false">🌙 深色</button>
+    </div>
+    <div class="theme-row no-print">
+      <span class="len-label">单词发音</span>
+      <div class="tts-pills" role="group" aria-label="发音口音">
+        <button id="tts-us" class="blv-btn" type="button" data-accent="us">美音</button>
+        <button id="tts-uk" class="blv-btn" type="button" data-accent="uk">英音</button>
+      </div>
+    </div>
+    <div class="theme-row no-print">
+      <span class="len-label">朗读语速</span>
+      <div class="tts-pills" role="group" aria-label="朗读语速">
+        <button id="tts-rate-08" class="blv-btn" type="button" data-rate="0.8">0.8×</button>
+        <button id="tts-rate-10" class="blv-btn" type="button" data-rate="1">1.0×</button>
+        <button id="tts-rate-12" class="blv-btn" type="button" data-rate="1.2">1.2×</button>
+      </div>
+    </div>
+    <p class="tiny" style="margin:8px 0 0;">单词与例句优先使用在线发音；断网或在线音频失败时自动改用设备自带的英语朗读，设置里可查看当前状态并测试。</p>
+    <div class="tts-test-row no-print">
+      <button id="btn-tts-test" class="ghost sm" type="button">测试发音</button>
+      <span id="tts-status" class="tts-status" role="status" aria-live="polite">正在检测发音方式…</span>
+    </div>
   </section>
 
   <!-- ===== 视图：答题 ===== -->
@@ -4978,6 +5009,14 @@ function refreshGoalSettingsUI(){
   if(hint) hint.textContent = g ? (g.date ? '首页已显示倒计时与每日建议' : '再选考试日期即可计算倒计时') : '设置后会显示在首页学习总览';
 }
 function openGoalSettings(){
+  if(typeof oxOpenPage === 'function'){
+    oxOpenPage('settings-card');
+    setTimeout(()=>{
+      try{ if($('goal-level') && $('goal-level').scrollIntoView) $('goal-level').scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){}
+      try{ if($('goal-level')) $('goal-level').focus(); }catch(e){}
+    }, 240);
+    return;
+  }
   const box = $('more-box');
   if(box) box.open = true;
   try{ if($('goal-level') && $('goal-level').scrollIntoView) $('goal-level').scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){}
@@ -5431,8 +5470,10 @@ function startReview(){
 }
 
 function hideToolPanels(){
-  ['howto-card','book-card','fav-card','sync-card','browse-card','report-card','scene-card','writing-card','dict-card'].forEach(id=>{ const c = $(id); if(c) c.hidden = true; });
-  ['btn-open-howto','btn-open-book','btn-open-fav','btn-open-sync','btn-browse','btn-open-report','btn-open-scene','btn-open-writing','btn-open-dict'].forEach(id=>{ const b = $(id); if(b && b.setAttribute) b.setAttribute('aria-expanded','false'); });
+  const curTool = (typeof visibleToolView === 'function') ? visibleToolView() : '';
+  if(curTool) oxPendingParent = {id: curTool, scrollY: window.scrollY || window.pageYOffset || 0};
+  OX_TOOL_IDS.forEach(id=>{ const c = $(id); if(c) c.hidden = true; });
+  Object.values(OX_TOOL_BTNS).forEach(id=>{ const b = $(id); if(b && b.setAttribute) b.setAttribute('aria-expanded','false'); });
 }
 function startWeakQuiz(ids, limit, opts){
   ids = (ids || []).filter(id => QUESTIONS[id]);
@@ -5687,21 +5728,144 @@ function finishLearn(){
   cloudAutoPush();
 }
 
-/* v21：返回按钮与系统返回手势（答题 / 复习 / 加测 / 填空 / 结果页 → 首页） */
-function visibleInnerView(){
-  const order = ['quiz','active','listen','cloze','learn','wquiz','result'];
-  for(let i=0;i<order.length;i++){
-    const el = $(order[i]);
-    if(el && !el.hidden) return order[i];
+/* v21/v34：独立页面导航栈、返回按钮与系统/侧滑返回手势 */
+const OX_TOOL_IDS = ['howto-card','book-card','fav-card','sync-card','browse-card','report-card','scene-card','writing-card','dict-card','settings-card'];
+const OX_QUIZ_IDS = ['quiz','active','listen','cloze','learn','wquiz','result'];
+const OX_TOOL_BTNS = {
+  'howto-card':'btn-open-howto','book-card':'btn-open-book','fav-card':'btn-open-fav',
+  'sync-card':'btn-open-sync','browse-card':'btn-browse','report-card':'btn-open-report',
+  'scene-card':'btn-open-scene','writing-card':'btn-open-writing','dict-card':'btn-open-dict',
+  'settings-card':'btn-open-settings'
+};
+let oxStack = [];
+let oxIntroScrollY = 0;
+let oxPendingParent = null;
+let oxSkipPopConfirm = false;
+let oxIgnorePopCount = 0;
+
+function visibleToolView(){
+  for(let i=0;i<OX_TOOL_IDS.length;i++){
+    const el = $(OX_TOOL_IDS[i]);
+    if(el && !el.hidden) return OX_TOOL_IDS[i];
   }
   return '';
 }
+function visibleInnerView(){
+  for(let i=0;i<OX_QUIZ_IDS.length;i++){
+    const el = $(OX_QUIZ_IDS[i]);
+    if(el && !el.hidden) return OX_QUIZ_IDS[i];
+  }
+  return visibleToolView();
+}
 function isInnerView(){ return !!visibleInnerView(); }
-function markView(tag){
+function oxSyncNativeBack(){
   try{
-    if(history.state && history.state.oxView) history.replaceState({oxView: tag}, '', location.href);
-    else history.pushState({oxView: tag}, '', location.href);
+    if(window.OxNav && typeof window.OxNav.setCanGoBack === 'function'){
+      window.OxNav.setCanGoBack(isInnerView());
+    }
   }catch(e){}
+}
+window.oxSyncNativeBack = oxSyncNativeBack;
+function oxAnimateEnter(el, dir){
+  if(!el) return;
+  try{
+    el.classList.remove('ox-enter-fwd','ox-enter-back','ox-swiping','ox-swipe-cancel');
+    el.style.transform = '';
+    void el.offsetWidth;
+    el.classList.add(dir === 'back' ? 'ox-enter-back' : 'ox-enter-fwd');
+    setTimeout(()=>{ try{ el.classList.remove('ox-enter-fwd','ox-enter-back'); }catch(e){} }, 260);
+  }catch(e){}
+}
+function oxRefreshTool(id){
+  try{
+    if(id === 'report-card') renderReport();
+    else if(id === 'scene-card') refreshSceneList();
+    else if(id === 'dict-card') refreshDictUI();
+    else if(id === 'sync-card') refreshSyncModeUI();
+    else if(id === 'book-card'){ refreshBookUI(); if($('book-list') && !$('book-list').hidden && typeof renderBookList === 'function') renderBookList(); }
+    else if(id === 'fav-card'){ refreshFavUI(); if($('fav-list') && !$('fav-list').hidden && typeof renderFavList === 'function') renderFavList(); }
+    else if(id === 'writing-card'){ refreshWritingTags(); renderWritingList(); }
+    else if(id === 'settings-card'){ refreshGoalSettingsUI(); refreshBackupUI(); refreshTtsUI(); refreshPwaUI(); }
+  }catch(e){}
+}
+function oxOpenPage(id){
+  const card = $(id); if(!card) return;
+  const curInner = visibleInnerView();
+  if(!curInner){
+    oxIntroScrollY = window.scrollY || window.pageYOffset || 0;
+  }else if(OX_TOOL_IDS.indexOf(curInner) !== -1 && oxStack.length && oxStack[oxStack.length - 1].id === curInner){
+    oxStack[oxStack.length - 1].scrollY = window.scrollY || window.pageYOffset || 0;
+  }
+  hideToolPanels();
+  oxPendingParent = null;
+  if($('intro')) $('intro').hidden = true;
+  OX_QUIZ_IDS.forEach(qid=>{ const el = $(qid); if(el) el.hidden = true; });
+  try{ document.body.classList.remove('quiz-mode'); }catch(e){}
+  if($('quiz-sticky')) $('quiz-sticky').hidden = true;
+  if($('cloze-sticky')) $('cloze-sticky').hidden = true;
+  card.hidden = false;
+  const btnId = OX_TOOL_BTNS[id];
+  if(btnId && $(btnId) && $(btnId).setAttribute) $(btnId).setAttribute('aria-expanded','true');
+  if(id === 'book-card'){ if($('book-list')) $('book-list').hidden = true; if($('book-mgmt')) $('book-mgmt').hidden = true; }
+  if(id === 'fav-card'){ if($('fav-list')) $('fav-list').hidden = true; if($('fav-mgmt')) $('fav-mgmt').hidden = true; }
+  if(id === 'writing-card') writingShown = 10;
+  oxRefreshTool(id);
+  const top = oxStack[oxStack.length - 1];
+  if(top && top.id === id){
+    top.scrollY = 0;
+    try{ history.replaceState({oxView: id, oxDepth: oxStack.length}, '', location.href); }catch(e){}
+  }else{
+    oxStack.push({id, scrollY: 0});
+    try{ history.pushState({oxView: id, oxDepth: oxStack.length}, '', location.href); }catch(e){}
+  }
+  window.scrollTo({top:0});
+  oxAnimateEnter(card, 'fwd');
+  oxSyncNativeBack();
+}
+function oxClearStackForDirectLaunch(){
+  const depth = (history.state && history.state.oxDepth) ? history.state.oxDepth : oxStack.length;
+  oxPendingParent = null;
+  oxStack = [];
+  if(depth > 0){
+    try{ history.replaceState(null, '', location.href); }catch(e){}
+  }
+  OX_TOOL_IDS.forEach(id=>{ const c = $(id); if(c) c.hidden = true; });
+  Object.values(OX_TOOL_BTNS).forEach(id=>{ const b = $(id); if(b && b.setAttribute) b.setAttribute('aria-expanded','false'); });
+}
+function markView(tag){
+  const isResult = tag === 'result';
+  const parent = oxPendingParent;
+  oxPendingParent = null;
+  if(isResult){
+    if(oxStack.length && OX_QUIZ_IDS.indexOf(oxStack[oxStack.length - 1].id) !== -1){
+      oxStack[oxStack.length - 1] = {id: tag, scrollY: 0};
+    }else{
+      oxStack.push({id: tag, scrollY: 0});
+    }
+    try{ history.replaceState({oxView: tag, oxDepth: oxStack.length}, '', location.href); }catch(e){}
+  }else{
+    if(parent && OX_TOOL_IDS.indexOf(parent.id) !== -1){
+      if(!oxStack.length || oxStack[oxStack.length - 1].id !== parent.id){
+        oxStack.push({id: parent.id, scrollY: parent.scrollY || 0});
+      }else{
+        oxStack[oxStack.length - 1].scrollY = parent.scrollY || 0;
+      }
+      oxStack.push({id: tag, scrollY: 0});
+      try{ history.pushState({oxView: tag, oxDepth: oxStack.length}, '', location.href); }catch(e){}
+    }else if(oxStack.length && OX_QUIZ_IDS.indexOf(oxStack[oxStack.length - 1].id) !== -1){
+      oxStack[oxStack.length - 1] = {id: tag, scrollY: 0};
+      try{ history.replaceState({oxView: tag, oxDepth: oxStack.length}, '', location.href); }catch(e){}
+    }else{
+      oxStack = [{id: tag, scrollY: 0}];
+      try{
+        if(history.state && history.state.oxView) history.replaceState({oxView: tag, oxDepth: 1}, '', location.href);
+        else history.pushState({oxView: tag, oxDepth: 1}, '', location.href);
+      }catch(e){}
+    }
+  }
+  const el = $(tag);
+  if(el) oxAnimateEnter(el, 'fwd');
+  oxSyncNativeBack();
 }
 function leaveConfirmKind(){
   const a = $('active'), l = $('listen');
@@ -5712,13 +5876,11 @@ function leaveConfirmKind(){
   if(w && !w.hidden && wm && !wm.hidden && wRes.length > 0) return '写作填空';
   return '';
 }
-function returnHome(){
+function cleanupActiveQuizState(){
   if($('quiz') && !$('quiz').hidden && !finished && deck.length){
-    // v27：一题都没答就返回时丢弃未开始进度，避免首页出现“已答 0 / 20 题”
     if(answers.some(x=>x!==null)) saveProgress();
     else lsDel(KEYS.progress);
   }
-  // v27：写作填空中断自动续答；0 题返回时丢弃进度
   if($('wquiz') && !$('wquiz').hidden && !wDone){
     if(wRes.length) saveWritingProgress(writingNextIdx());
     else clearWritingProgress();
@@ -5726,42 +5888,175 @@ function returnHome(){
   if(timerId){ clearInterval(timerId); timerId = null; }
   if(autoTimer){ clearTimeout(autoTimer); autoTimer = null; }
   try{ if(typeof curTtsAudio !== 'undefined' && curTtsAudio) curTtsAudio.pause(); }catch(e){}
-  ['quiz','result','active','listen','cloze','learn','wquiz'].forEach(id=>{ const el = $(id); if(el) el.hidden = true; });
+  OX_QUIZ_IDS.forEach(id=>{ const el = $(id); if(el) el.hidden = true; });
   if($('quiz-sticky')) $('quiz-sticky').hidden = true;
   if($('cloze-sticky')) $('cloze-sticky').hidden = true;
   const qz = $('quiz'); if(qz) qz.classList.remove('sticky-on');
   const cz = $('cloze'); if(cz) cz.classList.remove('sticky-on');
+  try{ document.body.classList.remove('quiz-mode'); }catch(e){}
+}
+function returnHome(keepHistory){
+  cleanupActiveQuizState();
   hideToolPanels();
+  oxPendingParent = null;
+  const depth = (history.state && history.state.oxDepth) ? history.state.oxDepth : oxStack.length;
+  oxStack = [];
+  if(!keepHistory && depth > 0){
+    oxIgnorePopCount++;
+    try{ history.go(-depth); }catch(e){ oxIgnorePopCount = 0; }
+  }
   if($('intro')) $('intro').hidden = false;
   sceneId = null;
-  try{ document.body.classList.remove('quiz-mode'); }catch(e){}
   refreshIntro(); refreshBookUI(); refreshFavUI();
-  window.scrollTo({top:0});
+  window.scrollTo({top: oxIntroScrollY || 0});
+  oxAnimateEnter($('intro'), 'back');
+  oxSyncNativeBack();
 }
-function exitToHome(){
-  let st = null;
-  try{ st = history.state; }catch(e){}
-  if(st && st.oxView){ history.back(); return; }
-  returnHome();
-}
-window.addEventListener('popstate', ()=>{
-  if(!isInnerView()) return;
-  const kind = leaveConfirmKind();
-  if(kind === '写作填空'){
-    if(wRes.length) saveWritingProgress(writingNextIdx());
-    returnHome();
-    return;
+function oxPerformBackStep(){
+  const cur = visibleInnerView();
+  if(!cur) return false;
+  cleanupActiveQuizState();
+  hideToolPanels();
+  oxPendingParent = null;
+  if(oxStack.length && oxStack[oxStack.length - 1].id === cur){
+    oxStack.pop();
+  }else{
+    oxStack = [];
   }
-  if(kind){
-    const ok = confirm(`本轮${kind}还没完成，返回后本次成绩不会保存，确定返回首页？`);
-    if(!ok){
-      const cur = visibleInnerView();
-      try{ history.pushState({oxView: cur || 'quiz'}, '', location.href); }catch(e){}
-      return;
+  if(oxStack.length > 0){
+    const prev = oxStack[oxStack.length - 1];
+    if(prev && OX_TOOL_IDS.indexOf(prev.id) !== -1 && $(prev.id)){
+      if($('intro')) $('intro').hidden = true;
+      $(prev.id).hidden = false;
+      const btnId = OX_TOOL_BTNS[prev.id];
+      if(btnId && $(btnId) && $(btnId).setAttribute) $(btnId).setAttribute('aria-expanded','true');
+      sceneId = null;
+      oxRefreshTool(prev.id);
+      window.scrollTo({top: prev.scrollY || 0});
+      oxAnimateEnter($(prev.id), 'back');
+      oxSyncNativeBack();
+      return true;
+    }
+    oxStack = [];
+  }
+  if($('intro')) $('intro').hidden = false;
+  sceneId = null;
+  refreshIntro(); refreshBookUI(); refreshFavUI();
+  window.scrollTo({top: oxIntroScrollY || 0});
+  oxAnimateEnter($('intro'), 'back');
+  oxSyncNativeBack();
+  return true;
+}
+function oxGoBack(fromPopstate){
+  const cur = visibleInnerView();
+  if(!cur){ oxSyncNativeBack(); return false; }
+  if(!oxSkipPopConfirm){
+    const kind = leaveConfirmKind();
+    if(kind === '写作填空'){
+      if(wRes.length) saveWritingProgress(writingNextIdx());
+    }else if(kind){
+      const ok = confirm(`本轮${kind}还没完成，返回后本次成绩不会保存，确定返回上一页？`);
+      if(!ok){
+        if(fromPopstate){
+          try{ history.pushState({oxView: cur, oxDepth: oxStack.length || 1}, '', location.href); }catch(e){}
+        }
+        oxSyncNativeBack();
+        return true;
+      }
     }
   }
-  returnHome();
+  oxSkipPopConfirm = false;
+  if(!fromPopstate && history.state && history.state.oxView){
+    oxSkipPopConfirm = true;
+    try{ history.back(); return true; }catch(e){ oxSkipPopConfirm = false; }
+  }
+  return oxPerformBackStep();
+}
+window.oxGoBack = oxGoBack;
+function exitToHome(){ oxGoBack(false); }
+window.addEventListener('popstate', ()=>{
+  if(oxIgnorePopCount > 0){ oxIgnorePopCount--; oxSyncNativeBack(); return; }
+  if(!isInnerView()){ oxSyncNativeBack(); return; }
+  oxGoBack(true);
 });
+
+/* v34：页内左边缘右滑返回手势（兼容平板 / 三键导航 / 浏览器 PWA） */
+(function initSwipeBack(){
+  let active = false, locked = false, startX = 0, startY = 0, startTs = 0, lastDx = 0, viewEl = null;
+  const ind = document.getElementById('ox-swipe-ind');
+  const EDGE_PX = 44;
+  const THRESH = 64;
+  const IGNORE_SEL = 'input,textarea,select,[contenteditable="true"],.facts,.tool-bar,.browse-levels,.browse-status,.writing-tags,#intro-history-list';
+  function reset(animate){
+    try{ document.documentElement.classList.remove('ox-swiping-root'); }catch(_e){}
+    if(viewEl){
+      const el = viewEl;
+      el.classList.remove('ox-swiping');
+      if(animate){
+        el.classList.add('ox-swipe-cancel');
+        el.style.transform = 'translate3d(0,0,0)';
+        setTimeout(()=>{ el.classList.remove('ox-swipe-cancel'); el.style.transform = ''; }, 220);
+      }else{
+        el.classList.remove('ox-swipe-cancel');
+        el.style.transform = '';
+      }
+    }
+    if(ind){
+      ind.classList.remove('ready');
+      ind.style.opacity = '0';
+      ind.style.transform = 'translate3d(-52px,-50%,0)';
+    }
+    active = false; locked = false; lastDx = 0; viewEl = null;
+  }
+  document.addEventListener('touchstart', e=>{
+    if(!e.touches || e.touches.length !== 1) return;
+    const cur = visibleInnerView();
+    if(!cur) return;
+    const t = e.touches[0];
+    if(t.clientX > EDGE_PX) return;
+    if(e.target && e.target.closest && e.target.closest(IGNORE_SEL)) return;
+    active = true; locked = false;
+    startX = t.clientX; startY = t.clientY; startTs = Date.now(); lastDx = 0;
+    viewEl = $(cur);
+  }, {passive: true});
+  document.addEventListener('touchmove', e=>{
+    if(!active || !e.touches || e.touches.length !== 1) return;
+    const t = e.touches[0];
+    const dx = t.clientX - startX;
+    const dy = t.clientY - startY;
+    if(!locked){
+      if(Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      if(dx <= 0 || Math.abs(dy) >= Math.abs(dx)){ active = false; viewEl = null; return; }
+      locked = true;
+      try{ document.documentElement.classList.add('ox-swiping-root'); }catch(_e){}
+      try{ const sel = window.getSelection && window.getSelection(); if(sel && sel.removeAllRanges) sel.removeAllRanges(); }catch(_e){}
+      if(viewEl) viewEl.classList.add('ox-swiping');
+    }
+    if(dx < 0) return;
+    lastDx = dx;
+    try{ e.preventDefault(); }catch(_e){}
+    if(viewEl) viewEl.style.transform = `translate3d(${Math.round(dx * 0.85)}px,0,0)`;
+    if(ind){
+      const p = Math.min(1, dx / THRESH);
+      ind.style.opacity = String(0.3 + p * 0.7);
+      ind.style.transform = `translate3d(${Math.round(-40 + p * 40)}px,-50%,0)`;
+      ind.classList.toggle('ready', dx >= THRESH);
+    }
+  }, {passive: false});
+  document.addEventListener('touchend', ()=>{
+    if(!active) return;
+    if(!locked){ active = false; viewEl = null; return; }
+    const dx = lastDx;
+    const vx = dx / Math.max(1, Date.now() - startTs);
+    if(dx >= THRESH || (dx >= 36 && vx >= 0.35)){
+      reset(false);
+      oxGoBack(false);
+    }else{
+      reset(true);
+    }
+  }, {passive: true});
+  document.addEventListener('touchcancel', ()=>{ if(active || locked) reset(false); }, {passive: true});
+})();
 
 function showQuiz(){
   hideToolPanels();
@@ -7827,17 +8122,10 @@ function hideOtherViewsForWquiz(){
   markView('wquiz');
 }
 function openWritingCard(){
-  hideToolPanels();
-  if(!$('writing-card')) return;
-  $('writing-card').hidden = false;
-  if($('btn-open-writing')) $('btn-open-writing').setAttribute('aria-expanded','true');
-  writingShown = 10;
-  refreshWritingTags(); renderWritingList();
-  try{ if($('writing-card').scrollIntoView) $('writing-card').scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){}
+  oxOpenPage('writing-card');
 }
 function closeWritingCard(){
-  if($('writing-card')) $('writing-card').hidden = true;
-  if($('btn-open-writing')) $('btn-open-writing').setAttribute('aria-expanded','false');
+  oxGoBack(false);
 }
 function normWrite(s){
   return String(s||'').toLowerCase().replace(/[’]/g,"'").replace(/\s+/g,' ').trim().replace(/[.,!?;:]+$/,'');
@@ -8023,7 +8311,7 @@ function finishWritingQuiz(){
     </div>`;
   const bind = (id, fn)=>{ const el=$(id); if(el) el.addEventListener('click', fn); };
   bind('btn-wquiz-home2', exitToHome);
-  bind('btn-wquiz-home', exitToHome);
+  bind('btn-wquiz-home', ()=>returnHome(false));
   bind('btn-wquiz-again', ()=>startWritingMode(wMode, wMode === 'fill' ? 10 : 5));
   bind('btn-wquiz-retry-wrong', ()=>{
     if(!wrong.length) return;
@@ -8343,17 +8631,14 @@ function openBrowse(show){
   const card = $('browse-card');
   if(!card) return;
   if(show){
-    hideToolPanels();
-    card.hidden = false;
-  }else card.hidden = true;
-  $('btn-browse').setAttribute('aria-expanded', show ? 'true' : 'false');
-  if(show){
     browseShown = 60;
     if($('browse-sort')) $('browse-sort').value = browseSort;
     renderBrowseTypes();
     renderBrowseLevels();
     renderBrowse();
-    try{ if(card.scrollIntoView) card.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){}
+    oxOpenPage('browse-card');
+  }else{
+    oxGoBack(false);
   }
 }
 function addToBook(qid){
@@ -8743,26 +9028,11 @@ function refreshToolBadges(){
 }
 function openTool(id, btnId){
   const card = $(id); if(!card) return;
-  const show = card.hidden;
-  if(show){
-    // v27：一次只展开一个工具面板
-    hideToolPanels();
-    card.hidden = false;
-    if(id === 'book-card'){ if($('book-list')) $('book-list').hidden = true; if($('book-mgmt')) $('book-mgmt').hidden = true; }
-    if(id === 'fav-card'){ if($('fav-list')) $('fav-list').hidden = true; if($('fav-mgmt')) $('fav-mgmt').hidden = true; }
-    if(id === 'report-card') renderReport();
-    if(id === 'scene-card') refreshSceneList();
-    if(id === 'dict-card') refreshDictUI();
-    if(id === 'sync-card') refreshSyncModeUI();
-    try{ if(card.scrollIntoView) card.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){}
-  }else{
-    card.hidden = true;
-  }
-  const btn = btnId && $(btnId); if(btn) btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+  if(card.hidden) oxOpenPage(id);
+  else oxGoBack(false);
 }
 function closeTool(id, btnId){
-  const card = $(id); if(card) card.hidden = true;
-  const btn = btnId && $(btnId); if(btn) btn.setAttribute('aria-expanded', 'false');
+  oxGoBack(false);
 }
 
 /* ---------- 单词收藏夹 ---------- */
@@ -9584,6 +9854,7 @@ function wipeAll(){
   bookSel.clear(); favSel.clear(); learnDeck = []; learnIdx = 0; learnSummary = null;
   clozeDeck = []; clozeRes = [];
   const intro = $('intro'); if(intro) intro.hidden = false;
+  oxStack = []; oxPendingParent = null; oxIntroScrollY = 0; oxSyncNativeBack();
   try{ document.body.classList.remove('quiz-mode'); }catch(e){}
   window.__syncLink = '';
   if($('sync-code')) $('sync-code').value = '';
@@ -9691,16 +9962,18 @@ $('btn-open-sync').addEventListener('click', ()=>openTool('sync-card','btn-open-
 $('btn-open-report').addEventListener('click', ()=>openTool('report-card','btn-open-report'));
 $('btn-open-scene').addEventListener('click', ()=>openTool('scene-card','btn-open-scene'));
 $('btn-open-dict').addEventListener('click', ()=>openTool('dict-card','btn-open-dict'));
+if($('btn-open-settings')) $('btn-open-settings').addEventListener('click', ()=>openTool('settings-card','btn-open-settings'));
 $('btn-open-writing').addEventListener('click', ()=>{ const c = $('writing-card'); if(c && !c.hidden) closeWritingCard(); else openWritingCard(); });
 $('btn-howto-close').addEventListener('click', ()=>closeTool('howto-card','btn-open-howto'));
-if($('howto-start-test')) $('howto-start-test').addEventListener('click', ()=>{ closeTool('howto-card','btn-open-howto'); $('btn-start').click(); });
-if($('howto-start-daily')) $('howto-start-daily').addEventListener('click', ()=>{ closeTool('howto-card','btn-open-howto'); $('btn-daily-start').click(); });
+if($('howto-start-test')) $('howto-start-test').addEventListener('click', ()=>{ oxClearStackForDirectLaunch(); $('btn-start').click(); });
+if($('howto-start-daily')) $('howto-start-daily').addEventListener('click', ()=>{ oxClearStackForDirectLaunch(); $('btn-daily-start').click(); });
 $('btn-book-close').addEventListener('click', ()=>closeTool('book-card','btn-open-book'));
 $('btn-fav-close').addEventListener('click', ()=>closeTool('fav-card','btn-open-fav'));
 $('btn-sync-close').addEventListener('click', ()=>closeTool('sync-card','btn-open-sync'));
 $('btn-report-close').addEventListener('click', ()=>closeTool('report-card','btn-open-report'));
 $('btn-scene-close').addEventListener('click', ()=>closeTool('scene-card','btn-open-scene'));
 $('btn-dict-close').addEventListener('click', ()=>closeTool('dict-card','btn-open-dict'));
+if($('btn-settings-close')) $('btn-settings-close').addEventListener('click', ()=>closeTool('settings-card','btn-open-settings'));
 /* v26：学习报告可点击 + 列表展开 + 写作高分 + 同步合并 */
 if($('report-card')) $('report-card').addEventListener('click', e=>{
   const t = e.target;
@@ -10153,7 +10426,8 @@ if($('sync-code')) $('sync-code').value = getSyncTopic();
 handleSyncHash();
 checkMobileViewMode();
 handleShortcutAction();
-window.addEventListener('pageshow', e => { if(e.persisted) handleShortcutAction(); });
+oxSyncNativeBack();
+window.addEventListener('pageshow', e => { if(e.persisted) handleShortcutAction(); oxSyncNativeBack(); });
 document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible'){ handleShortcutAction(); updateAppBadge(); } });
 try{ const rb=$('rules-more-btn'), ru=document.querySelector('#guide ul.rules'); if(rb && ru){ rb.addEventListener('click', ()=>{ const open=ru.classList.toggle('show-old'); rb.textContent = open ? '收起更早版本' : '展开更早版本（20）'; rb.setAttribute('aria-expanded', open ? 'true' : 'false'); }); } }catch(e){}
 </script></body>
